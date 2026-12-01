@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever files change so phones get the update.
-const VERSION = 'medquest-v4';
+const VERSION = 'medquest-v5';
 const SHELL = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js', 'js/games/medirunner.js', 'js/result.js',

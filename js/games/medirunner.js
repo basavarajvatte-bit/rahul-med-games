@@ -40,8 +40,9 @@ export async function startMediRunner({ subject, topic, label }) {
 
 function run(all) {
   render(`
-    <div class="hud"><div class="timer" id="mt">2:00</div><div class="combo" id="mm">x1</div><div class="score" id="ms">0</div></div>
-    <div class="mr-stage" id="stage"><canvas id="cv" aria-label="Runner track. Tap to jump."></canvas></div>
+    <div class="hud"><div class="timer" id="mt">2:00</div><div class="combo" id="mm">x1</div><div class="score" id="ms">0</div><button class="icon-btn" id="pz" aria-label="Pause">⏸</button></div>
+    <div class="mr-stage" id="stage"><canvas id="cv" aria-label="Runner track. Tap to jump."></canvas>
+      <button class="mr-pause" id="pzov" hidden>⏸ Paused<br><span class="small muted">Take your time to read. Tap here or ▶ to continue.</span></button></div>
     <div class="mr-panel" id="mp"></div>
     <button class="btn ghost" id="quit" style="margin-top:12px">End race</button>`);
   const $ = (id) => document.getElementById(id);
@@ -71,11 +72,23 @@ function run(all) {
   const tapJump = (e) => { e.preventDefault(); if (canFreeJump()) jump(); };
   cv.addEventListener('pointerdown', tapJump);
   const key = (e) => {
+    if (e.key === 'p' || e.key === 'P') togglePause();
     if (e.code === 'Space') { e.preventDefault(); if (canFreeJump()) jump(); }
     if (!g.qDone && (e.key === '1' || e.key === '2')) panel.querySelectorAll('.opt')[+e.key - 1]?.click();
   };
   document.addEventListener('keydown', key);
-  const vis = () => { g.paused = document.hidden; last = performance.now(); };
+  let hidden = false, userPause = false;
+  const syncPause = () => { g.paused = hidden || userPause; last = performance.now(); };
+  const vis = () => { hidden = document.hidden; syncPause(); };
+  function togglePause(force) {
+    userPause = typeof force === 'boolean' ? force : !userPause;
+    $('pz').textContent = userPause ? '▶' : '⏸';
+    $('pz').setAttribute('aria-label', userPause ? 'Resume' : 'Pause');
+    $('pzov').hidden = !userPause;
+    syncPause();
+  }
+  $('pz').onclick = () => togglePause();
+  $('pzov').onclick = () => togglePause(false);
   document.addEventListener('visibilitychange', vis);
   $('quit').onclick = () => finish(true);
 
@@ -178,6 +191,7 @@ function run(all) {
   function resolve(pick) {
     if (g.qDone) return;
     g.qDone = true;
+    if (userPause) togglePause(false);   // answering resumes the race
     const q = g.q, o = g.obs, ok = pick === q.answer;
     g.log.push({ q, picked: pick, ok });
     panel.querySelectorAll('.opt').forEach((b) => {
