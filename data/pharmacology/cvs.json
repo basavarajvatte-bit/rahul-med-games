@@ -1,0 +1,246 @@
+{
+  "subject": "Pharmacology",
+  "topic": "Cardiovascular Drugs",
+  "questions": [
+    {
+      "id": "pharm-cvs-001",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Dry cough due to ACE inhibitors is due to accumulation of:",
+      "options": [
+        "Angiotensin II",
+        "Bradykinin",
+        "Renin",
+        "Aldosterone"
+      ],
+      "answer": 1,
+      "explanation": "ACE also breaks down bradykinin. Its build-up in the airways causes cough. ARBs (e.g. losartan) do not cause this and are the usual switch.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Drugs affecting renin-angiotensin system"
+      },
+      "tags": [
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-002",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Drug of choice to terminate an acute episode of PSVT (after vagal manoeuvres fail) is:",
+      "options": [
+        "Digoxin",
+        "Adenosine",
+        "Amiodarone",
+        "Lignocaine"
+      ],
+      "answer": 1,
+      "explanation": "Adenosine blocks AV node conduction for a few seconds and terminates re-entry. It is given as a rapid IV bolus followed by a saline flush.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antiarrhythmic drugs"
+      },
+      "tags": [
+        "emergency"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-003",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Digoxin toxicity is made more likely by:",
+      "options": [
+        "Hyperkalemia",
+        "Hypokalemia",
+        "Hypercalcemia only in children",
+        "Hypernatremia"
+      ],
+      "answer": 1,
+      "explanation": "Digoxin and K+ compete for the Na+/K+-ATPase. Low potassium (often from diuretics) increases digoxin binding and toxicity.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Cardiac glycosides and drugs for heart failure"
+      },
+      "tags": [
+        "toxicity"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-004",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Antidote for heparin overdose is:",
+      "options": [
+        "Vitamin K",
+        "Protamine sulfate",
+        "Tranexamic acid",
+        "Fresh frozen plasma"
+      ],
+      "answer": 1,
+      "explanation": "Protamine is strongly basic and binds acidic heparin to form an inactive complex. It only partly reverses low molecular weight heparin.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticoagulants"
+      },
+      "tags": [
+        "antidote"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-005",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "For a patient on warfarin with a high INR, the specific reversal agent is:",
+      "options": [
+        "Protamine sulfate",
+        "Vitamin K",
+        "Idarucizumab",
+        "Desmopressin"
+      ],
+      "answer": 1,
+      "explanation": "Vitamin K restores synthesis of factors II, VII, IX and X. For serious bleeding, prothrombin complex concentrate or FFP is given along with it.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticoagulants"
+      },
+      "tags": [
+        "antidote"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-006",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Statins lower LDL cholesterol by inhibiting:",
+      "options": [
+        "Lipoprotein lipase",
+        "HMG-CoA reductase",
+        "Cholesterol absorption in intestine",
+        "PCSK9"
+      ],
+      "answer": 1,
+      "explanation": "HMG-CoA reductase is the rate-limiting step of cholesterol synthesis. Less liver cholesterol increases LDL receptors, which clear LDL from blood.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Hypolipidaemic drugs"
+      },
+      "tags": [
+        "mechanism"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-007",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Nitrates must not be combined with sildenafil because it can cause:",
+      "options": [
+        "Severe hypotension",
+        "Hyperkalemia",
+        "Bradycardia with heart block",
+        "Bronchospasm"
+      ],
+      "answer": 0,
+      "explanation": "Both increase cGMP (nitrates make more, sildenafil blocks its breakdown via PDE5). Together they cause profound vasodilation and dangerous hypotension.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antianginal drugs"
+      },
+      "tags": [
+        "interaction"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-008",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Which antiarrhythmic drug is known to cause pulmonary fibrosis and thyroid dysfunction?",
+      "options": [
+        "Lignocaine",
+        "Amiodarone",
+        "Verapamil",
+        "Adenosine"
+      ],
+      "answer": 1,
+      "explanation": "Amiodarone is iodine-rich and very long-acting. Other adverse effects include corneal deposits, photosensitivity and liver injury.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antiarrhythmic drugs"
+      },
+      "tags": [
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-009",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Gynaecomastia is a well-known adverse effect of:",
+      "options": [
+        "Furosemide",
+        "Spironolactone",
+        "Hydrochlorothiazide",
+        "Amlodipine"
+      ],
+      "answer": 1,
+      "explanation": "Spironolactone also blocks androgen receptors, causing gynaecomastia. Eplerenone is more selective and causes this less often.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Diuretics"
+      },
+      "tags": [
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-010",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Furosemide acts by inhibiting which transporter?",
+      "options": [
+        "Na+/Cl− cotransporter in DCT",
+        "Na+/K+/2Cl− cotransporter in thick ascending limb",
+        "ENaC in collecting duct",
+        "Carbonic anhydrase in PCT"
+      ],
+      "answer": 1,
+      "explanation": "Loop diuretics block NKCC2 in the thick ascending limb of Henle, which reabsorbs a large share of filtered sodium – hence \"high-ceiling\" diuretics.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Diuretics"
+      },
+      "tags": [
+        "mechanism"
+      ],
+      "verified": false
+    }
+  ]
+}

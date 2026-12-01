@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "id": "anatomy",
+      "name": "Anatomy",
+      "icon": "🦴",
+      "topics": []
+    },
+    {
+      "id": "physiology",
+      "name": "Physiology",
+      "icon": "❤️",
+      "topics": []
+    },
+    {
+      "id": "biochemistry",
+      "name": "Biochemistry",
+      "icon": "🧬",
+      "topics": []
+    },
+    {
+      "id": "pathology",
+      "name": "Pathology",
+      "icon": "🔬",
+      "topics": []
+    },
+    {
+      "id": "pharmacology",
+      "name": "Pharmacology",
+      "icon": "💊",
+      "topics": [
+        {
+          "id": "ans",
+          "name": "Autonomic Nervous System",
+          "file": "pharmacology/ans.json",
+          "count": 10
+        },
+        {
+          "id": "antimicrobials",
+          "name": "Antimicrobials",
+          "file": "pharmacology/antimicrobials.json",
+          "count": 10
+        },
+        {
+          "id": "cvs",
+          "name": "Cardiovascular Drugs",
+          "file": "pharmacology/cvs.json",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "microbiology",
+      "name": "Microbiology",
+      "icon": "🦠",
+      "topics": []
+    },
+    {
+      "id": "forensic",
+      "name": "Forensic Medicine",
+      "icon": "⚖️",
+      "topics": []
+    },
+    {
+      "id": "psm",
+      "name": "PSM",
+      "icon": "🏘️",
+      "topics": []
+    },
+    {
+      "id": "medicine",
+      "name": "Medicine",
+      "icon": "🩺",
+      "topics": [
+        {
+          "id": "cardiology",
+          "name": "Cardiology",
+          "file": "medicine/cardiology.json",
+          "count": 10
+        },
+        {
+          "id": "endocrinology",
+          "name": "Endocrinology",
+          "file": "medicine/endocrinology.json",
+          "count": 10
+        },
+        {
+          "id": "nephrology",
+          "name": "Nephrology & Electrolytes",
+          "file": "medicine/nephrology.json",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "surgery",
+      "name": "Surgery",
+      "icon": "🔪",
+      "topics": []
+    },
+    {
+      "id": "obg",
+      "name": "OBG",
+      "icon": "🤰",
+      "topics": []
+    },
+    {
+      "id": "pediatrics",
+      "name": "Pediatrics",
+      "icon": "👶",
+      "topics": []
+    },
+    {
+      "id": "ent",
+      "name": "ENT",
+      "icon": "👂",
+      "topics": []
+    },
+    {
+      "id": "ophthalmology",
+      "name": "Ophthalmology",
+      "icon": "👁️",
+      "topics": []
+    },
+    {
+      "id": "orthopedics",
+      "name": "Orthopedics",
+      "icon": "🦿",
+      "topics": []
+    },
+    {
+      "id": "dermatology",
+      "name": "Dermatology",
+      "icon": "🧴",
+      "topics": []
+    },
+    {
+      "id": "psychiatry",
+      "name": "Psychiatry",
+      "icon": "🧠",
+      "topics": []
+    },
+    {
+      "id": "radiology",
+      "name": "Radiology",
+      "icon": "🩻",
+      "topics": []
+    },
+    {
+      "id": "anesthesia",
+      "name": "Anesthesia",
+      "icon": "😷",
+      "topics": []
+    }
+  ]
+}

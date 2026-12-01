@@ -1,0 +1,249 @@
+{
+  "subject": "Pharmacology",
+  "topic": "Antimicrobials",
+  "questions": [
+    {
+      "id": "pharm-antimicrobials-001",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "\"Red man syndrome\" with rapid IV infusion is classically caused by:",
+      "options": [
+        "Vancomycin",
+        "Rifampicin",
+        "Ceftriaxone",
+        "Linezolid"
+      ],
+      "answer": 0,
+      "explanation": "Rapid vancomycin infusion releases histamine causing flushing of face and upper body. Giving it slowly (over ≥60 min) prevents it.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Miscellaneous antibacterial drugs"
+      },
+      "tags": [
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-002",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Gray baby syndrome in newborns is caused by:",
+      "options": [
+        "Tetracycline",
+        "Chloramphenicol",
+        "Gentamicin",
+        "Ampicillin"
+      ],
+      "answer": 1,
+      "explanation": "Newborns have poor glucuronidation, so chloramphenicol accumulates and causes vomiting, cyanosis, ashen-grey colour and circulatory collapse.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Chloramphenicol"
+      },
+      "tags": [
+        "neonate",
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-003",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Tendinitis and Achilles tendon rupture are known adverse effects of:",
+      "options": [
+        "Macrolides",
+        "Fluoroquinolones",
+        "Penicillins",
+        "Aminoglycosides"
+      ],
+      "answer": 1,
+      "explanation": "Fluoroquinolones (e.g. ciprofloxacin, levofloxacin) can cause tendinopathy; risk is higher in the elderly and with corticosteroids.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Quinolones"
+      },
+      "tags": [
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-004",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Which antitubercular drug causes optic (retrobulbar) neuritis with red–green colour blindness?",
+      "options": [
+        "Isoniazid",
+        "Rifampicin",
+        "Ethambutol",
+        "Pyrazinamide"
+      ],
+      "answer": 2,
+      "explanation": "Ethambutol toxicity is dose-related; check visual acuity and colour vision. It usually reverses if the drug is stopped early.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antitubercular drugs"
+      },
+      "tags": [
+        "TB",
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-005",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Peripheral neuropathy due to isoniazid is prevented by giving:",
+      "options": [
+        "Folic acid",
+        "Pyridoxine",
+        "Thiamine",
+        "Vitamin B12"
+      ],
+      "answer": 1,
+      "explanation": "Isoniazid increases pyridoxine (vitamin B6) excretion. Prophylactic pyridoxine prevents neuropathy, especially in malnourished, diabetic, alcoholic and HIV patients.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antitubercular drugs"
+      },
+      "tags": [
+        "TB"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-006",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Orange-red colour of urine, tears and sweat is caused by:",
+      "options": [
+        "Ethambutol",
+        "Rifampicin",
+        "Streptomycin",
+        "Isoniazid"
+      ],
+      "answer": 1,
+      "explanation": "Rifampicin is a red pigment that colours body fluids; it can stain soft contact lenses. It is harmless but patients should be warned.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antitubercular drugs"
+      },
+      "tags": [
+        "TB"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-007",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Penicillins kill bacteria by:",
+      "options": [
+        "Inhibiting protein synthesis at 30S",
+        "Inhibiting transpeptidation by binding penicillin-binding proteins",
+        "Inhibiting DNA gyrase",
+        "Inhibiting folate synthesis"
+      ],
+      "answer": 1,
+      "explanation": "Beta-lactams bind PBPs (transpeptidases) and block cross-linking of peptidoglycan, so the cell wall weakens and the bacterium lyses.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Beta-lactam antibiotics"
+      },
+      "tags": [
+        "mechanism"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-008",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Characteristic toxicities of aminoglycosides are:",
+      "options": [
+        "Hepatotoxicity and pancreatitis",
+        "Ototoxicity and nephrotoxicity",
+        "QT prolongation and arrhythmia",
+        "Bone marrow aplasia"
+      ],
+      "answer": 1,
+      "explanation": "Aminoglycosides accumulate in the inner ear and renal tubules. They can also cause neuromuscular blockade at high levels.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Aminoglycoside antibiotics"
+      },
+      "tags": [
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-009",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Tetracyclines are generally avoided in children under 8 years mainly because they:",
+      "options": [
+        "Cause gray baby syndrome",
+        "Cause permanent tooth discolouration",
+        "Cause cartilage damage in joints",
+        "Cause kernicterus"
+      ],
+      "answer": 1,
+      "explanation": "Tetracyclines chelate calcium and get deposited in developing teeth and bones, causing brown staining and enamel hypoplasia.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Tetracyclines and chloramphenicol"
+      },
+      "tags": [
+        "pediatrics",
+        "adverse effect"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-010",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "A disulfiram-like reaction with alcohol is classically seen with:",
+      "options": [
+        "Metronidazole",
+        "Amoxicillin",
+        "Azithromycin",
+        "Doxycycline"
+      ],
+      "answer": 0,
+      "explanation": "Metronidazole can cause flushing, vomiting and palpitations with alcohol. Patients are advised to avoid alcohol during therapy and for a short time after.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antiamoebic drugs"
+      },
+      "tags": [
+        "interaction"
+      ],
+      "verified": false
+    }
+  ]
+}

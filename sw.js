@@ -1,0 +1,42 @@
+// Offline support. Bump VERSION whenever files change so phones get the update.
+const VERSION = 'medquest-v1';
+const SHELL = [
+  './', 'index.html', 'css/style.css', 'manifest.webmanifest',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js',
+  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'data/index.json'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    await cache.addAll(SHELL);
+    // Pre-cache every topic file listed in data/index.json so all questions work offline.
+    try {
+      const idx = await (await fetch('data/index.json')).json();
+      const files = idx.subjects.flatMap((s) => s.topics.map((t) => 'data/' + t.file));
+      await cache.addAll(files);
+    } catch { /* will be cached on first use instead */ }
+    self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    for (const key of await caches.keys()) if (key !== VERSION) await caches.delete(key);
+    self.clients.claim();
+  })());
+});
+
+// Network first (fresh content when online), cache fallback (works offline).
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    try {
+      const res = await fetch(e.request);
+      if (res.ok) (await caches.open(VERSION)).put(e.request, res.clone());
+      return res;
+    } catch {
+      return (await caches.match(e.request, { ignoreSearch: true })) || caches.match('index.html');
+    }
+  })());
+});

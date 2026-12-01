@@ -1,0 +1,67 @@
+# MedQuest 🩺⚡
+
+Free, mobile-first game app for MBBS / NEET PG students — learn medicine by playing.
+Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub Pages.
+
+**Made by Dr. Rahul.**
+
+## Phase status
+- [x] Phase 1 – Setup, PWA, Home screen, JSON content system, **Quiz Blitz**
+- [ ] Phase 2 – XP / levels / streak, Revise queue (ts-fsrs), stats
+- [ ] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
+- [ ] Phase 4 – Diagnose the Patient
+- [ ] Phase 5 – Lab Detective, Code Blue
+- [ ] Phase 6 – Label It, Boss Battle, Daily Challenge
+- [ ] Phase 7 – Admin screen (verify / edit / bulk add)
+- [ ] Phase 8 – Supabase login + leaderboard (optional)
+
+## Folder layout
+```
+index.html            app page
+css/style.css         all styles (dark + light)
+js/app.js             screens + game list
+js/store.js           progress saved on device (localStorage)
+js/content.js         loads questions from /data
+js/fx.js              sound + vibration
+js/games/quizblitz.js Quiz Blitz game
+data/index.json       list of subjects → topics → file
+data/<subject>/<topic>.json   the questions
+sw.js                 offline cache (bump VERSION after changes)
+```
+
+## How to add questions
+1. Open (or create) `data/<subject>/<topic>.json`, e.g. `data/pharmacology/ans.json`.
+2. Add an item to the `questions` list:
+
+```json
+{
+  "id": "pharm-ans-011",
+  "subject": "Pharmacology",
+  "topic": "Autonomic Nervous System",
+  "type": "mcq",
+  "difficulty": 2,
+  "question": "Your question text?",
+  "options": ["Option A", "Option B", "Option C", "Option D"],
+  "answer": 1,
+  "explanation": "2–3 lines on why the answer is right.",
+  "reference": { "book": "KD Tripathi, Essentials of Medical Pharmacology", "chapter": "Anticholinesterases" },
+  "tags": ["antidote"],
+  "verified": false
+}
+```
+
+Rules:
+- `answer` is the **position** of the right option, counting from **0** (0 = first option, 1 = second…).
+- `difficulty`: 1 easy, 2 medium, 3 hard.
+- `id` must be unique.
+- New items always start with `"verified": false`; a doctor sets it to `true` after checking.
+- Write original questions only — never copy textbook or question-bank text.
+3. **New topic file?** Also add it to that subject's `topics` list in `data/index.json`:
+   `{ "id": "ans", "name": "Autonomic Nervous System", "file": "pharmacology/ans.json", "count": 10 }`
+4. Bump `VERSION` in `sw.js` (e.g. `medquest-v2`) so installed apps refresh.
+
+(Phase 7 will add an Admin screen with a "Bulk add" box so questions can be pasted as plain text.)
+
+## Licence notes
+Original code. Ideas only (no code) taken from OpenLabyrinth / other GPL or non-commercial projects.
+Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.

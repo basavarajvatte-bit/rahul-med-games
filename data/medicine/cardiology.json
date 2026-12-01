@@ -1,0 +1,250 @@
+{
+  "subject": "Medicine",
+  "topic": "Cardiology",
+  "questions": [
+    {
+      "id": "medic-cardiology-001",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Most common cause of mitral stenosis is:",
+      "options": [
+        "Congenital",
+        "Rheumatic heart disease",
+        "Infective endocarditis",
+        "Mitral annular calcification"
+      ],
+      "answer": 1,
+      "explanation": "Mitral stenosis is almost always a late result of rheumatic fever, especially in India. Commissures fuse and leaflets thicken over years.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Valvular heart disease"
+      },
+      "tags": [
+        "valve"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-002",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Earliest ECG change in hyperkalemia is:",
+      "options": [
+        "Prolonged PR",
+        "Tall peaked T waves",
+        "Sine wave pattern",
+        "U waves"
+      ],
+      "answer": 1,
+      "explanation": "Peaked T waves appear first. With rising potassium: PR prolongs, P flattens, QRS widens, then sine-wave pattern and arrest.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Electrocardiography"
+      },
+      "tags": [
+        "ECG",
+        "electrolytes"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-003",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Pulsus paradoxus (fall in systolic BP >10 mmHg on inspiration) is classically seen in:",
+      "options": [
+        "Aortic stenosis",
+        "Cardiac tamponade",
+        "Mitral regurgitation",
+        "Complete heart block"
+      ],
+      "answer": 1,
+      "explanation": "In tamponade, the fixed pericardial space means inspiratory filling of the right ventricle pushes the septum left and lowers LV output. Also seen in severe asthma.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Pericardial disease"
+      },
+      "tags": [
+        "signs"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-004",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Inferior wall myocardial infarction shows ST elevation in leads:",
+      "options": [
+        "V1–V4",
+        "I, aVL, V5–V6",
+        "II, III, aVF",
+        "aVR only"
+      ],
+      "answer": 2,
+      "explanation": "Leads II, III and aVF look at the inferior wall, usually supplied by the right coronary artery. Check right-sided leads for RV involvement.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "ST-elevation myocardial infarction"
+      },
+      "tags": [
+        "ECG",
+        "MI"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-005",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Most specific biomarker of myocardial injury is:",
+      "options": [
+        "CK-MB",
+        "Troponin",
+        "Myoglobin",
+        "LDH"
+      ],
+      "answer": 1,
+      "explanation": "Cardiac troponin I or T is highly specific for heart muscle. It rises within hours and stays raised for many days.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acute coronary syndromes"
+      },
+      "tags": [
+        "MI",
+        "labs"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-006",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Collapsing (water-hammer) pulse is a feature of:",
+      "options": [
+        "Aortic stenosis",
+        "Aortic regurgitation",
+        "Mitral stenosis",
+        "Constrictive pericarditis"
+      ],
+      "answer": 1,
+      "explanation": "In aortic regurgitation the large stroke volume gives a sharp rise and blood flowing back into the LV gives a rapid fall – wide pulse pressure.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Valvular heart disease"
+      },
+      "tags": [
+        "signs",
+        "valve"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-007",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Duke criteria are used to diagnose:",
+      "options": [
+        "Rheumatic fever",
+        "Infective endocarditis",
+        "Kawasaki disease",
+        "Myocarditis"
+      ],
+      "answer": 1,
+      "explanation": "Duke criteria combine blood cultures and echocardiographic evidence (major) with fever, predisposition, vascular and immunological signs (minor).",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Infective endocarditis"
+      },
+      "tags": [
+        "criteria"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-008",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "A short PR interval with a slurred upstroke of QRS (delta wave) suggests:",
+      "options": [
+        "Wolff–Parkinson–White syndrome",
+        "Brugada syndrome",
+        "Long QT syndrome",
+        "First-degree heart block"
+      ],
+      "answer": 0,
+      "explanation": "An accessory pathway (bundle of Kent) bypasses the AV node and pre-excites the ventricle, producing the delta wave and short PR.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Supraventricular tachyarrhythmias"
+      },
+      "tags": [
+        "ECG"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-009",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Which drug has been shown to reduce mortality in heart failure with reduced ejection fraction?",
+      "options": [
+        "Digoxin",
+        "Furosemide",
+        "Spironolactone",
+        "Dobutamine"
+      ],
+      "answer": 2,
+      "explanation": "Mineralocorticoid antagonists (spironolactone, eplerenone) reduce death in HFrEF, along with ACEi/ARNI, beta-blockers and SGLT2 inhibitors. Digoxin and diuretics relieve symptoms only.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Heart failure: management"
+      },
+      "tags": [
+        "heart failure"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-010",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Most common sustained arrhythmia in clinical practice is:",
+      "options": [
+        "Atrial flutter",
+        "Atrial fibrillation",
+        "Ventricular tachycardia",
+        "PSVT"
+      ],
+      "answer": 1,
+      "explanation": "Atrial fibrillation becomes more common with age, hypertension and valve disease. Main risks are stroke and heart failure.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Atrial fibrillation"
+      },
+      "tags": [
+        "arrhythmia"
+      ],
+      "verified": false
+    }
+  ]
+}

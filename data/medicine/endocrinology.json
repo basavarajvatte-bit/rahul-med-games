@@ -1,0 +1,252 @@
+{
+  "subject": "Medicine",
+  "topic": "Endocrinology",
+  "questions": [
+    {
+      "id": "medic-endocrinology-001",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "The first and most important step in managing diabetic ketoacidosis is:",
+      "options": [
+        "IV insulin bolus",
+        "IV fluids (normal saline)",
+        "IV sodium bicarbonate",
+        "Oral potassium"
+      ],
+      "answer": 1,
+      "explanation": "Patients are severely dehydrated; fluids restore perfusion and lower glucose. Check potassium before insulin, since insulin drives K+ into cells.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: complications"
+      },
+      "tags": [
+        "DKA",
+        "emergency"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-002",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "HbA1c value diagnostic of diabetes mellitus is:",
+      "options": [
+        "≥5.7%",
+        "≥6.0%",
+        "≥6.5%",
+        "≥7.0%"
+      ],
+      "answer": 2,
+      "explanation": "HbA1c ≥6.5% is diagnostic (ADA). 5.7–6.4% indicates prediabetes. HbA1c can be misleading in anaemia and haemoglobinopathies.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: diagnosis"
+      },
+      "tags": [
+        "diabetes",
+        "labs"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-003",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "The most common cause of Cushing syndrome overall is:",
+      "options": [
+        "Pituitary adenoma",
+        "Adrenal adenoma",
+        "Exogenous glucocorticoid use",
+        "Ectopic ACTH from lung cancer"
+      ],
+      "answer": 2,
+      "explanation": "Iatrogenic steroid use is the commonest cause. Among endogenous causes, a pituitary ACTH adenoma (Cushing disease) is the most common.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the adrenal cortex"
+      },
+      "tags": [
+        "adrenal"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-004",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Typical electrolyte picture in primary adrenal insufficiency (Addison disease) is:",
+      "options": [
+        "Hypernatremia with hypokalemia",
+        "Hyponatremia with hyperkalemia",
+        "Hypernatremia with hyperkalemia",
+        "Normal sodium with hypokalemia"
+      ],
+      "answer": 1,
+      "explanation": "Loss of aldosterone causes sodium loss and potassium retention. Also look for hyperpigmentation (high ACTH) and hypotension.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the adrenal cortex"
+      },
+      "tags": [
+        "adrenal",
+        "electrolytes"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-005",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Antibodies that stimulate the TSH receptor are characteristic of:",
+      "options": [
+        "Hashimoto thyroiditis",
+        "Graves disease",
+        "Subacute thyroiditis",
+        "Toxic multinodular goitre"
+      ],
+      "answer": 1,
+      "explanation": "TSH-receptor stimulating antibodies (TRAb) drive hormone production in Graves disease. Ophthalmopathy and pretibial myxoedema are specific features.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Hyperthyroidism"
+      },
+      "tags": [
+        "thyroid"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-006",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Antithyroid drug preferred for hyperthyroidism in the first trimester of pregnancy is:",
+      "options": [
+        "Carbimazole",
+        "Methimazole",
+        "Propylthiouracil",
+        "Radioactive iodine"
+      ],
+      "answer": 2,
+      "explanation": "Methimazole/carbimazole carry a risk of embryopathy in early pregnancy, so PTU is used in the first trimester; many switch back later because PTU can cause liver injury.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Thyroid disease in pregnancy"
+      },
+      "tags": [
+        "thyroid",
+        "pregnancy"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-007",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Symptoms of hypoglycaemia, low plasma glucose at that time, and relief after glucose together form:",
+      "options": [
+        "Whipple's triad",
+        "Beck's triad",
+        "Charcot's triad",
+        "Cushing's triad"
+      ],
+      "answer": 0,
+      "explanation": "Whipple's triad confirms true hypoglycaemia before investigating causes like insulinoma.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Hypoglycaemia"
+      },
+      "tags": [
+        "diabetes"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-008",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Positive Chvostek and Trousseau signs indicate:",
+      "options": [
+        "Hypercalcaemia",
+        "Hypocalcaemia",
+        "Hyperkalaemia",
+        "Hypernatraemia"
+      ],
+      "answer": 1,
+      "explanation": "Low ionised calcium increases neuromuscular excitability – facial twitching on tapping (Chvostek) and carpal spasm with BP cuff inflation (Trousseau).",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of calcium metabolism"
+      },
+      "tags": [
+        "electrolytes",
+        "signs"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-009",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "SIADH is characterised by:",
+      "options": [
+        "Hyponatremia with inappropriately concentrated urine in a euvolemic patient",
+        "Hypernatremia with dilute urine",
+        "Hyponatremia with dehydration and low urine sodium",
+        "Hyperkalemia with metabolic acidosis"
+      ],
+      "answer": 0,
+      "explanation": "Excess ADH retains water, so serum sodium falls while urine stays concentrated with high urine sodium. Patient is clinically euvolemic. Fluid restriction is the first step.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the posterior pituitary"
+      },
+      "tags": [
+        "electrolytes"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-010",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "A rare but serious adverse effect of metformin is:",
+      "options": [
+        "Hypoglycaemia when used alone",
+        "Lactic acidosis",
+        "Weight gain",
+        "Heart failure"
+      ],
+      "answer": 1,
+      "explanation": "Risk is higher with renal failure, shock or hypoxia. Metformin alone rarely causes hypoglycaemia and is weight-neutral or causes mild weight loss.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: management"
+      },
+      "tags": [
+        "diabetes",
+        "adverse effect"
+      ],
+      "verified": false
+    }
+  ]
+}

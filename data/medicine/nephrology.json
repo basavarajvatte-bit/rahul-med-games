@@ -1,0 +1,249 @@
+{
+  "subject": "Medicine",
+  "topic": "Nephrology & Electrolytes",
+  "questions": [
+    {
+      "id": "medic-nephrology-001",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Most common cause of nephrotic syndrome in children is:",
+      "options": [
+        "Membranous nephropathy",
+        "Minimal change disease",
+        "FSGS",
+        "IgA nephropathy"
+      ],
+      "answer": 1,
+      "explanation": "Minimal change disease shows normal light microscopy and podocyte effacement on electron microscopy. It usually responds well to steroids.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Glomerular diseases"
+      },
+      "tags": [
+        "nephrotic"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-002",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Post-streptococcal glomerulonephritis typically shows:",
+      "options": [
+        "Low C3 that normalises in about 6–8 weeks",
+        "Normal complement always",
+        "Low C1 inhibitor",
+        "High C3"
+      ],
+      "answer": 0,
+      "explanation": "It is an immune-complex disease that consumes complement. Persistently low C3 beyond 8 weeks suggests another diagnosis such as MPGN.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Glomerular diseases"
+      },
+      "tags": [
+        "nephritic"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-003",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Muddy brown granular casts in urine suggest:",
+      "options": [
+        "Acute tubular necrosis",
+        "Pyelonephritis",
+        "Nephrotic syndrome",
+        "Glomerulonephritis"
+      ],
+      "answer": 0,
+      "explanation": "Dead tubular epithelial cells form pigmented granular casts. Common causes are ischaemia, sepsis and nephrotoxic drugs.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Acute kidney injury"
+      },
+      "tags": [
+        "urine",
+        "AKI"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-004",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Red cell casts in urine indicate:",
+      "options": [
+        "Glomerulonephritis",
+        "Cystitis",
+        "Renal stone",
+        "Acute tubular necrosis"
+      ],
+      "answer": 0,
+      "explanation": "RBC casts form when red cells leak through damaged glomeruli and get trapped in tubular protein, so they point to glomerular bleeding.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Glomerular diseases"
+      },
+      "tags": [
+        "urine"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-005",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "In hyperkalaemia with ECG changes, the first drug given to protect the heart is:",
+      "options": [
+        "IV insulin with dextrose",
+        "IV calcium gluconate",
+        "Oral potassium binder",
+        "IV furosemide"
+      ],
+      "answer": 1,
+      "explanation": "Calcium stabilises the myocardial membrane within minutes but does not lower potassium. Insulin–glucose and salbutamol then shift K+ into cells.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Disorders of potassium"
+      },
+      "tags": [
+        "emergency",
+        "electrolytes"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-006",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Too-rapid correction of chronic hyponatraemia risks:",
+      "options": [
+        "Cerebral oedema",
+        "Osmotic demyelination syndrome",
+        "Hyperkalaemia",
+        "Hypocalcaemic tetany"
+      ],
+      "answer": 1,
+      "explanation": "Brain cells adapt to low sodium; a quick rise shrinks them and damages myelin (e.g. central pontine myelinolysis). Limit correction to about 8–10 mmol/L per 24 h.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Disorders of sodium"
+      },
+      "tags": [
+        "electrolytes"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-007",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Which causes a high anion gap metabolic acidosis?",
+      "options": [
+        "Diarrhoea",
+        "Renal tubular acidosis",
+        "Diabetic ketoacidosis",
+        "Large-volume normal saline"
+      ],
+      "answer": 2,
+      "explanation": "Ketoacids are unmeasured anions that widen the gap. Diarrhoea, RTA and saline cause normal anion gap (hyperchloraemic) acidosis.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Acid–base disorders"
+      },
+      "tags": [
+        "ABG"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-008",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "The most common type of kidney stone is:",
+      "options": [
+        "Uric acid",
+        "Struvite",
+        "Calcium oxalate",
+        "Cystine"
+      ],
+      "answer": 2,
+      "explanation": "Calcium stones (mostly calcium oxalate) make up the majority. They are radio-opaque. Good fluid intake is the main prevention.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Urinary tract calculi"
+      },
+      "tags": [
+        "stones"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-009",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "The main cause of anaemia in chronic kidney disease is:",
+      "options": [
+        "Vitamin B12 deficiency",
+        "Reduced erythropoietin production",
+        "Haemolysis",
+        "Bone marrow infiltration"
+      ],
+      "answer": 1,
+      "explanation": "Damaged kidneys make less erythropoietin. Iron deficiency often coexists, so iron stores are corrected before starting ESA therapy.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Chronic kidney disease"
+      },
+      "tags": [
+        "CKD",
+        "anaemia"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-010",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Most cases of autosomal dominant polycystic kidney disease are due to mutation in:",
+      "options": [
+        "PKD1 on chromosome 16",
+        "PKD2 on chromosome 4",
+        "PKHD1 on chromosome 6",
+        "COL4A5 on X chromosome"
+      ],
+      "answer": 0,
+      "explanation": "PKD1 (polycystin-1) accounts for most cases and progresses faster than PKD2. Berry aneurysms and liver cysts are associated.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Inherited kidney diseases"
+      },
+      "tags": [
+        "genetics"
+      ],
+      "verified": false
+    }
+  ]
+}

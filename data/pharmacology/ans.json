@@ -1,0 +1,247 @@
+{
+  "subject": "Pharmacology",
+  "topic": "Autonomic Nervous System",
+  "questions": [
+    {
+      "id": "pharm-ans-001",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Which drug reactivates acetylcholinesterase in organophosphate poisoning?",
+      "options": [
+        "Atropine",
+        "Pralidoxime",
+        "Physostigmine",
+        "Neostigmine"
+      ],
+      "answer": 1,
+      "explanation": "Oximes like pralidoxime break the phosphate–enzyme bond and reactivate AChE. They work only before \"aging\" of the enzyme. Atropine only blocks muscarinic effects.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinesterases"
+      },
+      "tags": [
+        "poisoning",
+        "antidote"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-002",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Physostigmine is preferred over neostigmine for atropine (belladonna) poisoning mainly because physostigmine:",
+      "options": [
+        "Is longer acting",
+        "Is a tertiary amine that crosses the blood–brain barrier",
+        "Has direct nicotinic agonist action",
+        "Is given orally"
+      ],
+      "answer": 1,
+      "explanation": "Physostigmine is lipid-soluble (tertiary amine), so it reverses both central and peripheral anticholinergic effects. Neostigmine is quaternary and does not enter the CNS.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinesterases"
+      },
+      "tags": [
+        "antidote"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-003",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Which drug was classically used for the diagnostic test in myasthenia gravis because of its very short action?",
+      "options": [
+        "Pyridostigmine",
+        "Edrophonium",
+        "Neostigmine",
+        "Galantamine"
+      ],
+      "answer": 1,
+      "explanation": "Edrophonium acts for only a few minutes, so a quick improvement in weakness after IV injection supported myasthenia (Tensilon test).",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinesterases"
+      },
+      "tags": [
+        "myasthenia"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-004",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Which alpha-blocker is relatively selective for α1A receptors and is used in BPH?",
+      "options": [
+        "Prazosin",
+        "Tamsulosin",
+        "Phentolamine",
+        "Phenoxybenzamine"
+      ],
+      "answer": 1,
+      "explanation": "Tamsulosin is uroselective (α1A in prostate), so it relieves urinary symptoms with less postural hypotension than non-selective α1 blockers.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic receptor antagonists"
+      },
+      "tags": [
+        "BPH"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-005",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Which drug is used before surgery for pheochromocytoma to block alpha receptors irreversibly?",
+      "options": [
+        "Phentolamine",
+        "Phenoxybenzamine",
+        "Propranolol",
+        "Labetalol"
+      ],
+      "answer": 1,
+      "explanation": "Phenoxybenzamine binds α receptors covalently (non-competitive, long-acting). Alpha blockade is started before any beta blocker to avoid unopposed α stimulation.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic receptor antagonists"
+      },
+      "tags": [
+        "pheochromocytoma"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-006",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "Which beta-blocker has intrinsic sympathomimetic activity (partial agonist)?",
+      "options": [
+        "Propranolol",
+        "Atenolol",
+        "Pindolol",
+        "Esmolol"
+      ],
+      "answer": 2,
+      "explanation": "Pindolol is a partial agonist, so it causes less resting bradycardia. Propranolol, atenolol and esmolol lack ISA.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic receptor antagonists"
+      },
+      "tags": [
+        "beta blockers"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-007",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Drug of choice for anaphylactic shock is:",
+      "options": [
+        "IV hydrocortisone",
+        "IM adrenaline",
+        "IV chlorpheniramine",
+        "Nebulised salbutamol"
+      ],
+      "answer": 1,
+      "explanation": "Adrenaline (0.5 mg IM of 1:1000 in adults) reverses bronchospasm, vasodilation and oedema. Steroids and antihistamines are only add-ons.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic system and drugs"
+      },
+      "tags": [
+        "emergency"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-008",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 2,
+      "question": "At low doses, dopamine increases renal blood flow mainly by acting on:",
+      "options": [
+        "β1 receptors",
+        "α1 receptors",
+        "D1 receptors",
+        "β2 receptors"
+      ],
+      "answer": 2,
+      "explanation": "Low-dose dopamine stimulates D1 receptors in renal and mesenteric vessels causing vasodilation. Higher doses act on β1, then α1.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic system and drugs"
+      },
+      "tags": [
+        "dopamine"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-009",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Clonidine lowers blood pressure mainly by:",
+      "options": [
+        "Blocking β1 receptors",
+        "Stimulating central α2 receptors",
+        "Blocking α1 receptors",
+        "Inhibiting ACE"
+      ],
+      "answer": 1,
+      "explanation": "Clonidine stimulates α2 receptors in the brainstem and reduces sympathetic outflow. Sudden stopping can cause rebound hypertension.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antihypertensive drugs"
+      },
+      "tags": [
+        "antihypertensive"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-010",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "mcq",
+      "difficulty": 1,
+      "question": "Which of these is NOT an effect of atropine?",
+      "options": [
+        "Tachycardia",
+        "Dry mouth",
+        "Miosis",
+        "Urinary retention"
+      ],
+      "answer": 2,
+      "explanation": "Atropine blocks muscarinic receptors and causes mydriasis (dilated pupil), not miosis. Other effects: tachycardia, dryness, retention, hyperthermia.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinergic drugs"
+      },
+      "tags": [
+        "atropine"
+      ],
+      "verified": false
+    }
+  ]
+}
