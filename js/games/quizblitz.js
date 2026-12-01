@@ -3,6 +3,7 @@ import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
 import { fx } from '../fx.js';
+import { showResult } from '../result.js';
 
 const ROUND_MS = 60_000;
 const BASE = { 1: 10, 2: 15, 3: 20 };
@@ -21,10 +22,10 @@ export async function startQuizBlitz({ subject, topic, label }) {
       <p>Answer as many as you can in <b>60 seconds</b>.<br>3 right in a row = <b>x2</b>, 6 = <b>x3</b>, 9 = <b>x4</b> points.<br>A wrong answer resets the combo.</p>
       <button class="btn" id="go">Start</button>
     </div>`);
-  document.getElementById('go').onclick = () => run(pool, { subject, topic, label });
+  document.getElementById('go').onclick = () => run(pool);
 }
 
-function run(pool, meta) {
+function run(pool) {
   const s = { i: 0, score: 0, streak: 0, bestStreak: 0, log: [], locked: false, ended: false };
   const endAt = Date.now() + ROUND_MS;
   let lastSec = 60;
@@ -104,44 +105,21 @@ function run(pool, meta) {
       rightIds: s.log.filter((l) => l.ok).map((l) => l.q.id)
     });
     fx.end();
-    showResult(s, correct, bonus, reason, meta);
+    showResultQB(s, correct, bonus, reason);
   }
 }
 
 const multiplier = (streak) => Math.min(4, 1 + Math.floor(streak / 3));
 
-function showResult(s, correct, bonus, reason, meta) {
+function showResultQB(s, correct, bonus, reason) {
   const total = s.log.length;
   const acc = total ? Math.round((correct / total) * 100) : 0;
   const best = store.get().best.quizblitz || 0;
-  const title = reason === 'time' ? "⏰ Time's up!" : reason === 'done' ? '🏁 All questions done!' : 'Round ended';
-  render(`
-    <div class="card center">
-      <h1>${title}</h1>
-      <div style="font-size:44px;font-weight:800">${s.score}</div>
-      <div class="muted">points ${s.score >= best && s.score > 0 ? '· 🏆 New best!' : `· best ${best}`}</div>
-      ${bonus ? `<div class="badge warn" style="margin-top:6px">+${bonus} time bonus</div>` : ''}
-      <div class="row" style="margin-top:14px">
-        <div class="stat"><b>${correct}/${total}</b><span class="small">correct</span></div>
-        <div class="stat"><b>${acc}%</b><span class="small">accuracy</span></div>
-        <div class="stat"><b>${s.bestStreak}</b><span class="small">best streak</span></div>
-      </div>
-    </div>
-    <button class="btn" id="again">🔁 Play again</button>
-    <a class="btn secondary" href="#/pick/quizblitz">📚 Change topic</a>
-    <a class="btn ghost" href="#/home">🏠 Home</a>
-    ${total ? `<h2>Answers & explanations</h2>` : ''}
-    ${s.log.map(({ q, picked, ok }, n) => `
-      <div class="card review ${ok ? 'ok' : 'no'}">
-        <div class="muted small">Q${n + 1} · ${ok ? '✅ Correct' : '❌ Wrong'} ${q.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div>
-        <div style="font-weight:600;margin-top:4px">${esc(q.question)}</div>
-        ${ok ? '' : `<div class="ans">Your answer: <s>${esc(q.options[picked])}</s></div>`}
-        <div class="ans">✔ <b>${esc(q.options[q.answer])}</b></div>
-        <div>${esc(q.explanation)}</div>
-        <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)}</div>
-      </div>`).join('')}
-  `);
-  document.getElementById('again').onclick = () => {
-    window.dispatchEvent(new HashChangeEvent('hashchange')); // re-run the same route
-  };
+  showResult({
+    title: reason === 'time' ? "⏰ Time's up!" : reason === 'done' ? '🏁 All questions done!' : 'Round ended',
+    score: s.score, isBest: s.score >= best && s.score > 0, best,
+    stats: [[`${correct}/${total}`, 'correct'], [`${acc}%`, 'accuracy'], [s.bestStreak, 'best streak']],
+    extraHtml: bonus ? `<p class="center"><span class="badge warn">+${bonus} time bonus</span></p>` : '',
+    log: s.log, pickHash: '#/pick/quizblitz'
+  });
 }

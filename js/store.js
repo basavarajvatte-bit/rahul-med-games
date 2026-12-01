@@ -6,7 +6,8 @@ const DEFAULTS = {
   history: [],             // last 50 rounds: { game, date, score, correct, total }
   wrong: {},               // questionId -> { count, last } (Revise queue uses this in Phase 2)
   playDays: [],            // 'YYYY-MM-DD' strings, for streak
-  best: {}                 // game -> best score
+  best: {},                // game -> best score
+  boards: {}               // game -> top 10 local high scores
 };
 
 let state = load();
@@ -43,6 +44,13 @@ export const store = {
     while (days.has(localDate(d))) { n++; d.setDate(d.getDate() - 1); }
     return n;
   },
+  addScore(game, entry) {
+    const b = (state.boards[game] ||= []);
+    b.push(entry); b.sort((a, c) => c.score - a.score);
+    state.boards[game] = b.slice(0, 10); save();
+    return state.boards[game].indexOf(entry) + 1; // 0 = not in top 10
+  },
+  board: (game) => state.boards[game] || [],
   totals() {
     const c = state.history.reduce((a, h) => a + h.correct, 0);
     const t = state.history.reduce((a, h) => a + h.total, 0);

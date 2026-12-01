@@ -1,6 +1,7 @@
 import { store } from './store.js';
 import { getIndex } from './content.js';
 import { startQuizBlitz } from './games/quizblitz.js';
+import { startMediRunner } from './games/medirunner.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
@@ -12,7 +13,8 @@ export const GAMES = [
   { id: 'fillgap', name: 'Fill the Gap', ic: '✏️', desc: 'One-liners & mnemonics', phase: 3 },
   { id: 'swipe', name: 'True/False Swipe', ic: '👆', desc: 'Swipe fast', phase: 3 },
   { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', phase: 6 },
-  { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', phase: 6 }
+  { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', phase: 6 },
+  { id: 'medirunner', name: 'Medi Runner', ic: '🏃‍♂️', desc: '2-min race, answer to jump', ready: true, start: startMediRunner }
 ];
 
 const app = document.getElementById('app');

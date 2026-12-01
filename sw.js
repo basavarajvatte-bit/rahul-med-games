@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION whenever files change so phones get the update.
-const VERSION = 'medquest-v1';
+const VERSION = 'medquest-v2';
 const SHELL = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
-  'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js', 'js/games/medirunner.js', 'js/result.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'data/index.json'
 ];
 

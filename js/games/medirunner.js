@@ -1,0 +1,293 @@
+// Medi Runner: a fixed 2-minute endless run. Original code and art (doctor runner, pill bottles,
+// syringes, virus blobs). Game feel inspired by the BSD-licensed Chromium offline runner; no code or
+// sprites copied. No lives, no game over, score never goes down.
+import { render, esc, onLeave } from '../app.js';
+import { getQuestions, shuffle } from '../content.js';
+import { store } from '../store.js';
+import { fx } from '../fx.js';
+import { showResult } from '../result.js';
+
+const ROUND = 120;          // seconds per race
+const Q_TIME = 3;           // seconds to answer
+const ASK_AT = 3.5;         // ask when obstacle is this many seconds away
+const GRAV = 2600, JUMP_V = 820;
+const BASE = { 1: 10, 2: 15, 3: 20 };
+const TYPES = ['pill', 'syringe', 'virus'];
+const mult = (s) => Math.min(4, 1 + Math.floor(s / 3));
+const speedAt = (t) => 260 + 300 * Math.min(1, t / ROUND);   // px/s, rises over the round
+const levelAt = (t) => (t < 40 ? 1 : t < 80 ? 2 : 3);          // question difficulty rises too
+
+export async function startMediRunner({ subject, topic, label }) {
+  const all = await getQuestions({ subject, topic, type: 'mcq' });
+  if (!all.length) {
+    render(`<div class="card"><b>No questions here yet.</b><a class="btn" href="#/pick/medirunner">Choose topic</a></div>`);
+    return;
+  }
+  const board = store.board('medirunner').slice(0, 5);
+  render(`<div class="card center">
+      <div style="font-size:48px">🏃‍♂️</div><h1>Medi Runner</h1>
+      <p class="muted">${esc(label.replace('Medi Runner · ', ''))}</p>
+      <p>A <b>2-minute race</b>. Before each obstacle a question pops up — <b>3 seconds</b>, 2 choices.<br>
+      Right = auto-jump + points (3 in a row = <b>x2</b>).<br>Wrong or late = you stumble and slow down. No game over!</p>
+      <button class="btn" id="go">Start race</button>
+    </div>
+    ${board.length ? `<h2>🏆 Your best races</h2><div class="card">${board.map((b, i) =>
+      `<div class="row"><b>#${i + 1}</b><span class="spacer"></span><b>${b.score}</b><span class="muted small">${b.acc}% · ${esc(b.date)}</span></div>`).join('')}</div>` : ''}`);
+  document.getElementById('go').onclick = () => run(all);
+}
+
+function run(all) {
+  render(`
+    <div class="hud"><div class="timer" id="mt">2:00</div><div class="combo" id="mm">x1</div><div class="score" id="ms">0</div></div>
+    <div class="mr-stage" id="stage"><canvas id="cv" aria-label="Runner track. Tap to jump."></canvas></div>
+    <div class="mr-panel" id="mp"></div>
+    <button class="btn ghost" id="quit" style="margin-top:12px">End race</button>`);
+  const $ = (id) => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage'), panel = $('mp');
+  const css = getComputedStyle(document.documentElement);
+  const col = { text: css.getPropertyValue('--text').trim(), card: css.getPropertyValue('--card').trim(),
+    card2: css.getPropertyValue('--card2').trim(), accent: css.getPropertyValue('--accent').trim(), muted: css.getPropertyValue('--muted').trim() };
+
+  let W = 360, H = 220, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = stage.clientWidth; H = stage.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+  const used = new Set();
+  const g = { t: 0, score: 0, streak: 0, bestStreak: 0, log: [], obs: null, nextSpawn: 1.2, y: 0, vy: 0,
+    slowUntil: -1, stumbleUntil: -1, q: null, qStart: 0, qDone: true, floats: [], dist: 0, running: true, paused: false };
+  const runnerX = () => Math.min(90, W * 0.18);
+  const groundY = () => H - 30;
+
+  idlePanel('Tap the track to jump · answer questions to clear obstacles');
+
+  // ---- input ----
+  const tapJump = (e) => { e.preventDefault(); if (canFreeJump()) jump(); };
+  cv.addEventListener('pointerdown', tapJump);
+  const key = (e) => {
+    if (e.code === 'Space') { e.preventDefault(); if (canFreeJump()) jump(); }
+    if (!g.qDone && (e.key === '1' || e.key === '2')) panel.querySelectorAll('.opt')[+e.key - 1]?.click();
+  };
+  document.addEventListener('keydown', key);
+  const vis = () => { g.paused = document.hidden; last = performance.now(); };
+  document.addEventListener('visibilitychange', vis);
+  $('quit').onclick = () => finish(true);
+
+  let last = performance.now(), raf = requestAnimationFrame(frame);
+  onLeave(stop);
+  function stop() {
+    g.running = false; cancelAnimationFrame(raf); ro.disconnect();
+    document.removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis);
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!g.paused) update(dt);
+    if (!g.running) return;
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function canFreeJump() { return g.y === 0 && g.qDone && !(g.obs && g.obs.state === 'failed'); }
+  function jump() { if (g.y === 0) { g.vy = JUMP_V; g.y = 0.01; } }
+
+  function update(dt) {
+    g.t += dt;
+    if (g.t >= ROUND) return finish(false);
+    const base = speedAt(g.t), v = g.t < g.slowUntil ? base * 0.45 : base;
+    g.dist += v * dt;
+
+    if (g.y > 0) { g.vy -= GRAV * dt; g.y += g.vy * dt; if (g.y <= 0) { g.y = 0; g.vy = 0; } }
+
+    // spawn the next obstacle
+    if (!g.obs && g.t >= g.nextSpawn && ROUND - g.t > Q_TIME + 0.5) {
+      g.obs = { x: Math.max(W + 40, runnerX() + base * (ASK_AT + 0.25)), type: TYPES[(Math.random() * 3) | 0], state: 'idle', fly: null };
+    }
+    const o = g.obs;
+    if (o) {
+      if (o.fly) { o.x += o.fly.vx * dt; o.fly.vy += GRAV * dt; o.fly.y += o.fly.vy * dt; o.fly.r += o.fly.vr * dt; }
+      else o.x -= v * dt;
+      const gap = o.x - (runnerX() + 18);                 // distance to the runner's front
+      if (o.state === 'idle' && gap / base <= ASK_AT) ask();
+      if (o.state === 'asking' && gap <= 0) resolve(null); // ran out of road (only after a slowdown)
+      if (o.state === 'cleared' && g.y === 0 && gap < base * 0.3) jump();
+      if (o.state === 'failed' && gap <= 0 && !o.fly) {   // trip over it
+        g.slowUntil = g.t + 1; g.stumbleUntil = g.t + 1;
+        o.fly = { vx: 260, vy: -700, y: 0, r: 0, vr: 9 };
+        if (store.setting('vibration') && navigator.vibrate) navigator.vibrate(40);
+      }
+      if (o.x < -60 || (o.fly && o.fly.y > 400)) { g.obs = null; g.nextSpawn = g.t + 0.4 + Math.random() * 0.6; }
+    }
+    if (!g.qDone && g.t - g.qStart >= Q_TIME) resolve(null);
+
+    for (const f of g.floats) { f.life -= dt; f.y -= 40 * dt; }
+    g.floats = g.floats.filter((f) => f.life > 0);
+
+    // HUD (cheap text updates)
+    const left = Math.ceil(ROUND - g.t), m = (left / 60) | 0, s = left % 60;
+    const tTxt = `${m}:${String(s).padStart(2, '0')}`;
+    if ($('mt').textContent !== tTxt) { $('mt').textContent = tTxt; $('mt').classList.toggle('low', left <= 10); }
+    if (!g.qDone) { const bar = $('qbar'); if (bar) bar.style.width = Math.max(0, 1 - (g.t - g.qStart) / Q_TIME) * 100 + '%'; }
+  }
+
+  function pickQuestion() {
+    const lvl = levelAt(g.t);
+    let pool = all.filter((q) => !used.has(q.id) && q.difficulty === lvl);
+    if (!pool.length) pool = all.filter((q) => !used.has(q.id) && q.difficulty <= lvl);
+    if (!pool.length) pool = all.filter((q) => !used.has(q.id));
+    if (!pool.length) { used.clear(); pool = all; }
+    const q = pool[(Math.random() * pool.length) | 0];
+    used.add(q.id);
+    const wrongs = q.options.map((_, i) => i).filter((i) => i !== q.answer);
+    return { q, choices: shuffle([q.answer, wrongs[(Math.random() * wrongs.length) | 0]]) };
+  }
+
+  function ask() {
+    g.obs.state = 'asking';
+    const { q, choices } = pickQuestion();
+    g.q = q; g.qStart = g.t; g.qDone = false;
+    panel.innerHTML = `
+      <div class="bar" style="margin-bottom:8px"><i id="qbar" style="width:100%;transition:none"></i></div>
+      <div class="mr-q">${esc(q.question)}</div>
+      <div class="mr-opts">${choices.map((k) => `<button class="opt" data-k="${k}">${esc(q.options[k])}</button>`).join('')}</div>`;
+    panel.querySelectorAll('.opt').forEach((b) => b.onclick = () => resolve(+b.dataset.k));
+  }
+
+  function resolve(pick) {
+    if (g.qDone) return;
+    g.qDone = true;
+    const q = g.q, o = g.obs, ok = pick === q.answer;
+    g.log.push({ q, picked: pick, ok });
+    panel.querySelectorAll('.opt').forEach((b) => {
+      b.disabled = true;
+      if (+b.dataset.k === q.answer) b.classList.add('right');
+      else if (+b.dataset.k === pick) b.classList.add('wrong');
+    });
+    if (ok) {
+      g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak);
+      const pts = (BASE[q.difficulty] || 10) * mult(g.streak);
+      g.score += pts; addFloat(`+${pts}`, '#22c55e'); fx.right();
+      if (o) o.state = 'cleared';
+    } else {
+      g.streak = 0; addFloat(pick == null ? 'Too late!' : 'Oops!', '#ef4444'); fx.wrong();
+      if (o) o.state = 'failed';
+    }
+    $('ms').textContent = g.score;
+    $('mm').textContent = 'x' + mult(g.streak);
+    const qRef = q;
+    setTimeout(() => { if (g.running && g.qDone && g.q === qRef) idlePanel(ok ? streakMsg() : 'Keep running!'); }, ok ? 650 : 1400);
+  }
+
+  function streakMsg() { return g.streak >= 3 ? `🔥 ${g.streak} in a row — x${mult(g.streak)} points!` : 'Nice! Keep going…'; }
+  function idlePanel(msg) { panel.innerHTML = `<div class="mr-idle muted">${esc(msg)}</div>`; }
+  function addFloat(text, color) { g.floats.push({ text, color, x: runnerX() + 10, y: groundY() - 90, life: 0.9 }); }
+
+  // ---- drawing (simple shapes only, no images) ----
+  function draw() {
+    const gy = groundY(), rx = runnerX();
+    ctx.clearRect(0, 0, W, H);
+
+    // far hospital skyline (parallax)
+    ctx.fillStyle = col.card2;
+    const span = 150, off = (g.dist * 0.25) % span;
+    for (let i = -1; i < W / span + 2; i++) {
+      const id = Math.floor(g.dist * 0.25 / span) + i;
+      const h = 40 + ((id * 37) % 5) * 14, x = i * span - off, w = 70 + ((id * 13) % 3) * 18;
+      ctx.fillRect(x, gy - h, w, h);
+      if (id % 3 === 0) { ctx.fillStyle = col.card; ctx.fillRect(x + w / 2 - 3, gy - h + 8, 6, 18); ctx.fillRect(x + w / 2 - 9, gy - h + 14, 18, 6); ctx.fillStyle = col.card2; }
+    }
+    // ground
+    ctx.fillStyle = col.muted; ctx.fillRect(0, gy, W, 2);
+    const dash = 46, doff = g.dist % dash;
+    for (let x = -doff; x < W; x += dash) ctx.fillRect(x, gy + 10, 16, 2);
+
+    if (g.obs && g.obs.x > W + 10 && !g.obs.fly) {           // incoming warning at the right edge
+      const pulse = 0.6 + 0.4 * Math.sin(g.t * 10);
+      ctx.globalAlpha = pulse; ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(W - 8, gy - 22); ctx.lineTo(W - 26, gy - 34); ctx.lineTo(W - 26, gy - 10); ctx.fill();
+      ctx.globalAlpha = 1;
+    } else if (g.obs) drawObstacle(g.obs, gy);
+    drawRunner(rx, gy - g.y);
+
+    ctx.font = 'bold 18px system-ui, sans-serif'; ctx.textAlign = 'center';
+    for (const f of g.floats) { ctx.globalAlpha = Math.min(1, f.life * 2); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawRunner(x, footY) {
+    const stumbling = g.t < g.stumbleUntil;
+    const phase = g.y > 0 ? 0 : Math.sin(g.dist / 14);
+    ctx.save(); ctx.translate(x, footY);
+    if (stumbling) ctx.rotate(0.35 + Math.sin(g.t * 30) * 0.06);
+    ctx.lineCap = 'round';
+    // legs
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(-8 * phase, 0); ctx.moveTo(0, -22); ctx.lineTo(8 * phase, 0); ctx.stroke();
+    // white coat
+    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    roundRect(-12, -50, 24, 32, 6); ctx.fill(); ctx.stroke();
+    // red cross on coat
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(3, -44, 3, 9); ctx.fillRect(0.5, -41, 8, 3);
+    // arm swinging
+    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(0, -44); ctx.lineTo(10 * -phase, -28); ctx.stroke();
+    // stethoscope
+    ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(-2, -46, 7, 0.2, Math.PI - 0.2); ctx.stroke();
+    // head + hair
+    ctx.fillStyle = '#c68642'; ctx.beginPath(); ctx.arc(0, -60, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.arc(0, -63, 10, Math.PI, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(4, -62, 2.5, 2.5);
+    ctx.restore();
+  }
+
+  function drawObstacle(o, gy) {
+    ctx.save();
+    ctx.translate(o.x, gy + (o.fly ? o.fly.y : 0));
+    if (o.fly) ctx.rotate(o.fly.r);
+    if (o.type === 'pill') {
+      ctx.fillStyle = '#f97316'; roundRect(-13, -34, 26, 34, 4); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; roundRect(-15, -42, 30, 9, 3); ctx.fill(); ctx.fillRect(-10, -24, 20, 10);
+      ctx.fillStyle = '#f97316'; ctx.fillRect(-6, -21, 12, 3);
+    } else if (o.type === 'syringe') {
+      ctx.fillStyle = '#64748b'; ctx.fillRect(-11, -4, 22, 4); ctx.fillRect(-2, -14, 4, 10);   // plunger
+      ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.5;
+      roundRect(-7, -46, 14, 32, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(-5, -32, 10, 16);                               // liquid
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -46); ctx.lineTo(0, -60); ctx.stroke();
+    } else {
+      const bob = o.fly ? 0 : Math.sin(g.t * 6) * 3, cy = -20 + bob;
+      ctx.fillStyle = '#22c55e';
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + g.t; ctx.beginPath(); ctx.arc(Math.cos(a) * 20, cy + Math.sin(a) * 20, 4, 0, Math.PI * 2); ctx.fill(); }
+      ctx.beginPath(); ctx.arc(0, cy, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#14532d'; ctx.beginPath(); ctx.arc(-5, cy - 3, 2.5, 0, Math.PI * 2); ctx.arc(5, cy - 3, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+
+  function finish(quit) {
+    if (!g.running) return;
+    stop();
+    const correct = g.log.filter((l) => l.ok).length, total = g.log.length;
+    const acc = total ? Math.round((correct / total) * 100) : 0;
+    const prevBest = store.get().best.medirunner || 0;
+    store.recordRound({ game: 'medirunner', score: g.score, correct, total,
+      wrongIds: g.log.filter((l) => !l.ok).map((l) => l.q.id), rightIds: g.log.filter((l) => l.ok).map((l) => l.q.id) });
+    const rank = quit ? 0 : store.addScore('medirunner', { score: g.score, acc, date: new Date().toLocaleDateString('en-IN') });
+    fx.end();
+    const wrongLog = g.log.filter((l) => !l.ok);
+    showResult({
+      title: quit ? 'Race ended' : '🏁 Finish line!', score: g.score,
+      isBest: g.score > prevBest, best: prevBest,
+      stats: [[`${correct}/${total}`, 'correct'], [`${acc}%`, 'accuracy'], [g.bestStreak, 'best streak']],
+      extraHtml: rank ? `<p class="center muted">#${rank} on your local high-score board</p>` : `<p class="center muted small">Ended early — not saved on the high-score board.</p>`,
+      log: wrongLog.length ? wrongLog : [], pickHash: '#/pick/medirunner'
+    });
+    if (!wrongLog.length && total) document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="card center">🎯 No wrong answers — perfect run!</div>');
+  }
+}
