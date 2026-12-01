@@ -14,9 +14,9 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
     <a class="btn ghost" href="#/home">🏠 Home</a>
     ${extraHtml}
     ${log.length ? `<h2>Answers & explanations</h2>` : ''}
-    ${log.map(({ q, picked, ok }, n) => `
+    ${log.map(({ q, picked, ok, fixed }, n) => `
       <div class="card review ${ok ? 'ok' : 'no'}">
-        <div class="muted small">Q${n + 1} · ${ok ? '✅ Correct' : picked == null ? '⏰ Too late' : '❌ Wrong'} ${q.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div>
+        <div class="muted small">Q${n + 1} · ${ok ? '✅ Correct' : picked == null ? '⏰ Too late' : '❌ Wrong'}${fixed ? ' · ✅ right later' : ''} ${q.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div>
         <div style="font-weight:600;margin-top:4px">${esc(q.question)}</div>
         ${ok || picked == null ? '' : `<div class="ans">Your answer: <s>${esc(q.options[picked])}</s></div>`}
         <div class="ans">✔ <b>${esc(q.options[q.answer])}</b></div>

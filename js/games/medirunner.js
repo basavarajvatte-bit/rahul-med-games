@@ -142,7 +142,13 @@ function run(all) {
     }
   }
 
+  // Wrong questions come back later in the same race (after 2 other questions) until answered right.
+  const retry = [];            // { q, due }
+  let asked = 0;
   function pickQuestion() {
+    asked++;
+    const back = retry.find((r) => asked >= r.due);
+    if (back) return withChoices(back.q, true);
     const lvl = levelAt(g.t);
     let pool = all.filter((q) => !used.has(q.id) && q.difficulty === lvl);
     if (!pool.length) pool = all.filter((q) => !used.has(q.id) && q.difficulty <= lvl);
@@ -150,16 +156,20 @@ function run(all) {
     if (!pool.length) { used.clear(); pool = all; }
     const q = pool[(Math.random() * pool.length) | 0];
     used.add(q.id);
+    return withChoices(q, false);
+  }
+  function withChoices(q, again) {
     const wrongs = q.options.map((_, i) => i).filter((i) => i !== q.answer);
-    return { q, choices: shuffle([q.answer, wrongs[(Math.random() * wrongs.length) | 0]]) };
+    return { q, again, choices: shuffle([q.answer, wrongs[(Math.random() * wrongs.length) | 0]]) };
   }
 
   function ask() {
     g.obs.state = 'asking';
-    const { q, choices } = pickQuestion();
+    const { q, choices, again } = pickQuestion();
     g.q = q; g.qStart = g.t; g.qDone = false;
     panel.innerHTML = `
       <div class="row" style="margin-bottom:8px"><div class="bar" style="flex:1;margin:0"><i id="qbar" style="width:100%;transition:none"></i></div><b id="qpts" class="small">+${qPoints(1)} pts</b></div>
+      ${again ? '<div class="badge warn" style="margin-bottom:6px">🔁 Try again — you missed this one</div>' : ''}
       <div class="mr-q">${esc(q.question)}</div>
       <div class="mr-opts">${choices.map((k) => `<button class="opt" data-k="${k}">${esc(q.options[k])}</button>`).join('')}</div>`;
     panel.querySelectorAll('.opt').forEach((b) => b.onclick = () => resolve(+b.dataset.k));
@@ -179,15 +189,18 @@ function run(all) {
       const pts = qPoints(ptsFactor(g.t - g.qStart)); // uses the streak this answer creates
       g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak);
       g.score += pts; addFloat(`+${pts}`, '#22c55e'); fx.right();
+      const r = retry.findIndex((x) => x.q === q); if (r >= 0) retry.splice(r, 1);
       if (o) o.state = 'cleared';
     } else {
       g.streak = 0; addFloat(pick == null ? 'Too late!' : 'Oops!', '#ef4444'); fx.wrong();
       if (o) o.state = 'failed';
+      const r = retry.find((x) => x.q === q);
+      if (r) r.due = asked + 3; else retry.push({ q, due: asked + 3 });
     }
     $('ms').textContent = g.score;
     $('mm').textContent = 'x' + mult(g.streak);
     const qRef = q;
-    setTimeout(() => { if (g.running && g.qDone && g.q === qRef) idlePanel(ok ? streakMsg() : 'Keep running!'); }, ok ? 650 : 1400);
+    setTimeout(() => { if (g.running && g.qDone && g.q === qRef) idlePanel(ok ? streakMsg() : '🔁 This question will come back — get it right next time!'); }, ok ? 650 : 1400);
   }
 
   function qPoints(f) { return Math.max(1, Math.round((BASE[g.q?.difficulty] || 10) * mult(g.streak + 1) * f)); }
@@ -289,12 +302,16 @@ function run(all) {
       wrongIds: g.log.filter((l) => !l.ok).map((l) => l.q.id), rightIds: g.log.filter((l) => l.ok).map((l) => l.q.id) });
     const rank = quit ? 0 : store.addScore('medirunner', { score: g.score, acc, date: new Date().toLocaleDateString('en-IN') });
     fx.end();
-    const wrongLog = g.log.filter((l) => !l.ok);
+    // each missed question once (last wrong attempt), marked if it was answered right later
+    const missed = new Map();
+    for (const l of g.log) if (!l.ok) missed.set(l.q.id, l);
+    const wrongLog = [...missed.values()].map((l) => ({ ...l, fixed: !retry.some((r) => r.q === l.q) }));
+    const fixedCount = wrongLog.filter((l) => l.fixed).length;
     showResult({
       title: quit ? 'Race ended' : '🏁 Finish line!', score: g.score,
       isBest: g.score > prevBest, best: prevBest,
       stats: [[`${correct}/${total}`, 'correct'], [`${acc}%`, 'accuracy'], [g.bestStreak, 'best streak']],
-      extraHtml: rank ? `<p class="center muted">#${rank} on your local high-score board</p>` : `<p class="center muted small">Ended early — not saved on the high-score board.</p>`,
+ extraHtml: (wrongLog.length ? `<p class="center">🔁 Fixed in the race: <b>${fixedCount} of ${wrongLog.length}</b> missed questions</p>` : '') + (rank ? `<p class="center muted">#${rank} on your local high-score board</p>` : `<p class="center muted small">Ended early — not saved on the high-score board.</p>`),
       log: wrongLog.length ? wrongLog : [], pickHash: '#/pick/medirunner'
     });
     if (!wrongLog.length && total) document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="card center">🎯 No wrong answers — perfect run!</div>');
