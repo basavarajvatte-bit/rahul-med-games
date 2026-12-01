@@ -6,6 +6,7 @@ import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
 import { fx } from '../fx.js';
 import { showResult } from '../result.js';
+import { streakMult as mult, saveSession } from '../scoring.js';
 
 const ROUND = 120;          // seconds per race
 const FREE_TIME = 4;        // full points if answered within this many seconds
@@ -14,7 +15,6 @@ const ASK_AT = 3.5;         // ask when obstacle is this many seconds away
 const GRAV = 2600, JUMP_V = 820;
 const BASE = { 1: 10, 2: 15, 3: 20 };
 const TYPES = ['pill', 'syringe', 'virus'];
-const mult = (s) => Math.min(4, 1 + Math.floor(s / 3));
 const speedAt = (t) => 260 + 300 * Math.min(1, t / ROUND);   // px/s, rises over the round
 const levelAt = (t) => (t < 40 ? 1 : t < 80 ? 2 : 3);          // question difficulty rises too
 
@@ -309,21 +309,14 @@ function run(all) {
   function finish(quit) {
     if (!g.running) return;
     stop();
-    const correct = g.log.filter((l) => l.ok).length, total = g.log.length;
-    const acc = total ? Math.round((correct / total) * 100) : 0;
-    const prevBest = store.get().best.medirunner || 0;
-    store.recordRound({ game: 'medirunner', score: g.score, correct, total,
-      wrongIds: g.log.filter((l) => !l.ok).map((l) => l.q.id), rightIds: g.log.filter((l) => l.ok).map((l) => l.q.id) });
-    const rank = quit ? 0 : store.addScore('medirunner', { score: g.score, acc, date: new Date().toLocaleDateString('en-IN') });
+    const { correct, total, acc, rank, prevBest, isBest, missed } = saveSession({ game: 'medirunner', score: g.score, log: g.log, board: !quit });
     fx.end();
-    // each missed question once (last wrong attempt), marked if it was answered right later
-    const missed = new Map();
-    for (const l of g.log) if (!l.ok) missed.set(l.q.id, l);
-    const wrongLog = [...missed.values()].map((l) => ({ ...l, fixed: !retry.some((r) => r.q === l.q) }));
+    // missed questions, marked if they were answered right later in the race
+    const wrongLog = missed.map((l) => ({ ...l, fixed: !retry.some((r) => r.q === l.q) }));
     const fixedCount = wrongLog.filter((l) => l.fixed).length;
     showResult({
       title: quit ? 'Race ended' : '🏁 Finish line!', score: g.score,
-      isBest: g.score > prevBest, best: prevBest,
+      isBest, best: prevBest || 0,
       stats: [[`${correct}/${total}`, 'correct'], [`${acc}%`, 'accuracy'], [g.bestStreak, 'best streak']],
  extraHtml: (wrongLog.length ? `<p class="center">🔁 Fixed in the race: <b>${fixedCount} of ${wrongLog.length}</b> missed questions</p>` : '') + (rank ? `<p class="center muted">#${rank} on your local high-score board</p>` : `<p class="center muted small">Ended early — not saved on the high-score board.</p>`),
       log: wrongLog.length ? wrongLog : [], pickHash: '#/pick/medirunner'

@@ -2,6 +2,7 @@ import { store } from './store.js';
 import { getIndex } from './content.js';
 import { startQuizBlitz } from './games/quizblitz.js';
 import { startMediRunner } from './games/medirunner.js';
+import { startShooter } from './games/shooter.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
@@ -14,7 +15,8 @@ export const GAMES = [
   { id: 'swipe', name: 'True/False Swipe', ic: '👆', desc: 'Swipe fast', phase: 3 },
   { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', phase: 6 },
   { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', phase: 6 },
-  { id: 'medirunner', name: 'Medi Runner', ic: '🏃‍♂️', desc: '2-min race, answer to jump', ready: true, start: startMediRunner }
+  { id: 'medirunner', name: 'Medi Runner', ic: '🏃‍♂️', desc: '2-min race, answer to jump', ready: true, start: startMediRunner },
+  { id: 'shooter', name: 'Answer Shooter', ic: '🎯', desc: 'Shoot the right answer', ready: true, direct: true, start: startShooter }
 ];
 
 const app = document.getElementById('app');
@@ -74,7 +76,7 @@ function homeScreen() {
 
 function gamesScreen() {
   render(`<h1>Choose a game</h1><div class="grid">${GAMES.map((g) => g.ready
-    ? `<a class="tile" href="#/pick/${g.id}"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="muted small">${g.desc}</span></a>`
+    ? `<a class="tile" href="${g.direct ? `#/play/${g.id}/all/all` : `#/pick/${g.id}`}"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="muted small">${g.desc}</span></a>`
     : `<div class="tile locked" aria-disabled="true"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="badge">Coming · Phase ${g.phase}</span></div>`
   ).join('')}</div>`);
 }

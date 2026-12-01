@@ -22,6 +22,9 @@ function buzz(pattern) {
 export const fx = {
   right() { tone(660, 120); setTimeout(() => tone(880, 160), 90); buzz(20); },
   wrong() { tone(200, 250, 'square', 0.05); buzz([60, 40, 60]); },
+  miss() { tone(320, 90, 'triangle', 0.05); buzz(15); },
+  shoot() { tone(900, 60, 'square', 0.025); },
+  gold() { [784, 988, 1175, 1568].forEach((f, i) => setTimeout(() => tone(f, 140), i * 90)); buzz([30, 30, 30]); },
   tick() { tone(1000, 40, 'sine', 0.03); },
   end() { [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 180), i * 130)); buzz(80); }
 };

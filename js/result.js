@@ -1,7 +1,7 @@
 // Shared result screen: big score, stats, buttons, then answers with explanations.
 import { render, esc } from './app.js';
 
-export function showResult({ title, score, isBest, best, stats, extraHtml = '', log, pickHash }) {
+export function showResult({ title, score, isBest, best, stats, extraHtml = '', log, pickHash, pickLabel = '📚 Change topic' }) {
   render(`
     <div class="card center">
       <h1>${title}</h1>
@@ -10,7 +10,7 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
       <div class="row" style="margin-top:14px">${stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span class="small">${l}</span></div>`).join('')}</div>
     </div>
     <button class="btn" id="again">🔁 Play again</button>
-    <a class="btn secondary" href="${pickHash}">📚 Change topic</a>
+    <a class="btn secondary" href="${pickHash}">${pickLabel}</a>
     <a class="btn ghost" href="#/home">🏠 Home</a>
     ${extraHtml}
     ${log.length ? `<h2>Answers & explanations</h2>` : ''}

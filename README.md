@@ -7,7 +7,8 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 
 ## Phase status
 - [x] Phase 1 – Setup, PWA, Home screen, JSON content system, **Quiz Blitz**
-- [x] Extra – **Medi Runner** (2-minute endless runner with quick questions, local high-score board)
+- [x] Extra – **Medi Runner** (2-minute runner with questions, retry of missed questions, pause, local high scores)
+- [x] Extra – **Answer Shooter** (shoot the balloon with the right answer; endless, moving targets, golden streak bonus)
 - [ ] Phase 2 – XP / levels / streak, Revise queue (ts-fsrs), stats
 - [ ] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [ ] Phase 4 – Diagnose the Patient
@@ -26,6 +27,8 @@ js/content.js         loads questions from /data
 js/fx.js              sound + vibration
 js/games/quizblitz.js Quiz Blitz game
 js/games/medirunner.js Medi Runner game (canvas)
+js/games/shooter.js   Answer Shooter game (canvas)
+js/scoring.js         shared scoring + session saving
 js/result.js          shared result screen
 data/index.json       list of subjects → topics → file
 data/<subject>/<topic>.json   the questions
@@ -66,5 +69,7 @@ Rules:
 (Phase 7 will add an Admin screen with a "Bulk add" box so questions can be pasted as plain text.)
 
 ## Licence notes
+See CREDITS.md for every library and asset.
+
 Original code. Medi Runner's game feel is inspired by the BSD-licensed Chromium offline runner; no code, sprites or Google branding are used (the doctor, pill bottle, syringe and virus are drawn from simple shapes). Ideas only (no code) taken from OpenLabyrinth / other GPL or non-commercial projects.
 Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.

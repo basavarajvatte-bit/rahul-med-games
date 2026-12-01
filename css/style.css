@@ -111,3 +111,10 @@ h2 { font-size: 19px; margin: 22px 0 10px; }
 .mr-pause { position: absolute; inset: 0; z-index: 2; border: 0; background: rgba(15,23,42,.72); color: #fff;
   font-size: 24px; font-weight: 800; cursor: pointer; padding: 16px; }
 .mr-pause .muted { color: #cbd5e1; font-weight: 500; }
+
+/* Answer Shooter */
+.as-hud { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.as-topic { flex: 1; font-size: 14px; font-weight: 700; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-stage { position: relative; height: calc(100dvh - 240px); min-height: 460px; max-height: 860px; background: var(--card);
+  border-radius: var(--radius); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.as-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
