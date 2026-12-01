@@ -10,6 +10,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Extra – **Medi Runner** (2-minute runner with questions, retry of missed questions, pause, local high scores)
 - [x] Extra – **Answer Shooter** (shoot the balloon with the right answer; endless, moving targets, golden streak bonus)
 - [x] Phase 2 – XP / levels / streak / badges, Revise queue (spaced repetition), stats & weak topics
+- [x] Extra – **PDF → Questions** (offline or Gemini AI, Review screen, decks, export/import)
 - [ ] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [ ] Phase 4 – Diagnose the Patient
 - [ ] Phase 5 – Lab Detective, Code Blue
@@ -32,6 +33,10 @@ js/scoring.js         shared scoring + session saving
 js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
 js/stats.js           My progress: level, badges, subjects, weak topics
+js/idb.js             IndexedDB storage for PDF decks
+js/pdf/*.js           PDF reading, cleaning, offline + AI question makers, validation, screens
+vendor/pdfjs/         pdf.js (Apache-2.0)
+prompts/              AI prompt text
 js/result.js          shared result screen
 data/index.json       list of subjects → topics → file
 data/<subject>/<topic>.json   the questions
@@ -70,6 +75,14 @@ Rules:
 4. Bump `VERSION` in `sw.js` (e.g. `medquest-v2`) so installed apps refresh.
 
 (Phase 7 will add an Admin screen with a "Bulk add" box so questions can be pasted as plain text.)
+
+## Make questions from a PDF (in the app)
+Home → **📄 Make questions from a PDF** → Upload → choose pages → Offline or AI → **Review** (✔ Approve / ✏ Edit / 🗑 Delete).
+Only approved questions are played. Each PDF becomes a **deck** (My PDF decks: rename, export/import `.json`, delete).
+In any game's picker, **Play from** lets you choose All questions, My PDF decks, or one deck.
+- Offline mode: simple pattern-based questions (marked *auto-simple*).
+- AI mode: Settings → *AI question maker* → paste your free Google Gemini key. The prompt is in `prompts/pdf_questions.txt`.
+- The PDF itself is never stored; only questions + page numbers are kept (in IndexedDB on the device).
 
 ## Licence notes
 See CREDITS.md for every library and asset.

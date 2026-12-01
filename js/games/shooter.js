@@ -13,8 +13,8 @@ const BULLET_SPEED = 950;          // px per second
 const MAX_ANGLE = 1.2;             // ~70° either side of straight up
 const COLORS = ['#f472b6', '#f59e0b', '#2dd4bf'];
 
-export async function startShooter() {
-  const all = await getQuestions({ subject: 'all', topic: 'all', type: 'mcq' });
+export async function startShooter({ subject = 'all', topic = 'all' } = {}) {
+  const all = (await getQuestions({ subject, topic, type: 'mcq' })).filter((q) => q.options.length >= 3);   // needs 3 balloons
   if (!all.length) { render(`<div class="card"><b>No questions yet.</b></div>`); return; }
   const board = store.board('shooter').slice(0, 5);
   render(`<div class="card center">

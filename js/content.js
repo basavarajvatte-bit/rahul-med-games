@@ -19,14 +19,43 @@ export async function getTopic(subjectId, topicId) {
   return topicCache.get(topic.file);
 }
 
-// subjectId may be 'all'; topicId may be 'all'
+// subjectId may be 'all', 'deck:all' (all PDF decks) or 'deck:<id>'; topicId may be 'all'.
+// 'all' = built-in questions + approved questions from the student's PDF decks.
 export async function getQuestions({ subject = 'all', topic = 'all', type = 'mcq' } = {}) {
+  if (subject.startsWith('deck:')) return deckQuestions(subject.slice(5), type);
+  const extra = subject === 'all' && topic === 'all' ? await deckQuestions('all', type) : [];
+  return [...await builtIn({ subject, topic, type }), ...extra];
+}
+
+async function builtIn({ subject, topic, type }) {
   const idx = await getIndex();
   const subjects = subject === 'all' ? idx.subjects : idx.subjects.filter((s) => s.id === subject);
   const jobs = [];
   for (const s of subjects) for (const t of s.topics) if (topic === 'all' || t.id === topic) jobs.push(getTopic(s.id, t.id));
   const lists = await Promise.all(jobs);
   return lists.flat().filter((q) => !type || q.type === type);
+}
+
+// Approved PDF-deck questions in the game format. Only types with answer options can be played as MCQs.
+export async function deckQuestions(deckId = 'all', type = 'mcq') {
+  try {
+    const { idb } = await import('./idb.js');
+    const decks = new Map((await idb.all('decks')).map((d) => [d.id, d]));
+    const qs = deckId === 'all' ? await idb.all('questions') : await idb.byDeck(deckId);
+    return qs.filter((q) => q.status === 'approved' && decks.has(q.deckId))
+      .filter((q) => type !== 'mcq' || (q.options?.length >= 2 && q.answer >= 0))
+      .map((q) => ({ ...q, kind: q.type, type: type === 'mcq' ? 'mcq' : q.type, verified: false,
+        reference: { book: `My deck: ${decks.get(q.deckId).name}`, chapter: `page ${q.page}` } }));
+  } catch { return []; }   // IndexedDB unavailable
+}
+
+export async function listDecks() {
+  try {
+    const { idb } = await import('./idb.js');
+    const decks = await idb.all('decks'), qs = await idb.all('questions');
+    return decks.map((d) => ({ ...d, approved: qs.filter((q) => q.deckId === d.id && q.status === 'approved' && q.options?.length >= 2).length }))
+      .filter((d) => d.approved).sort((a, b) => b.created.localeCompare(a.created));
+  } catch { return []; }
 }
 
 async function fetchJSON(path) {

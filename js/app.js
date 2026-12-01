@@ -1,7 +1,9 @@
 import { store, levelInfo } from './store.js';
 import { reviseScreen } from './revise.js';
 import { statsScreen } from './stats.js';
-import { getIndex } from './content.js';
+import { getIndex, listDecks } from './content.js';
+import { pdfScreen, reviewScreen, decksScreen } from './pdf/screens.js';
+import { aiKey, aiConfig, PROVIDERS } from './pdf/ai.js';
 import { startQuizBlitz } from './games/quizblitz.js';
 import { startMediRunner } from './games/medirunner.js';
 import { startShooter } from './games/shooter.js';
@@ -18,7 +20,7 @@ export const GAMES = [
   { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', phase: 6 },
   { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', phase: 6 },
   { id: 'medirunner', name: 'Medi Runner', ic: '🏃‍♂️', desc: '2-min race, answer to jump', ready: true, start: startMediRunner },
-  { id: 'shooter', name: 'Answer Shooter', ic: '🎯', desc: 'Shoot the right answer', ready: true, direct: true, start: startShooter }
+  { id: 'shooter', name: 'Answer Shooter', ic: '🎯', desc: 'Shoot the right answer', ready: true, start: startShooter }
 ];
 
 const app = document.getElementById('app');
@@ -48,6 +50,9 @@ async function route() {
     if (page === 'settings') return settingsScreen();
     if (page === 'revise') return reviseScreen();
     if (page === 'stats') return statsScreen();
+    if (page === 'pdf') return pdfScreen();
+    if (page === 'decks') return decksScreen();
+    if (page === 'review') return reviewScreen(...args);
     return homeScreen();
   } catch (e) {
     console.error(e);
@@ -76,6 +81,7 @@ function homeScreen() {
     <a class="btn secondary" href="#/games">🎮 All games</a>
     <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
     <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
+    <a class="btn secondary" href="#/pdf">📄 Make questions from a PDF</a>
     <div class="card" style="margin-top:12px">
       <div class="row"><span style="font-size:28px">📅</span><div><b>Daily Challenge</b><div class="muted small">10 mixed questions every day — coming in Phase 6</div></div></div>
     </div>
@@ -97,9 +103,15 @@ async function pickScreen(gameId, subjectId) {
   if (!subjectId) {
     const ready = idx.subjects.filter((s) => s.topics.length);
     const soon = idx.subjects.filter((s) => !s.topics.length);
-    render(`<h1>${game.ic} ${game.name}</h1><p class="muted">Pick a subject</p>
+    const decks = await listDecks();
+    render(`<h1>${game.ic} ${game.name}</h1>
+      ${decks.length ? `<p class="muted">Play from</p><div class="list">
+        <a href="#/play/${gameId}/all/all"><span class="ic">🎲</span><b>All questions</b><span class="spacer"></span><span class="badge">built-in + decks</span></a>
+        <a href="#/play/${gameId}/deck:all/all"><span class="ic">📚</span><b>My PDF decks</b><span class="spacer"></span><span class="badge">${decks.reduce((a, d) => a + d.approved, 0)} Qs</span></a>
+        ${decks.map((d) => `<a href="#/play/${gameId}/deck:${d.id}/all"><span class="ic">📄</span><b>${esc(d.name)}</b><span class="spacer"></span><span class="badge">${d.approved} Qs</span></a>`).join('')}
+      </div><p class="muted">Or pick a subject</p>` : `<p class="muted">Pick a subject</p>`}
       <div class="list">
-        <a href="#/play/${gameId}/all/all"><span class="ic">🎲</span><b>Mixed – all subjects</b></a>
+        ${decks.length ? '' : `<a href="#/play/${gameId}/all/all"><span class="ic">🎲</span><b>Mixed – all subjects</b></a>`}
         ${ready.map((s) => `<a href="#/pick/${gameId}/${s.id}"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><span class="spacer"></span><span class="badge">${s.topics.length} topics</span></a>`).join('')}
       </div>
       <h2>Coming soon</h2>
@@ -121,7 +133,10 @@ async function playScreen(gameId, subjectId = 'all', topicId = 'all') {
   const idx = await getIndex();
   const subject = idx.subjects.find((s) => s.id === subjectId);
   const topic = subject?.topics.find((t) => t.id === topicId);
-  const label = `${game.name} · ${subject ? subject.name : 'Mixed'}${topic ? ' – ' + topic.name : ''}`;
+  let from = subject ? subject.name : 'Mixed';
+  if (subjectId === 'deck:all') from = 'My PDF decks';
+  else if (subjectId.startsWith('deck:')) from = (await listDecks()).find((d) => d.id === subjectId.slice(5))?.name || 'PDF deck';
+  const label = `${game.name} · ${from}${topic ? ' – ' + topic.name : ''}`;
   store.setLastGame({ game: gameId, subject: subjectId, topic: topicId, label });
   await game.start({ subject: subjectId, topic: topicId, label });
 }
@@ -133,7 +148,21 @@ function settingsScreen() {
     ${sw('theme', '🌙 Dark mode', s.theme === 'dark')}
     ${sw('sound', '🔊 Sound effects', s.sound)}
     ${sw('vibration', '📳 Vibration (Android)', s.vibration)}
-    <p class="muted small">Your progress is saved only on this device.</p>`);
+    <p class="muted small">Your progress is saved only on this device.</p>
+    <h2>🤖 AI question maker (for PDFs)</h2>
+    <div class="card form">
+      <label>AI provider<select id="aiProv"><option value="gemini">${PROVIDERS.gemini.name}</option></select></label>
+      <label>Model<select id="aiModel">${PROVIDERS.gemini.models.map((m) => `<option value="${m.id}" ${m.id === aiConfig.get().model ? 'selected' : ''}>${m.label}</option>`).join('')}</select></label>
+      <div id="keyState"></div>
+      <label>Your AI API key<input type="password" id="aiKeyIn" placeholder="Paste your key here" autocomplete="off" spellcheck="false"></label>
+      <div class="row"><button class="btn-sm go" id="aiSave">💾 Save key</button><button class="btn-sm danger" id="aiDel">🗑 Delete key</button></div>
+      <p class="muted small">Your key is saved only on this device and is sent only to Google when you make AI questions. Never share it with anyone.</p>
+    </div>`);
+  const keyState = () => { const k = aiKey.get(); document.getElementById('keyState').innerHTML = k ? `<p class="small" style="color:var(--good)">✓ Key saved on this device (ends with …${esc(k.slice(-4))})</p>` : `<p class="small muted">No key saved yet.</p>`; };
+  keyState();
+  document.getElementById('aiModel').onchange = (e) => aiConfig.set({ model: e.target.value });
+  document.getElementById('aiSave').onclick = () => { const v = document.getElementById('aiKeyIn').value.trim(); if (!v) return; aiKey.set(v); document.getElementById('aiKeyIn').value = ''; keyState(); };
+  document.getElementById('aiDel').onclick = () => { aiKey.clear(); keyState(); };
   app.querySelectorAll('input[data-k]').forEach((el) => el.onchange = () => {
     const k = el.dataset.k;
     store.setSetting(k, k === 'theme' ? (el.checked ? 'dark' : 'light') : el.checked);

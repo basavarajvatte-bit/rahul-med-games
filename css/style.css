@@ -128,3 +128,27 @@ h2 { font-size: 19px; margin: 22px 0 10px; }
 .bdg .ic { font-size: 28px; display: block; }
 .bdg.off { opacity: .35; filter: grayscale(1); }
 .chip-due { background: var(--bad); color: #fff; border-radius: 99px; padding: 1px 9px; font-size: 14px; margin-left: 6px; }
+
+/* PDF → Questions */
+.form { display: grid; gap: 12px; }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.form input:not([type=radio]), .form select, .form textarea, .flt select, #dname {
+  width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--card2); border: 2px solid transparent;
+  border-radius: 12px; padding: 11px 12px; min-height: 48px; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--accent); }
+.form .row input { flex: 1; }
+.radio { display: flex !important; grid-template-columns: none; align-items: flex-start; gap: 10px; font-weight: 400 !important; padding: 8px 0; }
+.radio input[type=radio] { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 22px; accent-color: var(--accent); }
+.radio.off { opacity: .55; }
+.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.flt { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.flt select { min-height: 44px; padding: 8px; font-size: 15px; }
+.btn-sm { border: 0; border-radius: 10px; background: var(--card2); color: var(--text); font: inherit; font-size: 15px; font-weight: 600;
+  padding: 10px 12px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; }
+.btn-sm.go { background: var(--good); color: #fff; }
+.btn-sm.danger { color: var(--bad); }
+.ropts div { padding: 3px 0; }
+.ropts .ok { color: var(--good); font-weight: 700; }
+.pairs div { padding: 3px 0; }
+details summary { cursor: pointer; padding: 6px 0; }
+label.btn { cursor: pointer; }

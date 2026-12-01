@@ -1,0 +1,75 @@
+// AI question maker. Sends ONE text chunk at a time to the student's own AI provider key.
+// The key lives only in this device's localStorage and goes only to the provider's API.
+const KEY_STORE = 'medquest.aikey';           // kept apart from progress data on purpose
+const CFG_STORE = 'medquest.aicfg';
+
+// ---- provider adapters (add more providers here later) ----
+export const PROVIDERS = {
+  gemini: {
+    name: 'Google Gemini',
+    models: [
+      { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (more free requests)', waitMs: 5000 },
+      { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (smarter, fewer free requests)', waitMs: 13000 }
+    ],
+    async generate({ key, model, prompt, signal }) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: 'POST', signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.3, responseMimeType: 'application/json' } })
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        const err = new Error(res.status === 429 ? 'Free limit reached for now (429).' : res.status === 400 || res.status === 403 ? 'The API key was not accepted.' : `AI error ${res.status}`);
+        err.status = res.status; err.detail = body.slice(0, 300);
+        throw err;
+      }
+      const data = await res.json();
+      return (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+    }
+  }
+};
+
+export const aiKey = {
+  get: () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } },
+  set: (k) => { try { localStorage.setItem(KEY_STORE, k.trim()); } catch { /* blocked */ } },
+  clear: () => { try { localStorage.removeItem(KEY_STORE); } catch { /* blocked */ } }
+};
+export const aiConfig = {
+  get: () => { try { return { provider: 'gemini', model: PROVIDERS.gemini.models[0].id, privacyOk: false, ...JSON.parse(localStorage.getItem(CFG_STORE) || '{}') }; } catch { return { provider: 'gemini', model: PROVIDERS.gemini.models[0].id }; } },
+  set: (patch) => { try { localStorage.setItem(CFG_STORE, JSON.stringify({ ...aiConfig.get(), ...patch })); } catch { /* blocked */ } }
+};
+
+let template = null;
+export async function buildPrompt(chunk, { subject, n }) {
+  template ||= await (await fetch('prompts/pdf_questions.txt')).text();
+  return template.replaceAll('{heading}', chunk.heading).replaceAll('{subject}', subject)
+    .replaceAll('{page}', String(chunk.page)).replaceAll('{n}', String(n)).replaceAll('{chunk}', chunk.text);
+}
+
+// Calls the provider with up to 2 retries (longer wait after a 429).
+export async function askAI(prompt, { signal, onWait } = {}) {
+  const cfg = aiConfig.get(), p = PROVIDERS[cfg.provider], key = aiKey.get();
+  if (!key) throw new Error('No AI key saved. Add it in Settings.');
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { return await p.generate({ key, model: cfg.model, prompt, signal }); }
+    catch (e) {
+      if (signal?.aborted || e.status === 400 || e.status === 403) throw e;
+      lastErr = e;
+      const wait = e.status === 429 ? 30000 * (attempt + 1) : 4000 * (attempt + 1);
+      onWait?.(wait, e);
+      await sleep(wait, signal);
+    }
+  }
+  throw lastErr;
+}
+
+export const waitBetweenCalls = () => (PROVIDERS[aiConfig.get().provider].models.find((m) => m.id === aiConfig.get().model)?.waitMs) || 6000;
+
+export function sleep(ms, signal) {
+  return new Promise((res, rej) => {
+    const t = setTimeout(res, ms);
+    signal?.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('Cancelled', 'AbortError')); }, { once: true });
+  });
+}
