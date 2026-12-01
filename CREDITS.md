@@ -6,7 +6,7 @@ MedQuest is original code. Every list below must stay complete when something ne
 | Library | Used for | Licence | Status |
 |---|---|---|---|
 | (none yet) | The app is plain HTML/CSS/JavaScript with no external libraries. | — | — |
-| ts-fsrs | Spaced repetition (Revise queue) | MIT | Planned for Phase 2 |
+| ts-fsrs | Spaced repetition (Revise queue) | MIT | **Not used yet** — could not be downloaded in the build environment. `js/srs.js` is MedQuest's own implementation of the published FSRS-4.5 formulas and default parameters; it can be swapped for ts-fsrs later. |
 | KAPLAY | Was requested for Answer Shooter | MIT | **Not used yet** — package downloads were blocked in the build environment, so Answer Shooter uses MedQuest's own canvas code instead. Can be switched in later. |
 
 ## Graphics

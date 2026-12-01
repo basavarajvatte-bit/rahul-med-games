@@ -1,7 +1,7 @@
 // Shared result screen: big score, stats, buttons, then answers with explanations.
 import { render, esc } from './app.js';
 
-export function showResult({ title, score, isBest, best, stats, extraHtml = '', log, pickHash, pickLabel = '📚 Change topic' }) {
+export function showResult({ title, score, isBest, best, stats, extraHtml = '', log, pickHash, pickLabel = '📚 Change topic', rewards }) {
   render(`
     <div class="card center">
       <h1>${title}</h1>
@@ -9,6 +9,7 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
       <div class="muted">points ${isBest ? '· 🏆 New best!' : `· best ${best}`}</div>
       <div class="row" style="margin-top:14px">${stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span class="small">${l}</span></div>`).join('')}</div>
     </div>
+    ${rewards ? rewardsHtml(rewards) : ''}
     <button class="btn" id="again">🔁 Play again</button>
     <a class="btn secondary" href="${pickHash}">${pickLabel}</a>
     <a class="btn ghost" href="#/home">🏠 Home</a>
@@ -25,4 +26,15 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
       </div>`).join('')}
   `);
   document.getElementById('again').onclick = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
+}
+
+// XP bar, level-up and new badges after a round
+export function rewardsHtml({ xp, levelUp, badges, level }) {
+  return `<div class="card">
+    <div class="row"><b>${level.icon} Level ${level.level} · ${level.title}</b><span class="spacer"></span>${xp ? `<span class="badge warn">+${xp} XP</span>` : ''}</div>
+    <div class="bar" style="margin:8px 0 4px"><i style="width:${level.pct}%"></i></div>
+    <div class="muted small">${level.xp - level.from} / ${level.to - level.from} XP to level ${level.level + 1}</div>
+    ${levelUp ? `<div class="levelup">⬆️ Level up! You are now <b>Level ${levelUp.level} · ${levelUp.title}</b></div>` : ''}
+    ${badges.map((b) => `<div class="levelup">🏅 New badge: <b>${b.ic} ${b.name}</b> — ${b.desc}</div>`).join('')}
+  </div>`;
 }

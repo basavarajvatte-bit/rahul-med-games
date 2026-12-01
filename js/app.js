@@ -1,4 +1,6 @@
-import { store } from './store.js';
+import { store, levelInfo } from './store.js';
+import { reviseScreen } from './revise.js';
+import { statsScreen } from './stats.js';
 import { getIndex } from './content.js';
 import { startQuizBlitz } from './games/quizblitz.js';
 import { startMediRunner } from './games/medirunner.js';
@@ -44,6 +46,8 @@ async function route() {
     if (page === 'pick') return pickScreen(...args);
     if (page === 'play') return playScreen(...args);
     if (page === 'settings') return settingsScreen();
+    if (page === 'revise') return reviseScreen();
+    if (page === 'stats') return statsScreen();
     return homeScreen();
   } catch (e) {
     console.error(e);
@@ -52,13 +56,16 @@ async function route() {
 }
 
 function homeScreen() {
-  const s = store.get(), streak = store.streak(), t = store.totals();
+  const s = store.get(), streak = store.streak(), t = store.totals(), lv = levelInfo(s.xp), q = store.queueInfo();
   const acc = t.total ? Math.round((t.correct / t.total) * 100) : 0;
   const last = s.lastGame;
   render(`
     <div class="card hero">
       <h1>Namaste, Doctor 👋</h1>
-      <p class="muted">Learn medicine by playing. Small rounds, big gains.</p>
+      <a href="#/stats" style="display:block;margin:4px 0 12px">
+        <div class="row"><b>${lv.icon} Level ${lv.level} · ${lv.title}</b><span class="spacer"></span><span class="small">${s.xp} XP</span></div>
+        <div class="bar" style="margin:6px 0 0;background:rgba(255,255,255,.3)"><i style="width:${lv.pct}%;background:#fff"></i></div>
+      </a>
       <div class="row">
         <div class="stat"><b>🔥 ${streak}</b><span class="small">day streak</span></div>
         <div class="stat"><b>${t.rounds}</b><span class="small">rounds</span></div>
@@ -67,6 +74,8 @@ function homeScreen() {
     </div>
     ${last ? `<a class="btn" href="#/play/${last.game}/${last.subject}/${last.topic}">▶ Continue: ${esc(last.label)}</a>` : `<a class="btn" href="#/pick/quizblitz">▶ Start Quiz Blitz</a>`}
     <a class="btn secondary" href="#/games">🎮 All games</a>
+    <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
+    <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
     <div class="card" style="margin-top:12px">
       <div class="row"><span style="font-size:28px">📅</span><div><b>Daily Challenge</b><div class="muted small">10 mixed questions every day — coming in Phase 6</div></div></div>
     </div>

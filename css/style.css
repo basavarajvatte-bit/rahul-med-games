@@ -118,3 +118,13 @@ h2 { font-size: 19px; margin: 22px 0 10px; }
 .as-stage { position: relative; height: calc(100dvh - 240px); min-height: 460px; max-height: 860px; background: var(--card);
   border-radius: var(--radius); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .as-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Phase 2: rewards, revise, stats */
+.levelup { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(245,158,11,.15); color: var(--text); }
+.pbar { height: 10px; background: var(--card2); border-radius: 99px; overflow: hidden; margin: 6px 0 2px; }
+.pbar > i { display: block; height: 100%; background: var(--good); }
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bdg { background: var(--card); border-radius: 14px; padding: 10px 6px; text-align: center; font-size: 13px; }
+.bdg .ic { font-size: 28px; display: block; }
+.bdg.off { opacity: .35; filter: grayscale(1); }
+.chip-due { background: var(--bad); color: #fff; border-radius: 99px; padding: 1px 9px; font-size: 14px; margin-left: 6px; }

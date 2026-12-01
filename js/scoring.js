@@ -6,14 +6,13 @@ export const streakMult = (streak) => Math.min(4, 1 + Math.floor(streak / 3));
 
 // Saves a finished session: progress, Revise queue (wrong ids), local high-score board.
 // log = [{ q, picked, ok }]. Returns numbers for the result screen.
-export function saveSession({ game, score, log, board = true }) {
+export function saveSession({ game, score, log, board = true, bestStreak = 0 }) {
   const correct = log.filter((l) => l.ok).length, total = log.length;
   const acc = total ? Math.round((correct / total) * 100) : 0;
   const prevBest = store.get().best[game];
-  store.recordRound({ game, score, correct, total,
-    wrongIds: log.filter((l) => !l.ok).map((l) => l.q.id), rightIds: log.filter((l) => l.ok).map((l) => l.q.id) });
+  const rewards = store.recordRound({ game, score, items: log, bestStreak });
   const rank = !board || total === 0 ? 0 : store.addScore(game, { score, acc, date: new Date().toLocaleDateString('en-IN') });
   const missed = new Map();                 // each missed question once (its last wrong attempt)
   for (const l of log) if (!l.ok) missed.set(l.q.id, l);
-  return { correct, total, acc, rank, prevBest, isBest: total > 0 && (prevBest === undefined || score > prevBest), missed: [...missed.values()] };
+  return { rewards, correct, total, acc, rank, prevBest, isBest: total > 0 && (prevBest === undefined || score > prevBest), missed: [...missed.values()] };
 }

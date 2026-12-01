@@ -307,10 +307,10 @@ function run(all) {
   function finish() {
     if (!g.running) return;
     stop();
-    const s = saveSession({ game: 'shooter', score: g.score, log: g.log });
+    const s = saveSession({ game: 'shooter', score: g.score, log: g.log, bestStreak: g.bestStreak });
     fx.end();
     showResult({
-      title: '🎯 Session over', score: g.score, isBest: s.isBest, best: s.prevBest ?? 0,
+      title: '🎯 Session over', score: g.score, isBest: s.isBest, best: s.prevBest ?? 0, rewards: s.rewards,
       stats: [[s.total, 'answered'], [`${s.acc}%`, 'accuracy'], [g.bestStreak, 'best streak']],
       extraHtml: s.rank ? `<p class="center muted">#${s.rank} on your local high-score board</p>` : '',
       log: s.missed, pickHash: '#/games', pickLabel: '🎮 Other games'

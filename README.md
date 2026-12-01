@@ -9,7 +9,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Phase 1 – Setup, PWA, Home screen, JSON content system, **Quiz Blitz**
 - [x] Extra – **Medi Runner** (2-minute runner with questions, retry of missed questions, pause, local high scores)
 - [x] Extra – **Answer Shooter** (shoot the balloon with the right answer; endless, moving targets, golden streak bonus)
-- [ ] Phase 2 – XP / levels / streak, Revise queue (ts-fsrs), stats
+- [x] Phase 2 – XP / levels / streak / badges, Revise queue (spaced repetition), stats & weak topics
 - [ ] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [ ] Phase 4 – Diagnose the Patient
 - [ ] Phase 5 – Lab Detective, Code Blue
@@ -29,6 +29,9 @@ js/games/quizblitz.js Quiz Blitz game
 js/games/medirunner.js Medi Runner game (canvas)
 js/games/shooter.js   Answer Shooter game (canvas)
 js/scoring.js         shared scoring + session saving
+js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
+js/revise.js          Revise queue screen
+js/stats.js           My progress: level, badges, subjects, weak topics
 js/result.js          shared result screen
 data/index.json       list of subjects → topics → file
 data/<subject>/<topic>.json   the questions

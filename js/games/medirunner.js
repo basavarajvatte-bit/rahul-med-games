@@ -309,14 +309,14 @@ function run(all) {
   function finish(quit) {
     if (!g.running) return;
     stop();
-    const { correct, total, acc, rank, prevBest, isBest, missed } = saveSession({ game: 'medirunner', score: g.score, log: g.log, board: !quit });
+    const { rewards, correct, total, acc, rank, prevBest, isBest, missed } = saveSession({ game: 'medirunner', score: g.score, log: g.log, board: !quit, bestStreak: g.bestStreak });
     fx.end();
     // missed questions, marked if they were answered right later in the race
     const wrongLog = missed.map((l) => ({ ...l, fixed: !retry.some((r) => r.q === l.q) }));
     const fixedCount = wrongLog.filter((l) => l.fixed).length;
     showResult({
       title: quit ? 'Race ended' : '🏁 Finish line!', score: g.score,
-      isBest, best: prevBest || 0,
+      isBest, best: prevBest || 0, rewards,
       stats: [[`${correct}/${total}`, 'correct'], [`${acc}%`, 'accuracy'], [g.bestStreak, 'best streak']],
  extraHtml: (wrongLog.length ? `<p class="center">🔁 Fixed in the race: <b>${fixedCount} of ${wrongLog.length}</b> missed questions</p>` : '') + (rank ? `<p class="center muted">#${rank} on your local high-score board</p>` : `<p class="center muted small">Ended early — not saved on the high-score board.</p>`),
       log: wrongLog.length ? wrongLog : [], pickHash: '#/pick/medirunner'

@@ -99,11 +99,9 @@ function run(pool) {
     if (reason === 'done') bonus = Math.floor(Math.max(0, endAt - Date.now()) / 1000) * 2;
     s.score += bonus;
     const correct = s.log.filter((l) => l.ok).length;
-    store.recordRound({
-      game: 'quizblitz', score: s.score, correct, total: s.log.length,
-      wrongIds: s.log.filter((l) => !l.ok).map((l) => l.q.id),
-      rightIds: s.log.filter((l) => l.ok).map((l) => l.q.id)
-    });
+    const best = store.get().best.quizblitz ?? 0;
+    s.rewards = store.recordRound({ game: 'quizblitz', score: s.score, items: s.log, bestStreak: s.bestStreak });
+    s.prevBest = best;
     fx.end();
     showResultQB(s, correct, bonus, reason);
   }
@@ -114,10 +112,10 @@ const multiplier = (streak) => Math.min(4, 1 + Math.floor(streak / 3));
 function showResultQB(s, correct, bonus, reason) {
   const total = s.log.length;
   const acc = total ? Math.round((correct / total) * 100) : 0;
-  const best = store.get().best.quizblitz || 0;
-  showResult({
+  const best = s.prevBest;
+  showResult({ rewards: s.rewards,
     title: reason === 'time' ? "⏰ Time's up!" : reason === 'done' ? '🏁 All questions done!' : 'Round ended',
-    score: s.score, isBest: s.score >= best && s.score > 0, best,
+    score: s.score, isBest: s.score > best && s.score > 0, best,
     stats: [[`${correct}/${total}`, 'correct'], [`${acc}%`, 'accuracy'], [s.bestStreak, 'best streak']],
     extraHtml: bonus ? `<p class="center"><span class="badge warn">+${bonus} time bonus</span></p>` : '',
     log: s.log, pickHash: '#/pick/quizblitz'
