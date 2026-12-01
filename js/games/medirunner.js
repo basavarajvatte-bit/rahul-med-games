@@ -8,7 +8,8 @@ import { fx } from '../fx.js';
 import { showResult } from '../result.js';
 
 const ROUND = 120;          // seconds per race
-const Q_TIME = 3;           // seconds to answer
+const FREE_TIME = 4;        // full points if answered within this many seconds
+const ptsFactor = (sec) => (sec <= FREE_TIME ? 1 : Math.max(0.3, 1 - (sec - FREE_TIME) * 0.1)); // slow answer = fewer points (min 30%)
 const ASK_AT = 3.5;         // ask when obstacle is this many seconds away
 const GRAV = 2600, JUMP_V = 820;
 const BASE = { 1: 10, 2: 15, 3: 20 };
@@ -27,8 +28,9 @@ export async function startMediRunner({ subject, topic, label }) {
   render(`<div class="card center">
       <div style="font-size:48px">🏃‍♂️</div><h1>Medi Runner</h1>
       <p class="muted">${esc(label.replace('Medi Runner · ', ''))}</p>
-      <p>A <b>2-minute race</b>. Before each obstacle a question pops up — <b>3 seconds</b>, 2 choices.<br>
-      Right = auto-jump + points (3 in a row = <b>x2</b>).<br>Wrong or late = you stumble and slow down. No game over!</p>
+      <p>A <b>2-minute race</b>. Before each obstacle a question pops up with 2 choices.<br>
+      Take your time — the doctor waits at the obstacle until you answer. Fast answers get <b>full points</b>, slow ones a bit less.<br>
+      Right = jump + points (3 in a row = <b>x2</b>). Wrong = you stumble and slow down. No game over!</p>
       <button class="btn" id="go">Start race</button>
     </div>
     ${board.length ? `<h2>🏆 Your best races</h2><div class="card">${board.map((b, i) =>
@@ -98,22 +100,24 @@ function run(all) {
   function update(dt) {
     g.t += dt;
     if (g.t >= ROUND) return finish(false);
-    const base = speedAt(g.t), v = g.t < g.slowUntil ? base * 0.45 : base;
-    g.dist += v * dt;
+    const base = speedAt(g.t);
+    let v = g.t < g.slowUntil ? base * 0.45 : base;
 
     if (g.y > 0) { g.vy -= GRAV * dt; g.y += g.vy * dt; if (g.y <= 0) { g.y = 0; g.vy = 0; } }
 
     // spawn the next obstacle
-    if (!g.obs && g.t >= g.nextSpawn && ROUND - g.t > Q_TIME + 0.5) {
+    if (!g.obs && g.t >= g.nextSpawn && ROUND - g.t > FREE_TIME + 1) {
       g.obs = { x: Math.max(W + 40, runnerX() + base * (ASK_AT + 0.25)), type: TYPES[(Math.random() * 3) | 0], state: 'idle', fly: null };
     }
     const o = g.obs;
+    // the doctor stops in front of an obstacle until its question is answered
+    if (o && o.state === 'asking' && !o.fly && o.x - v * dt - (runnerX() + 18) < 6) v = 0;
+    g.dist += v * dt;
     if (o) {
       if (o.fly) { o.x += o.fly.vx * dt; o.fly.vy += GRAV * dt; o.fly.y += o.fly.vy * dt; o.fly.r += o.fly.vr * dt; }
       else o.x -= v * dt;
       const gap = o.x - (runnerX() + 18);                 // distance to the runner's front
       if (o.state === 'idle' && gap / base <= ASK_AT) ask();
-      if (o.state === 'asking' && gap <= 0) resolve(null); // ran out of road (only after a slowdown)
       if (o.state === 'cleared' && g.y === 0 && gap < base * 0.3) jump();
       if (o.state === 'failed' && gap <= 0 && !o.fly) {   // trip over it
         g.slowUntil = g.t + 1; g.stumbleUntil = g.t + 1;
@@ -122,7 +126,6 @@ function run(all) {
       }
       if (o.x < -60 || (o.fly && o.fly.y > 400)) { g.obs = null; g.nextSpawn = g.t + 0.4 + Math.random() * 0.6; }
     }
-    if (!g.qDone && g.t - g.qStart >= Q_TIME) resolve(null);
 
     for (const f of g.floats) { f.life -= dt; f.y -= 40 * dt; }
     g.floats = g.floats.filter((f) => f.life > 0);
@@ -131,7 +134,12 @@ function run(all) {
     const left = Math.ceil(ROUND - g.t), m = (left / 60) | 0, s = left % 60;
     const tTxt = `${m}:${String(s).padStart(2, '0')}`;
     if ($('mt').textContent !== tTxt) { $('mt').textContent = tTxt; $('mt').classList.toggle('low', left <= 10); }
-    if (!g.qDone) { const bar = $('qbar'); if (bar) bar.style.width = Math.max(0, 1 - (g.t - g.qStart) / Q_TIME) * 100 + '%'; }
+    if (!g.qDone) {
+      const f = ptsFactor(g.t - g.qStart), bar = $('qbar'), lbl = $('qpts');
+      if (bar) bar.style.width = f * 100 + '%';
+      const txt = `+${qPoints(f)} pts`;
+      if (lbl && lbl.textContent !== txt) lbl.textContent = txt;
+    }
   }
 
   function pickQuestion() {
@@ -151,7 +159,7 @@ function run(all) {
     const { q, choices } = pickQuestion();
     g.q = q; g.qStart = g.t; g.qDone = false;
     panel.innerHTML = `
-      <div class="bar" style="margin-bottom:8px"><i id="qbar" style="width:100%;transition:none"></i></div>
+      <div class="row" style="margin-bottom:8px"><div class="bar" style="flex:1;margin:0"><i id="qbar" style="width:100%;transition:none"></i></div><b id="qpts" class="small">+${qPoints(1)} pts</b></div>
       <div class="mr-q">${esc(q.question)}</div>
       <div class="mr-opts">${choices.map((k) => `<button class="opt" data-k="${k}">${esc(q.options[k])}</button>`).join('')}</div>`;
     panel.querySelectorAll('.opt').forEach((b) => b.onclick = () => resolve(+b.dataset.k));
@@ -168,8 +176,8 @@ function run(all) {
       else if (+b.dataset.k === pick) b.classList.add('wrong');
     });
     if (ok) {
+      const pts = qPoints(ptsFactor(g.t - g.qStart)); // uses the streak this answer creates
       g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak);
-      const pts = (BASE[q.difficulty] || 10) * mult(g.streak);
       g.score += pts; addFloat(`+${pts}`, '#22c55e'); fx.right();
       if (o) o.state = 'cleared';
     } else {
@@ -182,6 +190,7 @@ function run(all) {
     setTimeout(() => { if (g.running && g.qDone && g.q === qRef) idlePanel(ok ? streakMsg() : 'Keep running!'); }, ok ? 650 : 1400);
   }
 
+  function qPoints(f) { return Math.max(1, Math.round((BASE[g.q?.difficulty] || 10) * mult(g.streak + 1) * f)); }
   function streakMsg() { return g.streak >= 3 ? `🔥 ${g.streak} in a row — x${mult(g.streak)} points!` : 'Nice! Keep going…'; }
   function idlePanel(msg) { panel.innerHTML = `<div class="mr-idle muted">${esc(msg)}</div>`; }
   function addFloat(text, color) { g.floats.push({ text, color, x: runnerX() + 10, y: groundY() - 90, life: 0.9 }); }
