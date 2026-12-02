@@ -13,18 +13,21 @@ import { startFillGap } from './games/fillgap.js';
 import { startDiagnose } from './games/diagnose.js';
 import { startLabDetective } from './games/labdetective.js';
 import { startCodeBlue } from './games/codeblue.js';
+import { startLabelIt } from './games/labelit.js';
+import { bossScreen, bossOfWeek, weekKey } from './games/boss.js';
+import { dailyScreen, todayIST } from './games/daily.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
   { id: 'diagnose', name: 'Diagnose the Patient', ic: '🩺', desc: 'Solve a patient case', ready: true, qtype: 'case', start: startDiagnose },
   { id: 'drugmatch', name: 'Drug Match', ic: '💊', desc: 'Flip & match cards', ready: true, qtype: 'match', start: startDrugMatch },
-  { id: 'labelit', name: 'Label It', ic: '🫀', desc: 'Tap the right part', phase: 6 },
+  { id: 'labelit', name: 'Label It', ic: '🫀', desc: 'Tap the right part', ready: true, qtype: 'label', start: startLabelIt },
   { id: 'labdetective', name: 'Lab Detective', ic: '🧪', desc: 'Read labs, ABG, ECG', ready: true, qtype: 'lab', start: startLabDetective },
   { id: 'codeblue', name: 'Code Blue', ic: '🚨', desc: 'Emergency steps in order', ready: true, qtype: 'code', start: startCodeBlue },
   { id: 'fillgap', name: 'Fill the Gap', ic: '✏️', desc: 'One-liners & mnemonics', ready: true, qtype: 'fillgap', start: startFillGap },
   { id: 'swipe', name: 'True/False Swipe', ic: '👆', desc: 'Swipe right = true', ready: true, qtype: 'truefalse', start: startSwipe },
-  { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', phase: 6 },
-  { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', phase: 6 },
+  { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', ready: true, href: '#/boss' },
+  { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', ready: true, href: '#/daily' },
   { id: 'medirunner', name: 'Medi Runner', ic: '🏃‍♂️', desc: '2-min race, answer to jump', ready: true, start: startMediRunner },
   { id: 'shooter', name: 'Answer Shooter', ic: '🎯', desc: 'Shoot the right answer', ready: true, start: startShooter }
 ];
@@ -57,6 +60,8 @@ async function route() {
     if (page === 'revise') return reviseScreen();
     if (page === 'stats') return statsScreen();
     if (page === 'pdf') return pdfScreen();
+    if (page === 'boss') return bossScreen();
+    if (page === 'daily') return dailyScreen();
     if (page === 'decks') return decksScreen();
     if (page === 'review') return reviewScreen(...args);
     return homeScreen();
@@ -88,16 +93,20 @@ function homeScreen() {
     <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
     <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
     <a class="btn secondary" href="#/pdf">📄 Make questions from a PDF</a>
-    <div class="card" style="margin-top:12px">
-      <div class="row"><span style="font-size:28px">📅</span><div><b>Daily Challenge</b><div class="muted small">10 mixed questions every day — coming in Phase 6</div></div></div>
-    </div>
+    ${(() => { const d = (s.daily || {})[todayIST()], b = bossOfWeek(), bw = (s.bossWeeks || {})[weekKey()];
+      return `<a class="card home-card" href="#/daily" style="display:block;margin-top:12px">
+        <div class="row"><span style="font-size:30px">📅</span><div style="flex:1"><b>Daily Challenge</b>
+          <div class="muted small">${d ? `Done today: ${d.marks} ${d.correct}/${d.total} · tap to share` : '10 questions, same for everyone today'}</div></div><span class="badge ${d ? '' : 'warn'}">${d ? '✓' : 'Play'}</span></div></a>
+      <a class="card home-card" href="#/boss" style="display:block">
+        <div class="row"><span style="font-size:30px">${b.emoji}</span><div style="flex:1"><b>Boss of the week</b>
+          <div class="muted small">${esc(b.name)}${bw?.defeated ? ' · defeated 🏆' : ''}</div></div><span class="badge ${bw?.defeated ? '' : 'warn'}">${bw?.defeated ? '✓' : 'Fight'}</span></div></a>`; })()}
     <p class="center muted small">MedQuest · made by Dr. Rahul · questions are being doctor-verified</p>
   `);
 }
 
 function gamesScreen() {
   render(`<h1>Choose a game</h1><div class="grid">${GAMES.map((g) => g.ready
-    ? `<a class="tile" href="${g.direct ? `#/play/${g.id}/all/all` : `#/pick/${g.id}`}"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="muted small">${g.desc}</span></a>`
+    ? `<a class="tile" href="${g.href || `#/pick/${g.id}`}"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="muted small">${g.desc}</span></a>`
     : `<div class="tile locked" aria-disabled="true"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="badge">Coming · Phase ${g.phase}</span></div>`
   ).join('')}</div>`);
 }

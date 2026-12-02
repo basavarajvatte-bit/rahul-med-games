@@ -14,7 +14,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [x] Phase 4 – Diagnose the Patient (5 cases)
 - [x] Phase 5 – Lab Detective (18 reports), Code Blue (4 emergencies)
-- [ ] Phase 6 – Label It, Boss Battle, Daily Challenge
+- [x] Phase 6 – Label It (heart, brachial plexus, cranial nerves), Boss Battle (weekly), Daily Challenge (WhatsApp share)
 - [ ] Phase 7 – Admin screen (verify / edit / bulk add)
 - [ ] Phase 8 – Supabase login + leaderboard (optional): online Medi Runner board (daily / weekly / friends) + "Challenge a friend" link with the same question set
 
@@ -35,6 +35,10 @@ js/games/fillgap.js   Fill the Gap (type or pick)
 js/games/diagnose.js  Diagnose the Patient (virtual patient cases)
 js/games/labdetective.js Lab Detective (labs, ABG, ECG descriptions)
 js/games/codeblue.js  Code Blue (timed emergency steps)
+js/games/labelit.js   Label It (tap the part)
+js/diagrams.js        the hand-drawn SVG diagrams for Label It
+js/games/boss.js      Boss Battle (weekly boss rotation)
+js/games/daily.js     Daily Challenge (same 10 questions per day for everyone)
 js/scoring.js         shared scoring + session saving
 js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
@@ -88,6 +92,10 @@ Rules:
 
 - **Lab report** (Lab Detective): `"type": "lab"`, `context`, `panel` rows `[name, value, unit, normal range, "H"|"L"|""]`, optional `ecg` text, 4 `options`, `answer`.
 - **Emergency** (Code Blue): `"type": "code"`, `scene`, `rhythm`, `seconds` per decision, and ordered `steps` (`prompt`, 4 `options`, `answer`, `why`, `after` = new situation).
+
+- **Diagram set** (Label It): `"type": "label"`, `diagram` = a key in `js/diagrams.js`, `prompts` = `[{ "q": "Tap the left ventricle.", "part": "lv", "why": "..." }]`.
+
+The Daily Challenge picks 10 built-in questions using the India date as a seed, so every phone gets the same set on the same day (as long as everyone has the same app version).
 
 The tools that build the starter data live outside the app; `data/index.json` lists, for every topic, how many questions of each type it has (`"types"`), which decides which games show that topic.
 

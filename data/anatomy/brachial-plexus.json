@@ -1,0 +1,95 @@
+{
+  "subject": "Anatomy",
+  "topic": "Brachial Plexus",
+  "questions": [
+    {
+      "id": "anato-brachial-plexus-l01",
+      "subject": "Anatomy",
+      "topic": "Brachial Plexus",
+      "type": "label",
+      "difficulty": 1,
+      "question": "Label the brachial plexus",
+      "diagram": "plexus",
+      "prompts": [
+        {
+          "q": "Tap the upper trunk.",
+          "part": "upper",
+          "why": "Formed by the C5 and C6 roots."
+        },
+        {
+          "q": "Erb's palsy (C5–C6) injures which part?",
+          "part": "upper",
+          "why": "Upper trunk injury → \"waiter's tip\" position."
+        },
+        {
+          "q": "Klumpke's palsy (C8–T1) injures which part?",
+          "part": "lower",
+          "why": "Lower trunk injury → claw hand, sometimes Horner syndrome."
+        },
+        {
+          "q": "The middle trunk continues from which root? Tap it.",
+          "part": "c7",
+          "why": "The middle trunk is the continuation of C7."
+        },
+        {
+          "q": "Tap the lateral cord.",
+          "part": "lateral",
+          "why": "Formed from the anterior divisions of the upper and middle trunks."
+        },
+        {
+          "q": "Tap the posterior cord.",
+          "part": "posterior",
+          "why": "Formed from all three posterior divisions; gives the axillary and radial nerves."
+        },
+        {
+          "q": "Tap the medial cord.",
+          "part": "medial",
+          "why": "The continuation of the anterior division of the lower trunk."
+        },
+        {
+          "q": "Wrist drop — which nerve is injured?",
+          "part": "radial",
+          "why": "The radial nerve supplies the wrist and finger extensors."
+        },
+        {
+          "q": "Deltoid weakness after a shoulder dislocation — which nerve?",
+          "part": "axillary",
+          "why": "The axillary nerve winds round the surgical neck of the humerus."
+        },
+        {
+          "q": "Claw hand with loss of finger abduction — which nerve?",
+          "part": "ulnar",
+          "why": "The ulnar nerve supplies most intrinsic hand muscles."
+        },
+        {
+          "q": "Ape-thumb deformity (thenar wasting) — which nerve?",
+          "part": "median",
+          "why": "The median nerve supplies the thenar muscles."
+        },
+        {
+          "q": "Weak elbow flexion and numb lateral forearm — which nerve?",
+          "part": "musculo",
+          "why": "The musculocutaneous nerve supplies biceps and brachialis and ends as the lateral cutaneous nerve of the forearm."
+        },
+        {
+          "q": "Which nerve is formed by roots from both the lateral and medial cords?",
+          "part": "median",
+          "why": "The median nerve has a lateral root and a medial root."
+        },
+        {
+          "q": "Tap the T1 root.",
+          "part": "t1",
+          "why": "T1 is the lowest root of the plexus."
+        }
+      ],
+      "reference": {
+        "book": "Gray's Anatomy for Students / BD Chaurasia's Human Anatomy",
+        "chapter": "Upper limb — Brachial plexus"
+      },
+      "tags": [
+        "label"
+      ],
+      "verified": false
+    }
+  ]
+}

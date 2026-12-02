@@ -16,7 +16,7 @@ MedQuest is original code. Every list below must stay complete when something ne
 | Google Gemini API | AI mode of PDF → Questions | Uses the student's own free key, saved only on their device. Only the text of the chosen pages is sent. |
 
 ## Graphics
-All pictures are drawn in code from simple shapes (canvas / SVG): the doctor runner, pill bottles, syringes,
+All pictures are drawn in code from simple shapes (canvas / SVG): the Label It diagrams (heart, brachial plexus, cranial nerves — simplified schematics), the doctor runner, pill bottles, syringes,
 virus blobs, balloons, the syringe-blaster, app icons. No image files from other sources.
 Emoji are the device's own system emoji.
 

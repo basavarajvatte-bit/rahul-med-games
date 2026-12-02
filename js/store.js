@@ -39,6 +39,8 @@ export const BADGES = [
   { id: 'combo10', ic: '⚡', name: 'Unstoppable', desc: '10 right in a row', test: (s, x) => x.bestStreak >= 10 },
   { id: 'revise10', ic: '🔁', name: 'Reviser', desc: 'Answer 10 revision cards', test: (s) => s.revised >= 10 },
   { id: 'revise100', ic: '📚', name: 'Memory Master', desc: 'Answer 100 revision cards', test: (s) => s.revised >= 100 },
+  { id: 'daily7', ic: '📅', name: 'Daily Habit', desc: 'Finish 7 Daily Challenges', test: (s) => Object.keys(s.daily || {}).length >= 7 },
+  { id: 'boss', ic: '🐉', name: 'Boss Slayer', desc: 'Defeat a weekly boss', test: (s) => (s.bossWins || 0) >= 1 },
   { id: 'explorer', ic: '🧭', name: 'Explorer', desc: 'Play 3 different games', test: (s) => Object.keys(s.games).length >= 3 },
   { id: 'resident', ic: '🥼', name: 'Resident', desc: 'Reach level 5', test: (s) => levelInfo(s.xp).level >= 5 },
   { id: 'consultant', ic: '🩺', name: 'Consultant', desc: 'Reach level 10', test: (s) => levelInfo(s.xp).level >= 10 },

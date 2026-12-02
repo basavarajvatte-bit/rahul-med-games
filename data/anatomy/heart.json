@@ -1,0 +1,95 @@
+{
+  "subject": "Anatomy",
+  "topic": "Heart",
+  "questions": [
+    {
+      "id": "anato-heart-l01",
+      "subject": "Anatomy",
+      "topic": "Heart",
+      "type": "label",
+      "difficulty": 1,
+      "question": "Label the heart",
+      "diagram": "heart",
+      "prompts": [
+        {
+          "q": "Tap the left ventricle.",
+          "part": "lv",
+          "why": "The thick-walled left ventricle pumps blood into the aorta."
+        },
+        {
+          "q": "Which chamber pumps blood into the aorta?",
+          "part": "lv",
+          "why": "Left ventricle → aortic valve → aorta."
+        },
+        {
+          "q": "Which chamber forms the apex of the heart?",
+          "part": "lv",
+          "why": "The apex is formed by the left ventricle."
+        },
+        {
+          "q": "Tap the right atrium.",
+          "part": "ra",
+          "why": "It receives blood from the SVC, IVC and coronary sinus."
+        },
+        {
+          "q": "The superior vena cava opens into which chamber?",
+          "part": "ra",
+          "why": "SVC and IVC both drain into the right atrium."
+        },
+        {
+          "q": "Tap the right ventricle.",
+          "part": "rv",
+          "why": "It forms most of the front (sternocostal) surface of the heart."
+        },
+        {
+          "q": "Which chamber pumps blood to the lungs?",
+          "part": "rv",
+          "why": "Right ventricle → pulmonary valve → pulmonary trunk."
+        },
+        {
+          "q": "The pulmonary veins drain into which chamber?",
+          "part": "la",
+          "why": "Oxygenated blood returns to the left atrium."
+        },
+        {
+          "q": "Tap the mitral valve.",
+          "part": "mitral",
+          "why": "The mitral (bicuspid) valve lies between left atrium and left ventricle."
+        },
+        {
+          "q": "Which valve lies between the right atrium and right ventricle?",
+          "part": "tricuspid",
+          "why": "The tricuspid valve has three cusps."
+        },
+        {
+          "q": "Tap the pulmonary trunk.",
+          "part": "pt",
+          "why": "It leaves the right ventricle and divides into the right and left pulmonary arteries."
+        },
+        {
+          "q": "Tap the aorta.",
+          "part": "aorta",
+          "why": "Ascending aorta → arch → descending aorta."
+        },
+        {
+          "q": "Tap the interventricular septum.",
+          "part": "septum",
+          "why": "The wall between the two ventricles; a defect here is a VSD."
+        },
+        {
+          "q": "Tap the inferior vena cava.",
+          "part": "ivc",
+          "why": "It brings blood from the lower body to the right atrium."
+        }
+      ],
+      "reference": {
+        "book": "Gray's Anatomy for Students / BD Chaurasia's Human Anatomy",
+        "chapter": "Thorax — Heart"
+      },
+      "tags": [
+        "label"
+      ],
+      "verified": false
+    }
+  ]
+}

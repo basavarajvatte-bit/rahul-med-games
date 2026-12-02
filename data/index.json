@@ -5,7 +5,35 @@
       "id": "anatomy",
       "name": "Anatomy",
       "icon": "🦴",
-      "topics": []
+      "topics": [
+        {
+          "id": "heart",
+          "name": "Heart",
+          "file": "anatomy/heart.json",
+          "count": 1,
+          "types": {
+            "label": 1
+          }
+        },
+        {
+          "id": "brachial-plexus",
+          "name": "Brachial Plexus",
+          "file": "anatomy/brachial-plexus.json",
+          "count": 1,
+          "types": {
+            "label": 1
+          }
+        },
+        {
+          "id": "cranial-nerves",
+          "name": "Cranial Nerves",
+          "file": "anatomy/cranial-nerves.json",
+          "count": 1,
+          "types": {
+            "label": 1
+          }
+        }
+      ]
     },
     {
       "id": "physiology",

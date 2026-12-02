@@ -1,0 +1,95 @@
+{
+  "subject": "Anatomy",
+  "topic": "Cranial Nerves",
+  "questions": [
+    {
+      "id": "anato-cranial-nerves-l01",
+      "subject": "Anatomy",
+      "topic": "Cranial Nerves",
+      "type": "label",
+      "difficulty": 1,
+      "question": "Label the cranial nerves",
+      "diagram": "cranial",
+      "prompts": [
+        {
+          "q": "Smell — which nerve?",
+          "part": "i",
+          "why": "The olfactory nerve (I)."
+        },
+        {
+          "q": "Tap the optic nerve / chiasm (II).",
+          "part": "ii",
+          "why": "Fibres from the nasal half of each retina cross at the chiasm."
+        },
+        {
+          "q": "Ptosis with a 'down and out' eye — which nerve?",
+          "part": "iii",
+          "why": "Oculomotor (III) palsy; a dilated pupil suggests compression."
+        },
+        {
+          "q": "Which nerve leaves from the BACK of the brainstem and supplies the superior oblique?",
+          "part": "iv",
+          "why": "The trochlear nerve (IV) is the only one that emerges dorsally."
+        },
+        {
+          "q": "Muscles of chewing (mastication) — which nerve?",
+          "part": "v",
+          "why": "The mandibular division of the trigeminal nerve (V3)."
+        },
+        {
+          "q": "Tap the trigeminal nerve (V).",
+          "part": "v",
+          "why": "It emerges from the side of the pons."
+        },
+        {
+          "q": "Cannot look outward (lateral rectus palsy) — which nerve?",
+          "part": "vi",
+          "why": "The abducens nerve (VI)."
+        },
+        {
+          "q": "Bell's palsy affects which nerve?",
+          "part": "vii",
+          "why": "The facial nerve (VII)."
+        },
+        {
+          "q": "Hearing and balance — which nerve?",
+          "part": "viii",
+          "why": "The vestibulocochlear nerve (VIII)."
+        },
+        {
+          "q": "Taste from the back third of the tongue and the gag reflex (sensory side) — which nerve?",
+          "part": "ix",
+          "why": "The glossopharyngeal nerve (IX)."
+        },
+        {
+          "q": "Which nerve supplies the heart, lungs and most of the gut?",
+          "part": "x",
+          "why": "The vagus nerve (X)."
+        },
+        {
+          "q": "Shrugging the shoulders (trapezius) — which nerve?",
+          "part": "xi",
+          "why": "The accessory nerve (XI)."
+        },
+        {
+          "q": "Tongue deviates towards the side of the lesion — which nerve?",
+          "part": "xii",
+          "why": "The hypoglossal nerve (XII)."
+        },
+        {
+          "q": "Which nerve emerges between the pyramid and the olive?",
+          "part": "xii",
+          "why": "The hypoglossal nerve (XII) leaves via the preolivary sulcus."
+        }
+      ],
+      "reference": {
+        "book": "Gray's Anatomy for Students / BD Chaurasia's Human Anatomy",
+        "chapter": "Head and neck — Cranial nerves"
+      },
+      "tags": [
+        "label"
+      ],
+      "verified": false
+    }
+  ]
+}

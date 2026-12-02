@@ -234,3 +234,43 @@ table.lab .flag { font-size: 11px; font-weight: 700; display: block; }
 @keyframes blink { 50% { opacity: .2; } }
 .code-alarm { border-left: 5px solid var(--bad); }
 .bar.status { height: 12px; }
+
+/* Label It */
+.dg-wrap { background: var(--card); border-radius: var(--radius); padding: 8px; margin-top: 8px; }
+svg.diagram { width: 100%; height: auto; max-height: 62vh; display: block; margin: 0 auto; touch-action: manipulation; }
+svg.diagram .part { cursor: pointer; transition: opacity .2s; outline: none; }
+svg.diagram .part .hit { stroke: transparent; pointer-events: stroke; }
+svg.diagram .part:focus-visible > :first-child { filter: drop-shadow(0 0 4px #fff); }
+svg.diagram .part.dim { opacity: .35; }
+svg.diagram .part.ok { filter: drop-shadow(0 0 6px #22c55e) drop-shadow(0 0 2px #22c55e); }
+svg.diagram .part.no { filter: drop-shadow(0 0 6px #ef4444) drop-shadow(0 0 2px #ef4444); }
+.dg-fixed { fill: var(--muted); font: 600 11px system-ui, sans-serif; }
+.dg-label rect { fill: #0b1220; opacity: .88; } .dg-label text { fill: #fff; font: 700 11px system-ui, sans-serif; }
+.dg-label.ok rect { fill: #15803d; opacity: .95; } .dg-label.no rect { fill: #b91c1c; opacity: .95; }
+.dg-labels { pointer-events: none; }
+html.light .dg-label rect { fill: #0f172a; }
+
+/* Boss Battle */
+.boss-card { text-align: center; }
+.boss-big { font-size: 84px; line-height: 1.1; margin: 6px 0; }
+.boss-big.beaten { filter: grayscale(1); transform: rotate(-15deg); opacity: .6; }
+.boss-arena { background: var(--card); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
+.boss-emoji { font-size: 54px; line-height: 1; }
+.boss-emoji.hit { animation: bosshit .4s; }
+@keyframes bosshit { 0% { transform: scale(1); } 30% { transform: scale(.82) rotate(-8deg); filter: brightness(2); } 100% { transform: scale(1); } }
+.boss-arena.ouch { animation: ouch .45s; }
+@keyframes ouch { 0%, 100% { box-shadow: var(--shadow); } 40% { box-shadow: 0 0 0 4px var(--bad), 0 0 30px var(--bad); transform: translateX(-4px); } }
+.hpbar { position: relative; height: 18px; background: var(--card2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.hpbar i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ef4444, #f97316); transition: width .4s; }
+.hpbar span { position: relative; display: block; text-align: center; font-size: 12px; font-weight: 800; line-height: 18px; color: #fff; text-shadow: 0 1px 2px #000; }
+.lives { font-size: 22px; letter-spacing: 2px; }
+.boss-fx { min-height: 40px; margin: 10px 0 4px; }
+.boss-fx .dmg { color: var(--warn); font-weight: 900; font-size: 22px; }
+.boss-fx .bad { color: var(--bad); font-weight: 700; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* Daily Challenge */
+.marks { font-size: 22px; letter-spacing: 2px; margin: 8px 0; }
+pre.share { white-space: pre-wrap; font: 14px/1.5 system-ui, sans-serif; background: var(--card2); border-radius: 12px; padding: 12px; margin: 10px 0; }
+.btn.wa { background: #25d366; color: #05391b; }
+.home-card { margin-bottom: 10px; }
