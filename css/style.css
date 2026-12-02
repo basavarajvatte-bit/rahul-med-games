@@ -212,3 +212,25 @@ label.btn { cursor: pointer; }
 .note.missed { border-left-color: var(--bad); }
 .sticky-cta { position: sticky; bottom: 0; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); margin-top: 8px; }
 .latest .note { border-left-width: 6px; box-shadow: var(--shadow); margin-bottom: 10px; }
+
+/* Lab Detective */
+.lab-ctx { font-size: 15px; margin-bottom: 10px; }
+table.lab { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.lab th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--card2); }
+table.lab td { padding: 8px 6px; border-bottom: 1px solid var(--card2); vertical-align: top; }
+table.lab td.num { white-space: nowrap; }
+table.lab .unit { color: var(--muted); font-size: 12px; }
+table.lab td.rng { color: var(--muted); font-size: 13px; }
+table.lab tr.hi td.num b, table.lab tr.hi .flag { color: var(--bad); }
+table.lab tr.lo td.num b, table.lab tr.lo .flag { color: var(--accent); }
+table.lab .flag { font-size: 11px; font-weight: 700; display: block; }
+.ecg { margin-top: 10px; padding: 12px; border-radius: 12px; background: #04140c; color: #7CFFB2; font-size: 15px; line-height: 1.45; }
+.ecg-line { height: 26px; margin-bottom: 8px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26'%3E%3Cpath d='M0 16h18l4-4 4 4h6l3 6 5-20 5 22 3-8h14l5-5 6 5h47' fill='none' stroke='%237CFFB2' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 120px 26px; }
+
+/* Code Blue */
+.code-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.code-blink { color: var(--bad); font-weight: 900; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.code-alarm { border-left: 5px solid var(--bad); }
+.bar.status { height: 12px; }

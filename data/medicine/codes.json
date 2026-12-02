@@ -1,0 +1,370 @@
+{
+  "subject": "Medicine",
+  "topic": "Emergencies",
+  "questions": [
+    {
+      "id": "medic-codes-01",
+      "subject": "Medicine",
+      "topic": "Emergencies",
+      "type": "code",
+      "difficulty": 2,
+      "question": "Collapse on the ward",
+      "title": "Collapse on the ward",
+      "emoji": "💔",
+      "scene": "A 55-year-old man collapses on the ward. He does not respond, is not breathing normally and has no pulse.",
+      "rhythm": "VF",
+      "seconds": 20,
+      "steps": [
+        {
+          "prompt": "What do you do first?",
+          "options": [
+            "Shout for help / call the code team and start chest compressions (30:2)",
+            "Check his blood glucose",
+            "Give IV adrenaline",
+            "Look for an IV line"
+          ],
+          "answer": 0,
+          "why": "Recognise cardiac arrest → call for help and start high-quality CPR at once. Every minute without CPR lowers survival.",
+          "after": "CPR is going on. Defibrillator pads are on. Monitor shows ventricular fibrillation (VF)."
+        },
+        {
+          "prompt": "The rhythm is VF. Next?",
+          "options": [
+            "Give one shock, then restart CPR immediately for 2 minutes",
+            "Give amiodarone before any shock",
+            "Stop CPR and feel for a pulse for 1 minute",
+            "Synchronised cardioversion"
+          ],
+          "answer": 0,
+          "why": "VF is a shockable rhythm: shock, then go straight back to compressions — no pulse check.",
+          "after": "2 minutes of CPR done. Rhythm check: still VF."
+        },
+        {
+          "prompt": "Still VF after 2 minutes. Next?",
+          "options": [
+            "Second shock, resume CPR, and get IV or IO access",
+            "Give atropine",
+            "Stop CPR to intubate",
+            "Give IV calcium"
+          ],
+          "answer": 0,
+          "why": "Keep the cycle: shock → 2 minutes CPR. Get IV/IO access during compressions.",
+          "after": "After the third shock the rhythm is still VF."
+        },
+        {
+          "prompt": "Which drugs does the ALS algorithm give for VF that keeps coming back after shocks?",
+          "options": [
+            "Adrenaline 1 mg IV every 3–5 min + amiodarone 300 mg IV",
+            "Adrenaline 1 mg IV every minute only",
+            "Atropine 3 mg IV",
+            "Sodium bicarbonate for everyone"
+          ],
+          "answer": 0,
+          "why": "Shock-refractory VF: adrenaline 1 mg every 3–5 minutes and amiodarone 300 mg IV (a further 150 mg can follow).",
+          "after": "Drugs given, shocks and CPR continue."
+        },
+        {
+          "prompt": "What else must the team do during CPR?",
+          "options": [
+            "Look for and treat reversible causes (4 Hs and 4 Ts)",
+            "Pause compressions every 30 seconds to check the pulse",
+            "Breathe for him at 30 breaths per minute",
+            "Stop CPR while giving drugs"
+          ],
+          "answer": 0,
+          "why": "4 Hs: hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia. 4 Ts: thrombosis, tamponade, toxins, tension pneumothorax.",
+          "after": "After the next shock an organised rhythm appears and he has a pulse (ROSC)."
+        },
+        {
+          "prompt": "He has a pulse again. Next?",
+          "options": [
+            "ABCDE assessment, oxygen to SpO₂ 94–98%, 12-lead ECG, treat the cause",
+            "Give another shock",
+            "Give adrenaline 1 mg",
+            "Stop all monitoring"
+          ],
+          "answer": 0,
+          "why": "After ROSC: ABCDE, avoid both low and very high oxygen, get a 12-lead ECG (look for STEMI → PCI) and treat the cause.",
+          "after": ""
+        }
+      ],
+      "good": "He reaches the cath lab with a pulse — a blocked coronary artery is opened. Excellent resuscitation!",
+      "bad": "Delays and wrong steps cost precious minutes; the team does not get the heart started in time.",
+      "reference": {
+        "book": "Resuscitation Council / AHA ALS guidelines",
+        "chapter": "Adult advanced life support"
+      },
+      "tags": [
+        "code"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-codes-02",
+      "subject": "Medicine",
+      "topic": "Emergencies",
+      "type": "code",
+      "difficulty": 2,
+      "question": "Reaction to an antibiotic",
+      "title": "Reaction to an antibiotic",
+      "emoji": "🐝",
+      "scene": "Two minutes after IV ceftriaxone, a 30-year-old woman has swollen lips, wheeze and BP 80/50 mmHg.",
+      "rhythm": "Sinus tachycardia 130/min",
+      "seconds": 20,
+      "steps": [
+        {
+          "prompt": "What do you do first?",
+          "options": [
+            "Stop the antibiotic and call for help",
+            "Give an oral antihistamine",
+            "Do a skin test",
+            "Start IV hydrocortisone and wait"
+          ],
+          "answer": 0,
+          "why": "Remove the trigger and get help — this is anaphylaxis (airway/breathing problem + low BP after a trigger).",
+          "after": "Infusion stopped. Help is coming. She is wheezy and pale."
+        },
+        {
+          "prompt": "The most important drug now?",
+          "options": [
+            "Adrenaline 0.5 mg IM (0.5 mL of 1:1000) into the outer thigh",
+            "Adrenaline 1 mg IV bolus of 1:1000",
+            "IV chlorpheniramine",
+            "Salbutamol nebuliser only"
+          ],
+          "answer": 0,
+          "why": "IM adrenaline is first-line. IV bolus adrenaline in a patient with a pulse can cause dangerous arrhythmias; it is for experts with monitoring.",
+          "after": "Adrenaline given. She feels faint."
+        },
+        {
+          "prompt": "How should she lie?",
+          "options": [
+            "Flat with legs raised (sit up only if lying makes breathing worse)",
+            "Make her stand up",
+            "Walk her to the bed",
+            "Lie her face down"
+          ],
+          "answer": 0,
+          "why": "Standing or sitting up suddenly in anaphylaxis can cause cardiac arrest from low venous return.",
+          "after": "BP is still 80/50 mmHg."
+        },
+        {
+          "prompt": "BP is still low. Next?",
+          "options": [
+            "High-flow oxygen and a rapid IV crystalloid bolus (500–1000 mL)",
+            "Restrict fluids",
+            "Give IV furosemide",
+            "Wait 30 minutes"
+          ],
+          "answer": 0,
+          "why": "Anaphylaxis causes leaky vessels and massive fluid shift — give fluids fast.",
+          "after": "Five minutes later there is little improvement."
+        },
+        {
+          "prompt": "No improvement after 5 minutes?",
+          "options": [
+            "Repeat IM adrenaline",
+            "Give oral steroids and wait",
+            "Re-start the antibiotic",
+            "Send her to the ward"
+          ],
+          "answer": 0,
+          "why": "Repeat IM adrenaline every 5 minutes if not improving; call for expert help for an adrenaline infusion if needed.",
+          "after": "She improves: BP 110/70, wheeze settling."
+        },
+        {
+          "prompt": "She is better. What now?",
+          "options": [
+            "Observe for a late (biphasic) reaction, send mast cell tryptase, record the allergy clearly and refer to an allergy clinic",
+            "Restart the same antibiotic slowly",
+            "Discharge her immediately",
+            "No need to write anything down"
+          ],
+          "answer": 0,
+          "why": "Reactions can return hours later. Clear allergy records prevent a second, possibly fatal, exposure.",
+          "after": ""
+        }
+      ],
+      "good": "She recovers fully. Her chart now carries a clear ceftriaxone allergy alert.",
+      "bad": "The delays let her airway swell and BP fall further; she needs intubation and ICU care.",
+      "reference": {
+        "book": "Resuscitation Council (UK) / WAO guidance",
+        "chapter": "Emergency treatment of anaphylaxis"
+      },
+      "tags": [
+        "code"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-codes-03",
+      "subject": "Medicine",
+      "topic": "Emergencies",
+      "type": "code",
+      "difficulty": 2,
+      "question": "DKA in the emergency room",
+      "title": "DKA in the emergency room",
+      "emoji": "🩸",
+      "scene": "A 20-year-old with type 1 diabetes: pH 7.08, glucose 520 mg/dL, ketones 6.1 mmol/L, K⁺ 3.2 mmol/L, BP 90/60 mmHg.",
+      "rhythm": "Sinus tachycardia 118/min",
+      "seconds": 25,
+      "steps": [
+        {
+          "prompt": "What do you start first?",
+          "options": [
+            "IV 0.9% saline, 1 litre over about 1 hour",
+            "IV insulin bolus now",
+            "IV sodium bicarbonate",
+            "Oral fluids"
+          ],
+          "answer": 0,
+          "why": "Fluid replacement comes first: it restores circulation and starts lowering glucose.",
+          "after": "Fluids running. K⁺ is 3.2 mmol/L."
+        },
+        {
+          "prompt": "K⁺ is 3.2. What about insulin?",
+          "options": [
+            "Replace potassium first; start insulin once K⁺ is at least 3.3–3.5",
+            "Start insulin now and ignore K⁺",
+            "Give IV calcium",
+            "Give furosemide"
+          ],
+          "answer": 0,
+          "why": "Insulin pushes K⁺ into cells — starting it with K⁺ already low can cause fatal arrhythmias.",
+          "after": "K⁺ is now 3.8. Time for insulin."
+        },
+        {
+          "prompt": "Which insulin regimen?",
+          "options": [
+            "Fixed-rate IV insulin infusion, 0.1 unit/kg/hour",
+            "Subcutaneous insulin glargine only",
+            "50 units IV bolus every hour",
+            "No insulin — fluids alone"
+          ],
+          "answer": 0,
+          "why": "A fixed-rate IV infusion clears ketones steadily.",
+          "after": "Hours later: glucose 220 mg/dL but she is still acidotic (pH 7.22)."
+        },
+        {
+          "prompt": "Glucose is 220 but she is still acidotic. Next?",
+          "options": [
+            "Add dextrose (5–10%) and continue the insulin until ketones clear",
+            "Stop the insulin",
+            "Increase insulin without dextrose",
+            "Switch to oral tablets"
+          ],
+          "answer": 0,
+          "why": "The aim is to clear ketones, not just lower sugar — add dextrose so insulin can continue safely.",
+          "after": "Next morning she looks much better."
+        },
+        {
+          "prompt": "Which shows DKA has resolved?",
+          "options": [
+            "pH > 7.3, bicarbonate ≥ 15–18 and blood ketones < 0.6 mmol/L",
+            "Glucose below 200 mg/dL only",
+            "Urine ketones negative",
+            "She feels hungry"
+          ],
+          "answer": 0,
+          "why": "Resolution is judged on acidosis and ketones. Urine ketones lag behind.",
+          "after": "DKA has resolved and she is eating."
+        },
+        {
+          "prompt": "Before stopping the IV insulin?",
+          "options": [
+            "Give subcutaneous basal insulin and overlap for 1–2 hours",
+            "Stop the infusion first, then wait",
+            "Stop all insulin for a day",
+            "Switch to metformin"
+          ],
+          "answer": 0,
+          "why": "IV insulin works for minutes only — without an overlap, DKA can come straight back.",
+          "after": ""
+        }
+      ],
+      "good": "She goes home on her usual insulin with sick-day rules and education.",
+      "bad": "Mistakes in fluids, potassium or insulin timing lead to complications and a longer ICU stay.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: complications — Diabetic ketoacidosis"
+      },
+      "tags": [
+        "code"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-codes-04",
+      "subject": "Medicine",
+      "topic": "Emergencies",
+      "type": "code",
+      "difficulty": 2,
+      "question": "The fit that will not stop",
+      "title": "The fit that will not stop",
+      "emoji": "⚡",
+      "scene": "A 25-year-old with epilepsy has been fitting continuously for 6 minutes in the emergency room. IV access is in place.",
+      "rhythm": "Sinus tachycardia 126/min",
+      "seconds": 20,
+      "steps": [
+        {
+          "prompt": "What do you do first?",
+          "options": [
+            "Protect the airway, give oxygen, check blood glucose, time the seizure",
+            "Hold the limbs down firmly",
+            "Put a spoon in the mouth",
+            "Give IV phenytoin immediately"
+          ],
+          "answer": 0,
+          "why": "ABC first: recovery position, oxygen, and a quick glucose check. Never put objects in the mouth.",
+          "after": "Glucose is 98 mg/dL. Still fitting."
+        },
+        {
+          "prompt": "First-line drug?",
+          "options": [
+            "IV lorazepam 4 mg (about 0.1 mg/kg)",
+            "Oral carbamazepine",
+            "IV propofol infusion",
+            "IM haloperidol"
+          ],
+          "answer": 0,
+          "why": "A benzodiazepine is first line (IV lorazepam or diazepam; buccal/IM midazolam if no IV). One repeat dose is allowed.",
+          "after": "10 minutes and two benzodiazepine doses later — still fitting."
+        },
+        {
+          "prompt": "Still fitting after two benzodiazepine doses. Next?",
+          "options": [
+            "Load a second-line drug: IV levetiracetam, valproate or (fos)phenytoin",
+            "Give a third and fourth dose of lorazepam",
+            "Wait another 30 minutes",
+            "Oral levetiracetam"
+          ],
+          "answer": 0,
+          "why": "This is established status epilepticus — give a second-line IV antiseizure drug.",
+          "after": "Twenty more minutes pass; the fits continue."
+        },
+        {
+          "prompt": "Fitting despite the second-line drug (refractory). Next?",
+          "options": [
+            "Call ICU: intubate and start an anaesthetic infusion (e.g. midazolam or propofol) with EEG monitoring",
+            "Give more drugs by mouth",
+            "Send for an outpatient EEG",
+            "Do a lumbar puncture first"
+          ],
+          "answer": 0,
+          "why": "Refractory status needs general anaesthesia and EEG monitoring in ICU.",
+          "after": ""
+        }
+      ],
+      "good": "The seizures stop in ICU. She is woken the next day and her epilepsy medicines are adjusted.",
+      "bad": "Delays allowed the seizure to continue for too long, raising the risk of brain injury.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Seizures and epilepsy — Status epilepticus"
+      },
+      "tags": [
+        "code"
+      ],
+      "verified": false
+    }
+  ]
+}

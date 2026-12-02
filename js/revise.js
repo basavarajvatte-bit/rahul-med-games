@@ -4,6 +4,7 @@ import { getQuestions, shuffle } from './content.js';
 import { store, levelInfo } from './store.js';
 import { fx } from './fx.js';
 import { rewardsHtml } from './result.js';
+import { labPanelHtml } from './games/labdetective.js';
 
 const LETTERS = 'ABCDE';
 
@@ -50,6 +51,7 @@ async function session(ids) {
     render(`<div class="hud"><b>🔁 Revise</b><span class="muted">${i + 1} / ${list.length}</span></div>
       <div class="bar"><i style="width:${(i / list.length) * 100}%"></i></div>
       <div class="muted small">${esc(q.subject)} · ${esc(q.topic)}</div>
+      ${q.panel || q.ecg ? `<div class="card" id="panel">${labPanelHtml(q, false)}</div>` : ''}
       <div class="qtext">${esc(q.question)}</div>
       <div class="opts">${order.map((k, p) => `<button class="opt" data-k="${k}"><span class="k">${LETTERS[p]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
       <div id="after"></div>`);
@@ -61,6 +63,7 @@ async function session(ids) {
     document.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (+b.dataset.k === q.answer) b.classList.add('right'); });
     if (!ok) btn.classList.add('wrong');
     ok ? fx.right() : fx.wrong();
+    const pn = document.getElementById('panel'); if (pn) pn.innerHTML = labPanelHtml(q, true);
     const r = store.reviseAnswer(q, ok);
     ok ? res.right++ : res.wrong++;
     if (r.levelUp) res.levelUp = r.levelUp;

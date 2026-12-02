@@ -13,7 +13,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Extra – **PDF → Questions** (offline or Gemini AI, Review screen, decks, export/import)
 - [x] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [x] Phase 4 – Diagnose the Patient (5 cases)
-- [ ] Phase 5 – Lab Detective, Code Blue
+- [x] Phase 5 – Lab Detective (18 reports), Code Blue (4 emergencies)
 - [ ] Phase 6 – Label It, Boss Battle, Daily Challenge
 - [ ] Phase 7 – Admin screen (verify / edit / bulk add)
 - [ ] Phase 8 – Supabase login + leaderboard (optional): online Medi Runner board (daily / weekly / friends) + "Challenge a friend" link with the same question set
@@ -33,6 +33,8 @@ js/games/drugmatch.js Drug Match (card flip)
 js/games/swipe.js     True/False Swipe
 js/games/fillgap.js   Fill the Gap (type or pick)
 js/games/diagnose.js  Diagnose the Patient (virtual patient cases)
+js/games/labdetective.js Lab Detective (labs, ABG, ECG descriptions)
+js/games/codeblue.js  Code Blue (timed emergency steps)
 js/scoring.js         shared scoring + session saving
 js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
@@ -83,6 +85,9 @@ Rules:
 - **Patient case** (Diagnose the Patient): `"type": "case"` in `data/medicine/cases.json` — presenting complaint, vitals,
   `steps` (history / exam / tests, each with `result`, `min` time, `pts` cost and `key: true` for essential steps plus a `miss` note),
   `critical` (minutes before the patient worsens + what happens), `diagnosis` (4 options) and `management` (4 options, each with `pts` and an `outcome` story).
+
+- **Lab report** (Lab Detective): `"type": "lab"`, `context`, `panel` rows `[name, value, unit, normal range, "H"|"L"|""]`, optional `ecg` text, 4 `options`, `answer`.
+- **Emergency** (Code Blue): `"type": "code"`, `scene`, `rhythm`, `seconds` per decision, and ordered `steps` (`prompt`, 4 `options`, `answer`, `why`, `after` = new situation).
 
 The tools that build the starter data live outside the app; `data/index.json` lists, for every topic, how many questions of each type it has (`"types"`), which decides which games show that topic.
 

@@ -165,6 +165,24 @@
           "types": {
             "case": 5
           }
+        },
+        {
+          "id": "labs",
+          "name": "Lab Interpretation",
+          "file": "medicine/labs.json",
+          "count": 18,
+          "types": {
+            "lab": 18
+          }
+        },
+        {
+          "id": "codes",
+          "name": "Emergencies",
+          "file": "medicine/codes.json",
+          "count": 4,
+          "types": {
+            "code": 4
+          }
         }
       ]
     },

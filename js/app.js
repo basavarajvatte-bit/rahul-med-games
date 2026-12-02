@@ -11,14 +11,16 @@ import { startDrugMatch } from './games/drugmatch.js';
 import { startSwipe } from './games/swipe.js';
 import { startFillGap } from './games/fillgap.js';
 import { startDiagnose } from './games/diagnose.js';
+import { startLabDetective } from './games/labdetective.js';
+import { startCodeBlue } from './games/codeblue.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
   { id: 'diagnose', name: 'Diagnose the Patient', ic: '🩺', desc: 'Solve a patient case', ready: true, qtype: 'case', start: startDiagnose },
   { id: 'drugmatch', name: 'Drug Match', ic: '💊', desc: 'Flip & match cards', ready: true, qtype: 'match', start: startDrugMatch },
   { id: 'labelit', name: 'Label It', ic: '🫀', desc: 'Tap the right part', phase: 6 },
-  { id: 'labdetective', name: 'Lab Detective', ic: '🧪', desc: 'Read labs, ABG, ECG', phase: 5 },
-  { id: 'codeblue', name: 'Code Blue', ic: '🚨', desc: 'Emergency steps in order', phase: 5 },
+  { id: 'labdetective', name: 'Lab Detective', ic: '🧪', desc: 'Read labs, ABG, ECG', ready: true, qtype: 'lab', start: startLabDetective },
+  { id: 'codeblue', name: 'Code Blue', ic: '🚨', desc: 'Emergency steps in order', ready: true, qtype: 'code', start: startCodeBlue },
   { id: 'fillgap', name: 'Fill the Gap', ic: '✏️', desc: 'One-liners & mnemonics', ready: true, qtype: 'fillgap', start: startFillGap },
   { id: 'swipe', name: 'True/False Swipe', ic: '👆', desc: 'Swipe right = true', ready: true, qtype: 'truefalse', start: startSwipe },
   { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', phase: 6 },

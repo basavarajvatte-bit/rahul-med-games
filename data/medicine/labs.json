@@ -1,0 +1,899 @@
+{
+  "subject": "Medicine",
+  "topic": "Lab Interpretation",
+  "questions": [
+    {
+      "id": "medic-labs-01",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 19-year-old with type 1 diabetes and vomiting.",
+      "panel": [
+        [
+          "pH",
+          "7.25",
+          "",
+          "7.35–7.45",
+          "L"
+        ],
+        [
+          "pCO2",
+          "28",
+          "mmHg",
+          "35–45",
+          "L"
+        ],
+        [
+          "HCO3",
+          "12",
+          "mmol/L",
+          "22–26",
+          "L"
+        ],
+        [
+          "Na",
+          "138",
+          "mmol/L",
+          "135–145",
+          ""
+        ],
+        [
+          "Cl",
+          "104",
+          "mmol/L",
+          "98–106",
+          ""
+        ]
+      ],
+      "question": "Interpret this ABG.",
+      "options": [
+        "High anion gap metabolic acidosis, appropriately compensated",
+        "Normal anion gap metabolic acidosis",
+        "Acute respiratory acidosis",
+        "Metabolic acidosis with an added respiratory acidosis"
+      ],
+      "answer": 0,
+      "explanation": "Low pH + low HCO₃⁻ = metabolic acidosis. AG = 138 − (104 + 12) = 22 (high). Expected pCO₂ (Winter) = 1.5×12 + 8 = 26 ± 2; 28 fits, so compensation is appropriate. Likely DKA.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acidosis and alkalosis"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-02",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 40-year-old with 3 days of profuse watery diarrhoea.",
+      "panel": [
+        [
+          "pH",
+          "7.3",
+          "",
+          "7.35–7.45",
+          "L"
+        ],
+        [
+          "pCO2",
+          "30",
+          "mmHg",
+          "35–45",
+          "L"
+        ],
+        [
+          "HCO3",
+          "15",
+          "mmol/L",
+          "22–26",
+          "L"
+        ],
+        [
+          "Na",
+          "140",
+          "mmol/L",
+          "135–145",
+          ""
+        ],
+        [
+          "Cl",
+          "115",
+          "mmol/L",
+          "98–106",
+          "H"
+        ]
+      ],
+      "question": "Interpret this ABG.",
+      "options": [
+        "Normal anion gap (hyperchloraemic) metabolic acidosis",
+        "High anion gap metabolic acidosis",
+        "Respiratory alkalosis",
+        "Metabolic alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "AG = 140 − (115 + 15) = 10 (normal) with high chloride. Diarrhoea loses bicarbonate. Expected pCO₂ = 1.5×15 + 8 ≈ 30, so it is compensated.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acidosis and alkalosis"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-03",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A drowsy 30-year-old brought after taking many sleeping pills.",
+      "panel": [
+        [
+          "pH",
+          "7.28",
+          "",
+          "7.35–7.45",
+          "L"
+        ],
+        [
+          "pCO2",
+          "60",
+          "mmHg",
+          "35–45",
+          "H"
+        ],
+        [
+          "HCO3",
+          "27",
+          "mmol/L",
+          "22–26",
+          "H"
+        ],
+        [
+          "pO2",
+          "68",
+          "mmHg",
+          "80–100",
+          "L"
+        ]
+      ],
+      "question": "Interpret this ABG.",
+      "options": [
+        "Acute respiratory acidosis",
+        "Chronic (compensated) respiratory acidosis",
+        "Metabolic acidosis",
+        "Metabolic alkalosis"
+      ],
+      "answer": 0,
+      "explanation": "High pCO₂ with low pH = respiratory acidosis. In acute cases HCO₃⁻ rises only ~1 per 10 mmHg pCO₂ (expected ~26), so this is acute — from drug-induced hypoventilation.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acidosis and alkalosis"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-04",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 3,
+      "context": "A 68-year-old with long-standing COPD, clinically stable.",
+      "panel": [
+        [
+          "pH",
+          "7.36",
+          "",
+          "7.35–7.45",
+          ""
+        ],
+        [
+          "pCO2",
+          "58",
+          "mmHg",
+          "35–45",
+          "H"
+        ],
+        [
+          "HCO3",
+          "32",
+          "mmol/L",
+          "22–26",
+          "H"
+        ],
+        [
+          "pO2",
+          "62",
+          "mmHg",
+          "80–100",
+          "L"
+        ]
+      ],
+      "question": "Interpret this ABG.",
+      "options": [
+        "Chronic respiratory acidosis with metabolic compensation",
+        "Acute respiratory acidosis",
+        "Primary metabolic alkalosis",
+        "Normal ABG"
+      ],
+      "answer": 0,
+      "explanation": "High pCO₂ with near-normal pH means the kidneys have compensated over days: in chronic cases HCO₃⁻ rises ~3.5 per 10 mmHg (expected ~30–32).",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acidosis and alkalosis"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-05",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 1,
+      "context": "An anxious 22-year-old woman breathing fast, with tingling around the mouth.",
+      "panel": [
+        [
+          "pH",
+          "7.52",
+          "",
+          "7.35–7.45",
+          "H"
+        ],
+        [
+          "pCO2",
+          "26",
+          "mmHg",
+          "35–45",
+          "L"
+        ],
+        [
+          "HCO3",
+          "21",
+          "mmol/L",
+          "22–26",
+          "L"
+        ],
+        [
+          "pO2",
+          "104",
+          "mmHg",
+          "80–100",
+          "H"
+        ]
+      ],
+      "question": "Interpret this ABG.",
+      "options": [
+        "Acute respiratory alkalosis",
+        "Metabolic alkalosis",
+        "Metabolic acidosis",
+        "Chronic respiratory acidosis"
+      ],
+      "answer": 0,
+      "explanation": "High pH with low pCO₂ = respiratory alkalosis (hyperventilation). Tingling comes from the fall in ionised calcium. Always exclude causes like pulmonary embolism before calling it anxiety.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acidosis and alkalosis"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-06",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 45-year-old with 4 days of persistent vomiting from gastric outlet obstruction.",
+      "panel": [
+        [
+          "pH",
+          "7.5",
+          "",
+          "7.35–7.45",
+          "H"
+        ],
+        [
+          "pCO2",
+          "48",
+          "mmHg",
+          "35–45",
+          "H"
+        ],
+        [
+          "HCO3",
+          "36",
+          "mmol/L",
+          "22–26",
+          "H"
+        ],
+        [
+          "K",
+          "2.9",
+          "mmol/L",
+          "3.5–5.0",
+          "L"
+        ],
+        [
+          "Cl",
+          "88",
+          "mmol/L",
+          "98–106",
+          "L"
+        ]
+      ],
+      "question": "Interpret these results.",
+      "options": [
+        "Hypochloraemic, hypokalaemic metabolic alkalosis",
+        "Respiratory alkalosis",
+        "Mixed metabolic and respiratory acidosis",
+        "Normal anion gap metabolic acidosis"
+      ],
+      "answer": 0,
+      "explanation": "Vomiting loses HCl, so HCO₃⁻ rises; low chloride and potassium keep the alkalosis going. Expected pCO₂ = 0.7×36 + 21 ≈ 46, so it is compensated. Treat with 0.9% saline and potassium.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acidosis and alkalosis"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-07",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 60-year-old smoker, clinically euvolaemic, on no diuretics.",
+      "panel": [
+        [
+          "Na",
+          "122",
+          "mmol/L",
+          "135–145",
+          "L"
+        ],
+        [
+          "Serum osmolality",
+          "255",
+          "mOsm/kg",
+          "275–295",
+          "L"
+        ],
+        [
+          "Urine osmolality",
+          "450",
+          "mOsm/kg",
+          "50–1200 (depends on intake)",
+          ""
+        ],
+        [
+          "Urine Na",
+          "45",
+          "mmol/L",
+          ">20 on normal diet",
+          ""
+        ]
+      ],
+      "question": "What is the most likely cause of the low sodium?",
+      "options": [
+        "SIADH",
+        "Psychogenic polydipsia",
+        "Hypovolaemic (salt-losing) hyponatraemia",
+        "Pseudohyponatraemia"
+      ],
+      "answer": 0,
+      "explanation": "Low serum osmolality with inappropriately concentrated urine (>100) and urine Na >30 in a euvolaemic patient = SIADH (look for lung cancer in a smoker). Polydipsia gives very dilute urine; hypovolaemia gives low urine Na.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of sodium and water"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-08",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 58-year-old with chronic kidney disease, feeling weak.",
+      "panel": [
+        [
+          "K",
+          "6.8",
+          "mmol/L",
+          "3.5–5.0",
+          "H"
+        ],
+        [
+          "Creatinine",
+          "6.5",
+          "mg/dL",
+          "0.6–1.2",
+          "H"
+        ],
+        [
+          "Na",
+          "136",
+          "mmol/L",
+          "135–145",
+          ""
+        ]
+      ],
+      "question": "What does this show, and what comes first?",
+      "options": [
+        "Severe hyperkalaemia with ECG changes — give IV calcium gluconate now",
+        "Mild hyperkalaemia — repeat the test tomorrow",
+        "Hypokalaemia — give IV potassium",
+        "Hypercalcaemia — give IV fluids"
+      ],
+      "answer": 0,
+      "explanation": "K⁺ 6.8 with ECG changes is an emergency. IV calcium protects the heart within minutes; then insulin–dextrose and salbutamol shift K⁺ into cells, and dialysis may be needed.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of potassium"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false,
+      "ecg": "Tall peaked T waves and a widened QRS complex."
+    },
+    {
+      "id": "medic-labs-09",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 35-year-old woman with tingling and muscle cramps 2 days after a total thyroidectomy.",
+      "panel": [
+        [
+          "Calcium",
+          "6.8",
+          "mg/dL",
+          "8.5–10.5",
+          "L"
+        ],
+        [
+          "Albumin",
+          "4.0",
+          "g/dL",
+          "3.5–5.0",
+          ""
+        ],
+        [
+          "Phosphate",
+          "6.2",
+          "mg/dL",
+          "2.5–4.5",
+          "H"
+        ],
+        [
+          "PTH",
+          "6",
+          "pg/mL",
+          "15–65",
+          "L"
+        ]
+      ],
+      "question": "What is the cause?",
+      "options": [
+        "Hypoparathyroidism (parathyroids damaged in surgery)",
+        "Vitamin D deficiency",
+        "Chronic kidney disease",
+        "Pseudohypoparathyroidism"
+      ],
+      "answer": 0,
+      "explanation": "Low calcium + high phosphate + LOW PTH = hypoparathyroidism. Vitamin D deficiency and CKD raise PTH; pseudohypoparathyroidism has high PTH with end-organ resistance.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the parathyroid gland"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-10",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 1,
+      "context": "A 24-year-old with 1 week of fever, nausea and yellow eyes.",
+      "panel": [
+        [
+          "Bilirubin (total)",
+          "6.2",
+          "mg/dL",
+          "0.3–1.2",
+          "H"
+        ],
+        [
+          "Bilirubin (direct)",
+          "4.8",
+          "mg/dL",
+          "0–0.3",
+          "H"
+        ],
+        [
+          "ALT",
+          "1250",
+          "U/L",
+          "7–40",
+          "H"
+        ],
+        [
+          "AST",
+          "980",
+          "U/L",
+          "8–40",
+          "H"
+        ],
+        [
+          "ALP",
+          "180",
+          "U/L",
+          "40–130",
+          "H"
+        ]
+      ],
+      "question": "What pattern is this?",
+      "options": [
+        "Hepatocellular injury (e.g. acute viral hepatitis)",
+        "Obstructive (cholestatic) jaundice",
+        "Haemolytic jaundice",
+        "Gilbert syndrome"
+      ],
+      "answer": 0,
+      "explanation": "Very high ALT/AST (>10× normal) with only a mild ALP rise points to liver-cell injury, as in acute viral hepatitis.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Approach to the patient with liver disease"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-11",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 1,
+      "context": "A 62-year-old with painless jaundice, itching, pale stools and dark urine.",
+      "panel": [
+        [
+          "Bilirubin (total)",
+          "8.5",
+          "mg/dL",
+          "0.3–1.2",
+          "H"
+        ],
+        [
+          "Bilirubin (direct)",
+          "7.0",
+          "mg/dL",
+          "0–0.3",
+          "H"
+        ],
+        [
+          "ALT",
+          "90",
+          "U/L",
+          "7–40",
+          "H"
+        ],
+        [
+          "ALP",
+          "980",
+          "U/L",
+          "40–130",
+          "H"
+        ],
+        [
+          "GGT",
+          "650",
+          "U/L",
+          "8–60",
+          "H"
+        ]
+      ],
+      "question": "What pattern is this?",
+      "options": [
+        "Obstructive (cholestatic) jaundice",
+        "Hepatocellular injury",
+        "Haemolytic jaundice",
+        "Normal liver tests"
+      ],
+      "answer": 0,
+      "explanation": "A very high ALP with high GGT and conjugated bilirubin = cholestasis. Painless jaundice in an older person needs imaging to look for a pancreatic head tumour.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Approach to the patient with liver disease"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-12",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 20-year-old with tiredness and mild jaundice; dark urine is absent.",
+      "panel": [
+        [
+          "Bilirubin (total)",
+          "2.8",
+          "mg/dL",
+          "0.3–1.2",
+          "H"
+        ],
+        [
+          "Bilirubin (direct)",
+          "0.3",
+          "mg/dL",
+          "0–0.3",
+          ""
+        ],
+        [
+          "ALT",
+          "25",
+          "U/L",
+          "7–40",
+          ""
+        ],
+        [
+          "Hb",
+          "8.0",
+          "g/dL",
+          "12–16 (F) / 13–17 (M)",
+          "L"
+        ],
+        [
+          "Reticulocytes",
+          "9",
+          "%",
+          "0.5–2.5",
+          "H"
+        ],
+        [
+          "LDH",
+          "650",
+          "U/L",
+          "140–280",
+          "H"
+        ]
+      ],
+      "question": "What is the most likely cause?",
+      "options": [
+        "Haemolysis (haemolytic jaundice)",
+        "Obstructive jaundice",
+        "Acute viral hepatitis",
+        "Iron deficiency anaemia"
+      ],
+      "answer": 0,
+      "explanation": "Unconjugated bilirubin + anaemia + high reticulocytes + high LDH = haemolysis. Unconjugated bilirubin is not passed in urine, so urine is not dark.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Hemolytic anemias"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-13",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 1,
+      "context": "A 30-year-old woman with weight loss, palpitations and a tremor.",
+      "panel": [
+        [
+          "TSH",
+          "<0.01",
+          "mIU/L",
+          "0.4–4.0",
+          "L"
+        ],
+        [
+          "Free T4",
+          "3.8",
+          "ng/dL",
+          "0.8–1.8",
+          "H"
+        ]
+      ],
+      "question": "What do these thyroid tests show?",
+      "options": [
+        "Primary hyperthyroidism",
+        "Primary hypothyroidism",
+        "Subclinical hypothyroidism",
+        "Secondary (pituitary) hypothyroidism"
+      ],
+      "answer": 0,
+      "explanation": "Suppressed TSH with high free T4 = primary hyperthyroidism (e.g. Graves disease).",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the thyroid gland"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-14",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 1,
+      "context": "A 50-year-old woman with tiredness, weight gain and feeling cold.",
+      "panel": [
+        [
+          "TSH",
+          "18",
+          "mIU/L",
+          "0.4–4.0",
+          "H"
+        ],
+        [
+          "Free T4",
+          "0.5",
+          "ng/dL",
+          "0.8–1.8",
+          "L"
+        ]
+      ],
+      "question": "What do these thyroid tests show?",
+      "options": [
+        "Primary hypothyroidism",
+        "Subclinical hypothyroidism",
+        "Secondary (pituitary) hypothyroidism",
+        "Sick euthyroid syndrome"
+      ],
+      "answer": 0,
+      "explanation": "High TSH with low free T4 = primary hypothyroidism (commonly Hashimoto). Subclinical has high TSH with NORMAL T4; secondary has low/normal TSH.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the thyroid gland"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-labs-15",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 1,
+      "context": "A 70-year-old with palpitations.",
+      "panel": [],
+      "question": "What is the rhythm?",
+      "options": [
+        "Atrial fibrillation with fast ventricular rate",
+        "Sinus tachycardia",
+        "Atrial flutter with 2:1 block",
+        "Ventricular tachycardia"
+      ],
+      "answer": 0,
+      "explanation": "Irregularly irregular + no P waves + narrow QRS = atrial fibrillation. Control the rate and assess stroke risk for anticoagulation.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Atrial fibrillation"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false,
+      "ecg": "Irregularly irregular rhythm, no P waves, narrow QRS complexes, ventricular rate about 130/min."
+    },
+    {
+      "id": "medic-labs-16",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 65-year-old having routine ECG monitoring.",
+      "panel": [],
+      "question": "What is the rhythm?",
+      "options": [
+        "Second-degree heart block, Mobitz type I (Wenckebach)",
+        "Second-degree heart block, Mobitz type II",
+        "First-degree heart block",
+        "Complete heart block"
+      ],
+      "answer": 0,
+      "explanation": "Progressive PR lengthening before a dropped beat = Mobitz I (Wenckebach). It is usually benign. Mobitz II drops beats WITHOUT PR lengthening and is more dangerous.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Bradyarrhythmias: AV block"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false,
+      "ecg": "The PR interval gets longer with each beat until one P wave is not followed by a QRS; then the cycle repeats."
+    },
+    {
+      "id": "medic-labs-17",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 2,
+      "context": "A 78-year-old with dizziness and a pulse of 36/min.",
+      "panel": [],
+      "question": "What is the rhythm?",
+      "options": [
+        "Complete (third-degree) heart block",
+        "Mobitz type I block",
+        "Sinus bradycardia",
+        "Atrial fibrillation with slow ventricular rate"
+      ],
+      "answer": 0,
+      "explanation": "P waves \"march through\" with no link to the QRS = complete heart block. A slow broad escape rhythm needs pacing.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Bradyarrhythmias: AV block"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false,
+      "ecg": "P waves and QRS complexes are completely independent of each other; atrial rate 80/min, ventricular rate 36/min, broad QRS."
+    },
+    {
+      "id": "medic-labs-18",
+      "subject": "Medicine",
+      "topic": "Lab Interpretation",
+      "type": "lab",
+      "difficulty": 3,
+      "context": "A 60-year-old with an old myocardial infarction, now sweaty and dizzy.",
+      "panel": [],
+      "question": "What is the most likely rhythm?",
+      "options": [
+        "Ventricular tachycardia",
+        "Sinus tachycardia",
+        "Atrial fibrillation",
+        "Normal ECG for age"
+      ],
+      "answer": 0,
+      "explanation": "A regular broad-complex tachycardia — especially after an MI — should be treated as ventricular tachycardia until proven otherwise.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Ventricular arrhythmias"
+      },
+      "tags": [
+        "lab"
+      ],
+      "verified": false,
+      "ecg": "Regular broad-complex tachycardia, rate 180/min, no visible P waves."
+    }
+  ]
+}
