@@ -244,6 +244,250 @@
         "genetics"
       ],
       "verified": false
+    },
+    {
+      "id": "medic-nephrology-tf01",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Minimal change disease is the commonest cause of nephrotic syndrome in children.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "It usually responds well to steroids.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Glomerular diseases"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-tf02",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Red cell casts in urine suggest glomerular bleeding.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "RBC casts form when red cells leak through damaged glomeruli, as in glomerulonephritis.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Glomerular diseases"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-tf03",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "Diarrhoea causes a high anion gap metabolic acidosis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Diarrhoea loses bicarbonate and causes a normal anion gap (hyperchloraemic) acidosis.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Acid–base disorders"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-tf04",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "IV calcium gluconate lowers serum potassium.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Calcium protects the heart muscle but does not lower K⁺. Insulin–glucose and salbutamol shift K⁺ into cells.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Disorders of potassium"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-tf05",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Calcium oxalate stones are the commonest kidney stones.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Calcium stones, mostly calcium oxalate, make up the majority.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Urinary tract calculi"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-fg01",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "fillgap",
+      "difficulty": 2,
+      "question": "In MUDPILES (causes of high anion gap acidosis), the \"D\" stands for _____.",
+      "options": [
+        "Diabetic ketoacidosis",
+        "Diarrhoea",
+        "Digoxin"
+      ],
+      "answer": 0,
+      "accept": [
+        "diabetic ketoacidosis",
+        "dka",
+        "ketoacidosis"
+      ],
+      "explanation": "MUDPILES: Methanol, Uraemia, DKA, Paraldehyde/Propylene glycol, Iron/Isoniazid, Lactic acidosis, Ethylene glycol, Salicylates.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Acid–base disorders"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-fg02",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Muddy brown granular casts suggest acute tubular _____.",
+      "options": [
+        "Necrosis",
+        "Acidosis",
+        "Obstruction"
+      ],
+      "answer": 0,
+      "accept": [
+        "necrosis"
+      ],
+      "explanation": "They are made of dead tubular cells (ATN).",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Acute kidney injury"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-fg03",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "fillgap",
+      "difficulty": 2,
+      "question": "Too-rapid correction of chronic hyponatraemia can cause osmotic _____ syndrome.",
+      "options": [
+        "Demyelination",
+        "Diuresis",
+        "Disequilibrium"
+      ],
+      "answer": 0,
+      "accept": [
+        "demyelination"
+      ],
+      "explanation": "Limit the rise to about 8–10 mmol/L in 24 hours.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Disorders of sodium"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-fg04",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "fillgap",
+      "difficulty": 2,
+      "question": "Most cases of autosomal dominant polycystic kidney disease are due to mutation in the _____ gene.",
+      "options": [
+        "PKD1",
+        "PKD2",
+        "PKHD1"
+      ],
+      "answer": 0,
+      "accept": [
+        "pkd1",
+        "pkd 1"
+      ],
+      "explanation": "PKD1 (chromosome 16) disease progresses faster than PKD2.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Inherited kidney diseases"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-nephrology-fg05",
+      "subject": "Medicine",
+      "topic": "Nephrology & Electrolytes",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Anaemia of chronic kidney disease is mainly due to reduced _____ production.",
+      "options": [
+        "Erythropoietin",
+        "Iron",
+        "Vitamin B12"
+      ],
+      "answer": 0,
+      "accept": [
+        "erythropoietin",
+        "epo"
+      ],
+      "explanation": "Correct iron stores before starting ESA therapy.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Chronic kidney disease"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
     }
   ]
 }

@@ -1,0 +1,77 @@
+{
+  "subject": "Medicine",
+  "topic": "Classic Signs",
+  "questions": [
+    {
+      "id": "medic-signs-m01",
+      "subject": "Medicine",
+      "topic": "Classic Signs",
+      "type": "match",
+      "difficulty": 1,
+      "question": "Match the sign to the condition",
+      "labels": [
+        "Sign",
+        "Condition"
+      ],
+      "pairs": [
+        [
+          "Pulsus paradoxus",
+          "Cardiac tamponade"
+        ],
+        [
+          "Water-hammer pulse",
+          "Aortic regurgitation"
+        ],
+        [
+          "Delta wave",
+          "WPW syndrome"
+        ],
+        [
+          "Peaked T waves",
+          "Hyperkalaemia"
+        ],
+        [
+          "Trousseau sign",
+          "Hypocalcaemia"
+        ],
+        [
+          "Pretibial myxoedema",
+          "Graves disease"
+        ],
+        [
+          "Muddy brown casts",
+          "Acute tubular necrosis"
+        ],
+        [
+          "RBC casts",
+          "Glomerulonephritis"
+        ],
+        [
+          "Kussmaul breathing",
+          "Metabolic acidosis"
+        ],
+        [
+          "Hyperpigmentation + low BP",
+          "Addison disease"
+        ],
+        [
+          "Opening snap",
+          "Mitral stenosis"
+        ],
+        [
+          "Janeway lesions",
+          "Infective endocarditis"
+        ]
+      ],
+      "explanation": "Signs and the conditions they point to.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Physical examination and investigations"
+      },
+      "tags": [
+        "match"
+      ],
+      "verified": false
+    }
+  ]
+}

@@ -245,6 +245,248 @@
         "arrhythmia"
       ],
       "verified": false
+    },
+    {
+      "id": "medic-cardiology-tf01",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Rheumatic heart disease is the commonest cause of mitral stenosis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Mitral stenosis is almost always a late result of rheumatic fever.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Valvular heart disease"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-tf02",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Peaked T waves are an early ECG sign of hyperkalaemia.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Peaked T waves come first; later PR lengthens, P flattens and QRS widens.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Electrocardiography"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-tf03",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Inferior wall MI shows ST elevation in leads V1–V4.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Inferior MI shows ST elevation in II, III and aVF. V1–V4 look at the anterior wall.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "ST-elevation myocardial infarction"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-tf04",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "A collapsing (water-hammer) pulse is a feature of aortic stenosis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It is a feature of aortic regurgitation. Aortic stenosis gives a slow-rising pulse.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Valvular heart disease"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-tf05",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "A delta wave on the ECG suggests Wolff–Parkinson–White syndrome.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "An accessory pathway pre-excites the ventricle, giving a short PR and slurred QRS upstroke.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Supraventricular tachyarrhythmias"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-fg01",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Pulsus paradoxus is classically seen in cardiac _____.",
+      "options": [
+        "Tamponade",
+        "Amyloidosis",
+        "Arrest"
+      ],
+      "answer": 0,
+      "accept": [
+        "tamponade"
+      ],
+      "explanation": "Inspiratory RV filling pushes the septum left and reduces LV output.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Pericardial disease"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-fg02",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Duke criteria are used to diagnose infective _____.",
+      "options": [
+        "Endocarditis",
+        "Myocarditis",
+        "Pericarditis"
+      ],
+      "answer": 0,
+      "accept": [
+        "endocarditis"
+      ],
+      "explanation": "Blood cultures + echo findings are the major criteria.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Infective endocarditis"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-fg03",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Inferior wall MI shows ST elevation in leads II, III and _____.",
+      "options": [
+        "aVF",
+        "aVL",
+        "V1"
+      ],
+      "answer": 0,
+      "accept": [
+        "avf"
+      ],
+      "explanation": "These leads face the inferior wall (usually the right coronary artery).",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "ST-elevation myocardial infarction"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-fg04",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "The most specific biomarker of myocardial injury is cardiac _____.",
+      "options": [
+        "Troponin",
+        "CK-MB",
+        "Myoglobin"
+      ],
+      "answer": 0,
+      "accept": [
+        "troponin",
+        "troponin i",
+        "troponin t"
+      ],
+      "explanation": "Troponin I/T is highly specific for heart muscle.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Acute coronary syndromes"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cardiology-fg05",
+      "subject": "Medicine",
+      "topic": "Cardiology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "The most common sustained arrhythmia in practice is atrial _____.",
+      "options": [
+        "Fibrillation",
+        "Flutter",
+        "Tachycardia"
+      ],
+      "answer": 0,
+      "accept": [
+        "fibrillation"
+      ],
+      "explanation": "Its main risks are stroke and heart failure.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Atrial fibrillation"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
     }
   ]
 }

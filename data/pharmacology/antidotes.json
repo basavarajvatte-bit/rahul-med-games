@@ -1,0 +1,77 @@
+{
+  "subject": "Pharmacology",
+  "topic": "Antidotes",
+  "questions": [
+    {
+      "id": "pharm-antidotes-m01",
+      "subject": "Pharmacology",
+      "topic": "Antidotes",
+      "type": "match",
+      "difficulty": 1,
+      "question": "Match the poison or drug to its antidote",
+      "labels": [
+        "Poison",
+        "Antidote"
+      ],
+      "pairs": [
+        [
+          "Paracetamol",
+          "N-acetylcysteine"
+        ],
+        [
+          "Organophosphates",
+          "Atropine + pralidoxime"
+        ],
+        [
+          "Opioids",
+          "Naloxone"
+        ],
+        [
+          "Benzodiazepines",
+          "Flumazenil"
+        ],
+        [
+          "Heparin",
+          "Protamine sulfate"
+        ],
+        [
+          "Warfarin",
+          "Vitamin K"
+        ],
+        [
+          "Methanol",
+          "Fomepizole"
+        ],
+        [
+          "Iron",
+          "Desferrioxamine"
+        ],
+        [
+          "Digoxin",
+          "Digoxin-specific Fab"
+        ],
+        [
+          "Cyanide",
+          "Hydroxocobalamin"
+        ],
+        [
+          "β-blocker overdose",
+          "Glucagon"
+        ],
+        [
+          "Dabigatran",
+          "Idarucizumab"
+        ]
+      ],
+      "explanation": "Classic antidote pairs asked in NEET PG.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antidotes and poisoning"
+      },
+      "tags": [
+        "match"
+      ],
+      "verified": false
+    }
+  ]
+}

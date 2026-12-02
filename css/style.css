@@ -152,3 +152,47 @@ h2 { font-size: 19px; margin: 22px 0 10px; }
 .pairs div { padding: 3px 0; }
 details summary { cursor: pointer; padding: 6px 0; }
 label.btn { cursor: pointer; }
+
+/* Drug Match */
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 600px) { .mgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+.mcard { position: relative; min-height: 96px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 600px; }
+.mface { position: absolute; inset: 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 6px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .3s; }
+.mface.back { background: linear-gradient(135deg, var(--accent), var(--accent2)); font-size: 30px; box-shadow: var(--shadow); }
+.mface.front { background: var(--card); transform: rotateY(180deg); border: 2px solid var(--card2); }
+.mface.front.l { border-top: 4px solid var(--accent); } .mface.front.r { border-top: 4px solid var(--warn); }
+.mcard.up .back { transform: rotateY(-180deg); } .mcard.up .front { transform: rotateY(0); }
+.mcard.done .front { border-color: var(--good); background: rgba(34,197,94,.14); }
+.mcard.nope .front { border-color: var(--bad); animation: shake .3s; }
+.mtext { font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; max-width: 100%; }
+.mtext.sm { font-size: 12px; } .mtext.xs { font-size: 10.5px; letter-spacing: -.2px; } .mtext.xxs { font-size: 9.5px; letter-spacing: -.3px; }
+.mcard-tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; }
+.mcard-tag.l { background: rgba(56,189,248,.18); color: var(--accent); } .mcard-tag.r { background: rgba(245,158,11,.18); color: var(--warn); }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--card2); }
+.mrow.no b { color: var(--bad); }
+
+/* True/False Swipe */
+.swipe-area { position: relative; height: clamp(250px, 42vh, 380px); margin-top: 6px; }
+.scard { position: absolute; inset: 0; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 22px 18px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.scard.top { cursor: grab; } .scard.under { transform: scale(.94) translateY(12px); opacity: .55; }
+.stext { font-size: 21px; font-weight: 700; line-height: 1.35; }
+.stamp { position: absolute; top: 16px; font-weight: 900; font-size: 22px; padding: 4px 10px; border: 3px solid; border-radius: 10px; opacity: 0; }
+.stamp.yes { left: 16px; color: var(--good); transform: rotate(-12deg); } .stamp.no { right: 16px; color: var(--bad); transform: rotate(12deg); }
+.scard.was-ok { box-shadow: 0 0 0 4px var(--good); } .scard.was-no { box-shadow: 0 0 0 4px var(--bad); }
+.swipe-fb { min-height: 48px; margin-top: 10px; font-size: 15px; }
+.swipe-fb .good { color: var(--good); font-weight: 800; } .swipe-fb .bad { color: var(--bad); font-weight: 800; }
+.btn.swipe-no { background: var(--bad); } .btn.swipe-yes { background: var(--good); }
+.row > .btn + .btn { margin-top: 0; }
+
+/* Fill the Gap */
+.fg-line .gap { display: inline-block; min-width: 80px; padding: 0 6px; border-bottom: 3px solid var(--accent); color: var(--accent); text-align: center; }
+.fg-line .gap.ok { color: var(--good); border-color: var(--good); } .fg-line .gap.no { color: var(--bad); border-color: var(--bad); }
+.fg-type { display: grid; gap: 10px; }
+.fg-type input { width: 100%; font: inherit; font-size: 18px; padding: 14px; min-height: 54px; border-radius: 14px; border: 2px solid var(--card2);
+  background: var(--card); color: var(--text); }
+.fg-type input:focus { outline: none; border-color: var(--accent); }
+.seg { display: inline-flex; background: var(--card2); border-radius: 14px; padding: 4px; gap: 4px; margin: 6px 0; }
+.seg button { border: 0; background: none; color: var(--text); font: inherit; font-weight: 700; padding: 10px 14px; border-radius: 10px; min-height: 44px; cursor: pointer; }
+.seg button.on { background: var(--accent); color: #fff; }

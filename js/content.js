@@ -33,7 +33,7 @@ async function builtIn({ subject, topic, type }) {
   const jobs = [];
   for (const s of subjects) for (const t of s.topics) if (topic === 'all' || t.id === topic) jobs.push(getTopic(s.id, t.id));
   const lists = await Promise.all(jobs);
-  return lists.flat().filter((q) => !type || q.type === type);
+  return lists.flat().filter((q) => !type || type === 'any' || q.type === type);   // 'any' = every type
 }
 
 // Approved PDF-deck questions in the game format. Only types with answer options can be played as MCQs.
@@ -43,17 +43,19 @@ export async function deckQuestions(deckId = 'all', type = 'mcq') {
     const decks = new Map((await idb.all('decks')).map((d) => [d.id, d]));
     const qs = deckId === 'all' ? await idb.all('questions') : await idb.byDeck(deckId);
     return qs.filter((q) => q.status === 'approved' && decks.has(q.deckId))
-      .filter((q) => type !== 'mcq' || (q.options?.length >= 2 && q.answer >= 0))
+      .filter((q) => type === 'mcq' || type === 'any' ? q.options?.length >= 2 && q.answer >= 0 : q.type === type)
       .map((q) => ({ ...q, kind: q.type, type: type === 'mcq' ? 'mcq' : q.type, verified: false,
         reference: { book: `My deck: ${decks.get(q.deckId).name}`, chapter: `page ${q.page}` } }));
   } catch { return []; }   // IndexedDB unavailable
 }
 
-export async function listDecks() {
+// Decks that have approved questions playable in a game of this question type
+export async function listDecks(type = 'mcq') {
   try {
     const { idb } = await import('./idb.js');
     const decks = await idb.all('decks'), qs = await idb.all('questions');
-    return decks.map((d) => ({ ...d, approved: qs.filter((q) => q.deckId === d.id && q.status === 'approved' && q.options?.length >= 2).length }))
+    const playable = (q) => type === 'mcq' ? q.options?.length >= 2 : q.type === type;
+    return decks.map((d) => ({ ...d, approved: qs.filter((q) => q.deckId === d.id && q.status === 'approved' && playable(q)).length }))
       .filter((d) => d.approved).sort((a, b) => b.created.localeCompare(a.created));
   } catch { return []; }
 }

@@ -1,0 +1,77 @@
+{
+  "subject": "Pharmacology",
+  "topic": "Side Effects",
+  "questions": [
+    {
+      "id": "pharm-side-effects-m01",
+      "subject": "Pharmacology",
+      "topic": "Side Effects",
+      "type": "match",
+      "difficulty": 1,
+      "question": "Match the drug to its classic side effect",
+      "labels": [
+        "Drug",
+        "Side effect"
+      ],
+      "pairs": [
+        [
+          "Amiodarone",
+          "Pulmonary fibrosis"
+        ],
+        [
+          "Vancomycin",
+          "Red man syndrome"
+        ],
+        [
+          "Chloramphenicol",
+          "Gray baby syndrome"
+        ],
+        [
+          "Ethambutol",
+          "Optic neuritis"
+        ],
+        [
+          "Isoniazid",
+          "Peripheral neuropathy"
+        ],
+        [
+          "ACE inhibitors",
+          "Dry cough"
+        ],
+        [
+          "Spironolactone",
+          "Gynaecomastia"
+        ],
+        [
+          "Amlodipine",
+          "Ankle oedema"
+        ],
+        [
+          "Fluoroquinolones",
+          "Tendon rupture"
+        ],
+        [
+          "Metformin",
+          "Lactic acidosis"
+        ],
+        [
+          "Statins",
+          "Myopathy"
+        ],
+        [
+          "Hydralazine",
+          "Drug-induced lupus"
+        ]
+      ],
+      "explanation": "High-yield adverse effects.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adverse drug effects"
+      },
+      "tags": [
+        "match"
+      ],
+      "verified": false
+    }
+  ]
+}

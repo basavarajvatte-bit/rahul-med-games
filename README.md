@@ -11,7 +11,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Extra – **Answer Shooter** (shoot the balloon with the right answer; endless, moving targets, golden streak bonus)
 - [x] Phase 2 – XP / levels / streak / badges, Revise queue (spaced repetition), stats & weak topics
 - [x] Extra – **PDF → Questions** (offline or Gemini AI, Review screen, decks, export/import)
-- [ ] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
+- [x] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [ ] Phase 4 – Diagnose the Patient
 - [ ] Phase 5 – Lab Detective, Code Blue
 - [ ] Phase 6 – Label It, Boss Battle, Daily Challenge
@@ -29,6 +29,9 @@ js/fx.js              sound + vibration
 js/games/quizblitz.js Quiz Blitz game
 js/games/medirunner.js Medi Runner game (canvas)
 js/games/shooter.js   Answer Shooter game (canvas)
+js/games/drugmatch.js Drug Match (card flip)
+js/games/swipe.js     True/False Swipe
+js/games/fillgap.js   Fill the Gap (type or pick)
 js/scoring.js         shared scoring + session saving
 js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
@@ -70,6 +73,14 @@ Rules:
 - `id` must be unique.
 - New items always start with `"verified": false`; a doctor sets it to `true` after checking.
 - Write original questions only — never copy textbook or question-bank text.
+### Other question types (same topic file, different `type`)
+- **True/False** (Swipe): `"type": "truefalse"`, `"options": ["True", "False"]`, `"answer": 0` for true or `1` for false.
+- **Fill the gap**: `"type": "fillgap"`, put `_____` in the sentence, give 3 `options`, `answer` = position of the right one,
+  and `"accept": ["other spellings", "abbreviations"]` for typed answers (UK/US spellings and small typos are handled automatically).
+- **Drug Match** set: `"type": "match"`, `"labels": ["Drug", "Antidote"]`, `"pairs": [["Opioids", "Naloxone"], ...]` (8–12 pairs; 6 are used per game). Keep card text short (2–3 words).
+
+The tools that build the starter data live outside the app; `data/index.json` lists, for every topic, how many questions of each type it has (`"types"`), which decides which games show that topic.
+
 3. **New topic file?** Also add it to that subject's `topics` list in `data/index.json`:
    `{ "id": "ans", "name": "Autonomic Nervous System", "file": "pharmacology/ans.json", "count": 10 }`
 4. Bump `VERSION` in `sw.js` (e.g. `medquest-v2`) so installed apps refresh.

@@ -15,11 +15,11 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
     <a class="btn ghost" href="#/home">🏠 Home</a>
     ${extraHtml}
     ${log.length ? `<h2>Answers & explanations</h2>` : ''}
-    ${log.map(({ q, picked, ok, fixed }, n) => `
+    ${log.map(({ q, picked, ok, fixed, typed }, n) => `
       <div class="card review ${ok ? 'ok' : 'no'}">
-        <div class="muted small">Q${n + 1} · ${ok ? '✅ Correct' : picked == null ? '⏰ Too late' : '❌ Wrong'}${fixed ? ' · ✅ right later' : ''} ${q.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div>
+        <div class="muted small">Q${n + 1} · ${ok ? '✅ Correct' : picked == null && typed === undefined ? '⏰ Too late' : '❌ Wrong'}${fixed ? ' · ✅ right later' : ''} ${q.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div>
         <div style="font-weight:600;margin-top:4px">${esc(q.question)}</div>
-        ${ok || picked == null ? '' : `<div class="ans">Your answer: <s>${esc(q.options[picked])}</s></div>`}
+        ${ok ? '' : typed !== undefined ? `<div class="ans">You typed: <s>${esc(typed)}</s></div>` : picked == null ? '' : `<div class="ans">Your answer: <s>${esc(q.options[picked])}</s></div>`}
         <div class="ans">✔ <b>${esc(q.options[q.answer])}</b></div>
         <div>${esc(q.explanation)}</div>
         <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)}</div>

@@ -244,6 +244,255 @@
         "interaction"
       ],
       "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-tf01",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Vancomycin acts by inhibiting bacterial cell wall synthesis.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Vancomycin binds the D-Ala-D-Ala end of cell wall precursors and blocks their use.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Miscellaneous antibacterial drugs"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-tf02",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Chloramphenicol is safe in newborns because they glucuronidate it rapidly.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Newborns glucuronidate poorly, so chloramphenicol builds up and causes gray baby syndrome.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Chloramphenicol"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-tf03",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "Rifampicin is a strong inducer of liver drug-metabolising enzymes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Rifampicin induces CYP enzymes and reduces levels of drugs such as oral contraceptives and warfarin.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antitubercular drugs"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-tf04",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Aminoglycosides are well absorbed when taken by mouth.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Aminoglycosides are highly polar and poorly absorbed orally, so they are given by injection for systemic infections.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Aminoglycoside antibiotics"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-tf05",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Ethambutol toxicity can cause red–green colour blindness.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Ethambutol causes dose-related optic neuritis; check colour vision and acuity.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antitubercular drugs"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-fg01",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Gray baby syndrome is caused by _____.",
+      "options": [
+        "Chloramphenicol",
+        "Tetracycline",
+        "Gentamicin"
+      ],
+      "answer": 0,
+      "accept": [
+        "chloramphenicol"
+      ],
+      "explanation": "Newborns cannot glucuronidate chloramphenicol well.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Chloramphenicol"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-fg02",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Isoniazid neuropathy is prevented by giving _____.",
+      "options": [
+        "Pyridoxine",
+        "Thiamine",
+        "Folic acid"
+      ],
+      "answer": 0,
+      "accept": [
+        "pyridoxine",
+        "vitamin b6",
+        "b6",
+        "vit b6"
+      ],
+      "explanation": "Isoniazid increases loss of vitamin B6.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antitubercular drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-fg03",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Red man syndrome occurs with rapid IV infusion of _____.",
+      "options": [
+        "Vancomycin",
+        "Linezolid",
+        "Ceftriaxone"
+      ],
+      "answer": 0,
+      "accept": [
+        "vancomycin"
+      ],
+      "explanation": "Histamine release; prevented by slow infusion.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Miscellaneous antibacterial drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-fg04",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Achilles tendon rupture is a known risk with _____.",
+      "options": [
+        "Fluoroquinolones",
+        "Macrolides",
+        "Penicillins"
+      ],
+      "answer": 0,
+      "accept": [
+        "fluoroquinolones",
+        "fluoroquinolone",
+        "quinolones",
+        "quinolone",
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "explanation": "Risk is higher in the elderly and with steroids.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Quinolones"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-antimicrobials-fg05",
+      "subject": "Pharmacology",
+      "topic": "Antimicrobials",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Metronidazole taken with alcohol can cause a _____-like reaction.",
+      "options": [
+        "Disulfiram",
+        "Serotonin",
+        "Histamine"
+      ],
+      "answer": 0,
+      "accept": [
+        "disulfiram",
+        "disulphiram"
+      ],
+      "explanation": "Flushing, vomiting and palpitations — avoid alcohol during treatment.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antiamoebic drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
     }
   ]
 }

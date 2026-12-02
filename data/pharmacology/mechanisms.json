@@ -1,0 +1,77 @@
+{
+  "subject": "Pharmacology",
+  "topic": "Mechanisms",
+  "questions": [
+    {
+      "id": "pharm-mechanisms-m01",
+      "subject": "Pharmacology",
+      "topic": "Mechanisms",
+      "type": "match",
+      "difficulty": 1,
+      "question": "Match the drug to how it works",
+      "labels": [
+        "Drug",
+        "Mechanism"
+      ],
+      "pairs": [
+        [
+          "Omeprazole",
+          "Blocks H⁺/K⁺ ATPase"
+        ],
+        [
+          "Aspirin",
+          "Irreversible COX block"
+        ],
+        [
+          "Metformin",
+          "↓ Hepatic glucose output"
+        ],
+        [
+          "Ondansetron",
+          "5-HT3 antagonist"
+        ],
+        [
+          "Losartan",
+          "AT1 receptor blocker"
+        ],
+        [
+          "Amlodipine",
+          "L-type Ca²⁺ blocker"
+        ],
+        [
+          "Clopidogrel",
+          "P2Y12 blocker"
+        ],
+        [
+          "Furosemide",
+          "NKCC2 blocker"
+        ],
+        [
+          "Atorvastatin",
+          "HMG-CoA reductase inhibitor"
+        ],
+        [
+          "Ciprofloxacin",
+          "DNA gyrase inhibitor"
+        ],
+        [
+          "Penicillin",
+          "Binds PBPs (cell wall)"
+        ],
+        [
+          "Sildenafil",
+          "PDE5 inhibitor"
+        ]
+      ],
+      "explanation": "Mechanism of action of common drugs.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Pharmacodynamics"
+      },
+      "tags": [
+        "match"
+      ],
+      "verified": false
+    }
+  ]
+}

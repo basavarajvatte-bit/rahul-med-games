@@ -7,16 +7,19 @@ import { aiKey, aiConfig, PROVIDERS } from './pdf/ai.js';
 import { startQuizBlitz } from './games/quizblitz.js';
 import { startMediRunner } from './games/medirunner.js';
 import { startShooter } from './games/shooter.js';
+import { startDrugMatch } from './games/drugmatch.js';
+import { startSwipe } from './games/swipe.js';
+import { startFillGap } from './games/fillgap.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
   { id: 'diagnose', name: 'Diagnose the Patient', ic: '🩺', desc: 'Solve a patient case', phase: 4 },
-  { id: 'drugmatch', name: 'Drug Match', ic: '💊', desc: 'Flip & match cards', phase: 3 },
+  { id: 'drugmatch', name: 'Drug Match', ic: '💊', desc: 'Flip & match cards', ready: true, qtype: 'match', start: startDrugMatch },
   { id: 'labelit', name: 'Label It', ic: '🫀', desc: 'Tap the right part', phase: 6 },
   { id: 'labdetective', name: 'Lab Detective', ic: '🧪', desc: 'Read labs, ABG, ECG', phase: 5 },
   { id: 'codeblue', name: 'Code Blue', ic: '🚨', desc: 'Emergency steps in order', phase: 5 },
-  { id: 'fillgap', name: 'Fill the Gap', ic: '✏️', desc: 'One-liners & mnemonics', phase: 3 },
-  { id: 'swipe', name: 'True/False Swipe', ic: '👆', desc: 'Swipe fast', phase: 3 },
+  { id: 'fillgap', name: 'Fill the Gap', ic: '✏️', desc: 'One-liners & mnemonics', ready: true, qtype: 'fillgap', start: startFillGap },
+  { id: 'swipe', name: 'True/False Swipe', ic: '👆', desc: 'Swipe right = true', ready: true, qtype: 'truefalse', start: startSwipe },
   { id: 'boss', name: 'Boss Battle', ic: '🐉', desc: 'Weekly subject boss', phase: 6 },
   { id: 'daily', name: 'Daily Challenge', ic: '📅', desc: '10 questions a day', phase: 6 },
   { id: 'medirunner', name: 'Medi Runner', ic: '🏃‍♂️', desc: '2-min race, answer to jump', ready: true, start: startMediRunner },
@@ -101,9 +104,9 @@ async function pickScreen(gameId, subjectId) {
   if (!game) return go('#/games');
   const idx = await getIndex();
   if (!subjectId) {
-    const ready = idx.subjects.filter((s) => s.topics.length);
-    const soon = idx.subjects.filter((s) => !s.topics.length);
-    const decks = await listDecks();
+    const ready = idx.subjects.filter((s) => s.topics.some((t) => hasType(t, game)));
+    const soon = idx.subjects.filter((s) => !ready.includes(s));
+    const decks = await listDecks(game.qtype || 'mcq');
     render(`<h1>${game.ic} ${game.name}</h1>
       ${decks.length ? `<p class="muted">Play from</p><div class="list">
         <a href="#/play/${gameId}/all/all"><span class="ic">🎲</span><b>All questions</b><span class="spacer"></span><span class="badge">built-in + decks</span></a>
@@ -112,7 +115,7 @@ async function pickScreen(gameId, subjectId) {
       </div><p class="muted">Or pick a subject</p>` : `<p class="muted">Pick a subject</p>`}
       <div class="list">
         ${decks.length ? '' : `<a href="#/play/${gameId}/all/all"><span class="ic">🎲</span><b>Mixed – all subjects</b></a>`}
-        ${ready.map((s) => `<a href="#/pick/${gameId}/${s.id}"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><span class="spacer"></span><span class="badge">${s.topics.length} topics</span></a>`).join('')}
+        ${ready.map((s) => `<a href="#/pick/${gameId}/${s.id}"><span class="ic">${s.icon}</span><b>${esc(s.name)}</b><span class="spacer"></span><span class="badge">${s.topics.filter((t) => hasType(t, game)).length} topics</span></a>`).join('')}
       </div>
       <h2>Coming soon</h2>
       <div class="row wrap">${soon.map((s) => `<span class="badge">${s.icon} ${esc(s.name)}</span>`).join('')}</div>`);
@@ -123,9 +126,12 @@ async function pickScreen(gameId, subjectId) {
   render(`<h1>${subject.icon} ${esc(subject.name)}</h1><p class="muted">Pick a topic</p>
     <div class="list">
       <a href="#/play/${gameId}/${subject.id}/all"><span class="ic">🎲</span><b>All ${esc(subject.name)} topics</b></a>
-      ${subject.topics.map((t) => `<a href="#/play/${gameId}/${subject.id}/${t.id}"><span class="ic">📘</span><b>${esc(t.name)}</b></a>`).join('')}
+      ${subject.topics.filter((t) => hasType(t, game)).map((t) => `<a href="#/play/${gameId}/${subject.id}/${t.id}"><span class="ic">📘</span><b>${esc(t.name)}</b></a>`).join('')}
     </div>`);
 }
+
+// does this topic have questions this game can use?
+const hasType = (t, game) => !t.types ? true : (game.qtype || 'mcq') === 'mcq' ? t.types.mcq > 0 : t.types[game.qtype] > 0;
 
 async function playScreen(gameId, subjectId = 'all', topicId = 'all') {
   const game = GAMES.find((g) => g.id === gameId && g.ready);
@@ -135,7 +141,7 @@ async function playScreen(gameId, subjectId = 'all', topicId = 'all') {
   const topic = subject?.topics.find((t) => t.id === topicId);
   let from = subject ? subject.name : 'Mixed';
   if (subjectId === 'deck:all') from = 'My PDF decks';
-  else if (subjectId.startsWith('deck:')) from = (await listDecks()).find((d) => d.id === subjectId.slice(5))?.name || 'PDF deck';
+  else if (subjectId.startsWith('deck:')) from = (await listDecks(game.qtype || 'mcq')).find((d) => d.id === subjectId.slice(5))?.name || 'PDF deck';
   const label = `${game.name} · ${from}${topic ? ' – ' + topic.name : ''}`;
   store.setLastGame({ game: gameId, subject: subjectId, topic: topicId, label });
   await game.start({ subject: subjectId, topic: topicId, label });

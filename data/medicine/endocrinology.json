@@ -247,6 +247,255 @@
         "adverse effect"
       ],
       "verified": false
+    },
+    {
+      "id": "medic-endocrinology-tf01",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "An HbA1c of 6.5% or more is diagnostic of diabetes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "HbA1c ≥6.5% is diagnostic; 5.7–6.4% is prediabetes.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: diagnosis"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-tf02",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Addison disease typically causes hyperkalaemia.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Loss of aldosterone causes sodium loss and potassium retention.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the adrenal cortex"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-tf03",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "Propylthiouracil is preferred over carbimazole in the first trimester of pregnancy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Carbimazole/methimazole carry a risk of embryopathy in early pregnancy.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Thyroid disease in pregnancy"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-tf04",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "SIADH typically causes hypernatraemia.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Excess ADH retains water, causing hyponatraemia with concentrated urine.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of the posterior pituitary"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-tf05",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Metformin commonly causes hypoglycaemia when used alone.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Metformin alone rarely causes hypoglycaemia; sulfonylureas and insulin do.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: management"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-fg01",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "The first and most important step in treating DKA is IV _____.",
+      "options": [
+        "Fluids",
+        "Insulin bolus",
+        "Bicarbonate"
+      ],
+      "answer": 0,
+      "accept": [
+        "fluids",
+        "fluid",
+        "normal saline",
+        "saline",
+        "ns"
+      ],
+      "explanation": "Patients are very dehydrated; check K⁺ before starting insulin.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: complications"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-fg02",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Positive Chvostek and Trousseau signs indicate _____.",
+      "options": [
+        "Hypocalcaemia",
+        "Hypokalaemia",
+        "Hyponatraemia"
+      ],
+      "answer": 0,
+      "accept": [
+        "hypocalcaemia",
+        "hypocalcemia",
+        "low calcium"
+      ],
+      "explanation": "Low ionised calcium increases nerve and muscle excitability.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Disorders of calcium metabolism"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-fg03",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "fillgap",
+      "difficulty": 2,
+      "question": "Whipple's triad is used to confirm true _____.",
+      "options": [
+        "Hypoglycaemia",
+        "Hyperthyroidism",
+        "Hypokalaemia"
+      ],
+      "answer": 0,
+      "accept": [
+        "hypoglycaemia",
+        "hypoglycemia"
+      ],
+      "explanation": "Symptoms + low glucose at that time + relief with glucose.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Hypoglycaemia"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-fg04",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Graves disease is caused by antibodies that stimulate the _____ receptor.",
+      "options": [
+        "TSH",
+        "Insulin",
+        "ACTH"
+      ],
+      "answer": 0,
+      "accept": [
+        "tsh",
+        "thyrotropin",
+        "tsh receptor"
+      ],
+      "explanation": "TSH-receptor stimulating antibodies (TRAb) drive thyroid hormone production.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Hyperthyroidism"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-endocrinology-fg05",
+      "subject": "Medicine",
+      "topic": "Endocrinology",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "A rare but serious adverse effect of metformin is _____.",
+      "options": [
+        "Lactic acidosis",
+        "Hypoglycaemia",
+        "Weight gain"
+      ],
+      "answer": 0,
+      "accept": [
+        "lactic acidosis"
+      ],
+      "explanation": "Risk is higher with renal failure, shock or hypoxia.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: management"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
     }
   ]
 }

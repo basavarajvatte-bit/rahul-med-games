@@ -35,9 +35,11 @@ export async function reviseScreen() {
 }
 
 async function session(ids) {
-  const all = await getQuestions({ type: 'mcq' });
+  const all = (await getQuestions({ type: 'any' })).filter((q) => q.options?.length >= 2);
   const byId = new Map(all.map((q) => [q.id, q]));
+  store.dropCards(ids.filter((id) => !byId.has(id)));      // questions that no longer exist (e.g. a deleted deck)
   const list = ids.map((id) => byId.get(id)).filter(Boolean);
+  if (!list.length) return reviseScreen();
   const res = { right: 0, wrong: 0, levelUp: null, badges: [] };
   let i = 0;
   show();

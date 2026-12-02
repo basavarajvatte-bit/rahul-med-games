@@ -94,6 +94,7 @@ export const store = {
       const st = (state.qstats[q.id] ||= { r: 0, w: 0 }); ok ? st.r++ : st.w++;
       const tk = `${q.subject}|${q.topic}`, tp = (state.topics[tk] ||= { r: 0, w: 0 }); ok ? tp.r++ : tp.w++;
       // wrong answers join the Revise queue; right answers to queued questions count as a review
+      if (q.revisable === false) continue;                       // e.g. single Drug Match pairs
       if (!ok) state.srs[q.id] = review(state.srs[q.id], Grade.Again, now);
       else if (state.srs[q.id] && state.srs[q.id].due <= now) state.srs[q.id] = review(state.srs[q.id], Grade.Good, now);
     }
@@ -114,6 +115,7 @@ export const store = {
     return { total: cards.length, due: cards.filter((c) => c.due <= now).length,
       mastered: cards.filter(isMastered).length, nextDue: future.length ? Math.min(...future) : null };
   },
+  dropCards(ids) { if (!ids.length) return; for (const id of ids) delete state.srs[id]; save(); },
   reviseAnswer(q, ok) {
     state.srs[q.id] = review(state.srs[q.id], ok ? Grade.Good : Grade.Again);
     const st = (state.qstats[q.id] ||= { r: 0, w: 0 }); ok ? st.r++ : st.w++;

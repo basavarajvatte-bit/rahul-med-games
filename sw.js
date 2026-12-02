@@ -1,8 +1,8 @@
 // Offline support. Bump VERSION whenever files change so phones get the update.
-const VERSION = 'medquest-v9';
+const VERSION = 'medquest-v10';
 const SHELL = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
-  'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js', 'js/games/medirunner.js', 'js/games/shooter.js', 'js/result.js', 'js/scoring.js', 'js/srs.js', 'js/revise.js', 'js/stats.js', 'js/idb.js',
+  'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js', 'js/games/medirunner.js', 'js/games/shooter.js', 'js/games/drugmatch.js', 'js/games/swipe.js', 'js/games/fillgap.js', 'js/result.js', 'js/scoring.js', 'js/srs.js', 'js/revise.js', 'js/stats.js', 'js/idb.js',
   'js/pdf/extract.js', 'js/pdf/clean.js', 'js/pdf/offline.js', 'js/pdf/validate.js', 'js/pdf/ai.js', 'js/pdf/jobs.js', 'js/pdf/screens.js',
   'prompts/pdf_questions.txt', 'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'data/index.json'

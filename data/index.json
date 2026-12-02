@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "subjects": [
     {
       "id": "anatomy",
@@ -34,19 +34,61 @@
           "id": "ans",
           "name": "Autonomic Nervous System",
           "file": "pharmacology/ans.json",
-          "count": 10
+          "count": 20,
+          "types": {
+            "mcq": 10,
+            "truefalse": 5,
+            "fillgap": 5
+          }
         },
         {
           "id": "antimicrobials",
           "name": "Antimicrobials",
           "file": "pharmacology/antimicrobials.json",
-          "count": 10
+          "count": 20,
+          "types": {
+            "mcq": 10,
+            "truefalse": 5,
+            "fillgap": 5
+          }
         },
         {
           "id": "cvs",
           "name": "Cardiovascular Drugs",
           "file": "pharmacology/cvs.json",
-          "count": 10
+          "count": 20,
+          "types": {
+            "mcq": 10,
+            "truefalse": 5,
+            "fillgap": 5
+          }
+        },
+        {
+          "id": "antidotes",
+          "name": "Antidotes",
+          "file": "pharmacology/antidotes.json",
+          "count": 1,
+          "types": {
+            "match": 1
+          }
+        },
+        {
+          "id": "mechanisms",
+          "name": "Mechanisms",
+          "file": "pharmacology/mechanisms.json",
+          "count": 1,
+          "types": {
+            "match": 1
+          }
+        },
+        {
+          "id": "side-effects",
+          "name": "Side Effects",
+          "file": "pharmacology/side-effects.json",
+          "count": 1,
+          "types": {
+            "match": 1
+          }
         }
       ]
     },
@@ -77,19 +119,43 @@
           "id": "cardiology",
           "name": "Cardiology",
           "file": "medicine/cardiology.json",
-          "count": 10
+          "count": 20,
+          "types": {
+            "mcq": 10,
+            "truefalse": 5,
+            "fillgap": 5
+          }
         },
         {
           "id": "endocrinology",
           "name": "Endocrinology",
           "file": "medicine/endocrinology.json",
-          "count": 10
+          "count": 20,
+          "types": {
+            "mcq": 10,
+            "truefalse": 5,
+            "fillgap": 5
+          }
         },
         {
           "id": "nephrology",
           "name": "Nephrology & Electrolytes",
           "file": "medicine/nephrology.json",
-          "count": 10
+          "count": 20,
+          "types": {
+            "mcq": 10,
+            "truefalse": 5,
+            "fillgap": 5
+          }
+        },
+        {
+          "id": "signs",
+          "name": "Classic Signs",
+          "file": "medicine/signs.json",
+          "count": 1,
+          "types": {
+            "match": 1
+          }
         }
       ]
     },

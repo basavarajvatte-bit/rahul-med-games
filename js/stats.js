@@ -6,7 +6,7 @@ import { store, levelInfo, BADGES } from './store.js';
 export async function statsScreen() {
   const s = store.get(), lv = levelInfo(s.xp), life = store.totals(), q = store.queueInfo();
   const acc = life.total ? Math.round((life.correct / life.total) * 100) : 0;
-  const [idx, all] = await Promise.all([getIndex(), getQuestions({ type: 'mcq' })]);
+  const [idx, all] = await Promise.all([getIndex(), getQuestions({ type: 'any' }).then((l) => l.filter((q) => q.type !== 'match'))]);
 
   // subject progress = share of that subject's questions answered right at least once
   const subjects = idx.subjects.filter((x) => x.topics.length).map((sub) => {

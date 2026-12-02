@@ -241,6 +241,254 @@
         "mechanism"
       ],
       "verified": false
+    },
+    {
+      "id": "pharm-cvs-tf01",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "ACE inhibitors are contraindicated in pregnancy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "They can harm fetal kidneys and cause oligohydramnios, especially in the 2nd and 3rd trimesters.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Drugs affecting renin-angiotensin system"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-tf02",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Hypokalaemia increases the risk of digoxin toxicity.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Low K⁺ lets more digoxin bind Na⁺/K⁺-ATPase, increasing toxicity.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Cardiac glycosides and drugs for heart failure"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-tf03",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "Protamine fully reverses low molecular weight heparin.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Protamine only partly neutralises LMWH (mainly its anti-IIa effect).",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticoagulants"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-tf04",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Spironolactone can cause hyperkalaemia.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "As an aldosterone antagonist it retains potassium; take care with ACE inhibitors and renal failure.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Diuretics"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-tf05",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Furosemide acts mainly on the distal convoluted tubule.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Furosemide blocks NKCC2 in the thick ascending limb of Henle. Thiazides act on the DCT.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Diuretics"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-fg01",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Dry cough with ACE inhibitors is due to accumulation of _____.",
+      "options": [
+        "Bradykinin",
+        "Angiotensin II",
+        "Renin"
+      ],
+      "answer": 0,
+      "accept": [
+        "bradykinin"
+      ],
+      "explanation": "ACE also breaks down bradykinin.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Drugs affecting renin-angiotensin system"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-fg02",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "The antidote for heparin overdose is _____.",
+      "options": [
+        "Protamine sulfate",
+        "Vitamin K",
+        "Tranexamic acid"
+      ],
+      "answer": 0,
+      "accept": [
+        "protamine",
+        "protamine sulfate",
+        "protamine sulphate"
+      ],
+      "explanation": "Protamine binds heparin to form an inactive complex.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticoagulants"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-fg03",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Statins inhibit the enzyme _____.",
+      "options": [
+        "HMG-CoA reductase",
+        "Lipoprotein lipase",
+        "PCSK9"
+      ],
+      "answer": 0,
+      "accept": [
+        "hmg-coa reductase",
+        "hmg coa reductase",
+        "hmgcoa reductase",
+        "hmg-coa"
+      ],
+      "explanation": "It is the rate-limiting step of cholesterol synthesis.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Hypolipidaemic drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-fg04",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Adenosine is the drug of choice to terminate acute _____.",
+      "options": [
+        "PSVT",
+        "Atrial fibrillation",
+        "Ventricular tachycardia"
+      ],
+      "answer": 0,
+      "accept": [
+        "psvt",
+        "svt",
+        "paroxysmal supraventricular tachycardia",
+        "supraventricular tachycardia"
+      ],
+      "explanation": "Adenosine briefly blocks the AV node and breaks re-entry.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antiarrhythmic drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-cvs-fg05",
+      "subject": "Pharmacology",
+      "topic": "Cardiovascular Drugs",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Long-term amiodarone can cause pulmonary _____.",
+      "options": [
+        "Fibrosis",
+        "Hypertension",
+        "Embolism"
+      ],
+      "answer": 0,
+      "accept": [
+        "fibrosis"
+      ],
+      "explanation": "Also thyroid problems, corneal deposits and photosensitivity.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antiarrhythmic drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
     }
   ]
 }

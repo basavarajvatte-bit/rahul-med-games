@@ -242,6 +242,259 @@
         "atropine"
       ],
       "verified": false
+    },
+    {
+      "id": "pharm-ans-tf01",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Atropine causes miosis (constriction of the pupil).",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Atropine blocks muscarinic receptors in the iris sphincter, so it causes mydriasis, not miosis.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinergic drugs"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-tf02",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "truefalse",
+      "difficulty": 2,
+      "question": "Pralidoxime works only if given before \"aging\" of the phosphorylated acetylcholinesterase.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Once the enzyme–phosphate bond \"ages\", oximes can no longer reactivate it, so they are given early.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinesterases"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-tf03",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Neostigmine crosses the blood–brain barrier easily.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Neostigmine is a quaternary amine, so it stays mostly outside the CNS. Physostigmine (tertiary) enters the brain.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinesterases"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-tf04",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "In adult anaphylaxis, adrenaline is given intramuscularly.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "IM adrenaline (0.5 mg of 1:1000 in adults, into the thigh) is the first-line drug.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic system and drugs"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-tf05",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "truefalse",
+      "difficulty": 1,
+      "question": "Propranolol is a cardioselective β1 blocker.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Propranolol is non-selective (β1 + β2). Atenolol and metoprolol are β1-selective.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic receptor antagonists"
+      },
+      "tags": [
+        "truefalse"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-fg01",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "The oxime that reactivates acetylcholinesterase in organophosphate poisoning is _____.",
+      "options": [
+        "Pralidoxime",
+        "Physostigmine",
+        "Neostigmine"
+      ],
+      "answer": 0,
+      "accept": [
+        "pralidoxime",
+        "2-pam",
+        "2 pam",
+        "pam"
+      ],
+      "explanation": "Pralidoxime reactivates the enzyme if given before aging; atropine is given too.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Anticholinesterases"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-fg02",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "In the mnemonic SLUDGE (cholinergic excess), the \"S\" stands for _____.",
+      "options": [
+        "Salivation",
+        "Shivering",
+        "Syncope"
+      ],
+      "answer": 0,
+      "accept": [
+        "salivation"
+      ],
+      "explanation": "SLUDGE: Salivation, Lacrimation, Urination, Defecation, GI upset, Emesis.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Cholinergic system and drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-fg03",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "fillgap",
+      "difficulty": 2,
+      "question": "Tamsulosin is selective for _____ receptors in the prostate.",
+      "options": [
+        "α1A",
+        "β2",
+        "M3"
+      ],
+      "answer": 0,
+      "accept": [
+        "alpha 1a",
+        "alpha1a",
+        "alpha-1a",
+        "a1a",
+        "α1a"
+      ],
+      "explanation": "α1A selectivity relaxes prostate smooth muscle with less postural hypotension.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic receptor antagonists"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-fg04",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "fillgap",
+      "difficulty": 1,
+      "question": "Clonidine lowers blood pressure by stimulating central _____ receptors.",
+      "options": [
+        "α2",
+        "β1",
+        "D2"
+      ],
+      "answer": 0,
+      "accept": [
+        "alpha 2",
+        "alpha2",
+        "alpha-2",
+        "a2",
+        "α2"
+      ],
+      "explanation": "Central α2 stimulation reduces sympathetic outflow.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Antihypertensive drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
+    },
+    {
+      "id": "pharm-ans-fg05",
+      "subject": "Pharmacology",
+      "topic": "Autonomic Nervous System",
+      "type": "fillgap",
+      "difficulty": 2,
+      "question": "The adult IM dose of adrenaline (1:1000) in anaphylaxis is _____ mg.",
+      "options": [
+        "0.5",
+        "5",
+        "0.05"
+      ],
+      "answer": 0,
+      "accept": [
+        "0.5",
+        "0.5 mg",
+        ".5"
+      ],
+      "explanation": "0.5 mg IM (0.5 mL of 1:1000) in the thigh, repeated after 5 minutes if needed.",
+      "reference": {
+        "book": "KD Tripathi, Essentials of Medical Pharmacology",
+        "chapter": "Adrenergic system and drugs"
+      },
+      "tags": [
+        "fillgap"
+      ],
+      "verified": false
     }
   ]
 }
