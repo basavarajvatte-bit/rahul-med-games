@@ -156,6 +156,15 @@
           "types": {
             "match": 1
           }
+        },
+        {
+          "id": "cases",
+          "name": "Patient Cases",
+          "file": "medicine/cases.json",
+          "count": 5,
+          "types": {
+            "case": 5
+          }
         }
       ]
     },

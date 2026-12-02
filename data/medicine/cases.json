@@ -1,0 +1,1031 @@
+{
+  "subject": "Medicine",
+  "topic": "Patient Cases",
+  "questions": [
+    {
+      "id": "medic-cases-01",
+      "subject": "Medicine",
+      "topic": "Patient Cases",
+      "type": "case",
+      "difficulty": 1,
+      "question": "Vomiting and drowsiness",
+      "title": "Vomiting and drowsiness",
+      "emoji": "👩",
+      "who": "19 F · College student · Emergency",
+      "presenting": "A 19-year-old with type 1 diabetes is brought with vomiting since yesterday, abdominal pain and increasing drowsiness.",
+      "vitals": "Pulse 124/min · BP 96/60 mmHg · RR 32/min (deep) · Temp 37.6 °C · SpO₂ 98%",
+      "critical": {
+        "minutes": 75,
+        "event": "She becomes more drowsy (GCS 11) and BP falls to 84/50 mmHg while the work-up continues."
+      },
+      "steps": [
+        {
+          "id": "h1",
+          "cat": "history",
+          "label": "Recent insulin use?",
+          "result": "She ran out of insulin 3 days ago and stopped taking it.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Missed insulin is the commonest trigger of DKA — always ask."
+        },
+        {
+          "id": "h2",
+          "cat": "history",
+          "label": "Thirst and urine output?",
+          "result": "Very thirsty, passing large amounts of urine for 4 days.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h3",
+          "cat": "history",
+          "label": "Fever, cough or burning urine?",
+          "result": "Mild burning on passing urine for 5 days.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h4",
+          "cat": "history",
+          "label": "Alcohol or drug use?",
+          "result": "Denies alcohol or drugs.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e1",
+          "cat": "exam",
+          "label": "Hydration status",
+          "result": "Dry tongue, sunken eyes, capillary refill 4 seconds.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "Assess dehydration — fluid deficit in DKA is often 5–8 litres."
+        },
+        {
+          "id": "e2",
+          "cat": "exam",
+          "label": "Breathing and breath smell",
+          "result": "Deep, sighing (Kussmaul) breathing with a fruity smell.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "Kussmaul breathing is the body compensating for metabolic acidosis."
+        },
+        {
+          "id": "e3",
+          "cat": "exam",
+          "label": "Abdomen",
+          "result": "Mild diffuse tenderness, soft, no guarding, bowel sounds present.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e4",
+          "cat": "exam",
+          "label": "Conscious level (GCS)",
+          "result": "GCS 13/15 (E3 V4 M6), no focal deficit.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t1",
+          "cat": "tests",
+          "label": "Bedside blood glucose",
+          "result": "480 mg/dL",
+          "min": 2,
+          "pts": 2,
+          "key": true,
+          "miss": "A bedside glucose takes 2 minutes and points straight to the diagnosis."
+        },
+        {
+          "id": "t2",
+          "cat": "tests",
+          "label": "Blood / urine ketones",
+          "result": "Blood β-hydroxybutyrate 5.2 mmol/L (high); urine ketones 3+.",
+          "min": 5,
+          "pts": 3,
+          "key": true,
+          "miss": "Ketones confirm DKA."
+        },
+        {
+          "id": "t3",
+          "cat": "tests",
+          "label": "Arterial blood gas",
+          "result": "pH 7.12 · HCO₃⁻ 9 mmol/L · pCO₂ 22 mmHg · anion gap 26",
+          "min": 10,
+          "pts": 5,
+          "key": true,
+          "miss": "The ABG shows how severe the acidosis is."
+        },
+        {
+          "id": "t4",
+          "cat": "tests",
+          "label": "Serum electrolytes & creatinine",
+          "result": "Na⁺ 131 · K⁺ 5.6 · Cl⁻ 96 mmol/L · creatinine 1.4 mg/dL",
+          "min": 30,
+          "pts": 5,
+          "key": true,
+          "miss": "Check potassium before insulin — insulin drives K⁺ into cells and can cause dangerous hypokalaemia."
+        },
+        {
+          "id": "t5",
+          "cat": "tests",
+          "label": "Urine routine",
+          "result": "Pus cells 20–25/hpf, nitrite positive.",
+          "min": 20,
+          "pts": 3,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t6",
+          "cat": "tests",
+          "label": "Serum amylase / lipase",
+          "result": "Amylase mildly raised; lipase normal.",
+          "min": 45,
+          "pts": 6,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t7",
+          "cat": "tests",
+          "label": "CT abdomen",
+          "result": "No acute abnormality.",
+          "min": 60,
+          "pts": 12,
+          "key": false,
+          "miss": ""
+        }
+      ],
+      "diagnosis": {
+        "question": "What is the most likely diagnosis?",
+        "options": [
+          "Diabetic ketoacidosis",
+          "Hyperosmolar hyperglycaemic state",
+          "Acute pancreatitis",
+          "Acute gastroenteritis with dehydration"
+        ],
+        "answer": 0,
+        "explanation": "High glucose + ketones + metabolic acidosis (pH < 7.3, HCO₃⁻ < 18) = DKA. HHS has very high glucose with little ketosis and pH > 7.3. A mildly raised amylase is common in DKA."
+      },
+      "management": {
+        "question": "What is the best next management?",
+        "options": [
+          {
+            "text": "IV 0.9% saline first, then fixed-rate IV insulin; no K⁺ in the first bag (K⁺ 5.6), hourly glucose and K⁺; treat the UTI",
+            "pts": 50,
+            "outcome": "Over the next 12 hours her acidosis clears, she wakes up fully and is switched back to subcutaneous insulin with diabetes education. Excellent care!"
+          },
+          {
+            "text": "Large subcutaneous insulin dose and send to the ward",
+            "pts": 10,
+            "outcome": "With poor circulation, subcutaneous insulin is absorbed unpredictably. She stays acidotic and becomes hypotensive overnight."
+          },
+          {
+            "text": "IV sodium bicarbonate first, then decide",
+            "pts": 0,
+            "outcome": "Bicarbonate is not routine at pH 7.12 — fluids and insulin fix DKA. Precious time is lost."
+          },
+          {
+            "text": "IV insulin infusion alone, fluids later",
+            "pts": 15,
+            "outcome": "Insulin without fluids pulls water and potassium into cells; her BP drops further. Fluids come first."
+          }
+        ],
+        "best": 0
+      },
+      "teaching": "Fluids first, then IV insulin after checking K⁺. Add K⁺ to fluids once it is below 5.5 and urine is flowing. Always look for the trigger (here: missed insulin + UTI).",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Diabetes mellitus: complications — Diabetic ketoacidosis"
+      },
+      "tags": [
+        "case"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cases-02",
+      "subject": "Medicine",
+      "topic": "Patient Cases",
+      "type": "case",
+      "difficulty": 2,
+      "question": "Fever with bleeding gums",
+      "title": "Fever with bleeding gums",
+      "emoji": "👨",
+      "who": "25 M · Delhi · Medicine OPD",
+      "presenting": "A 25-year-old man has had high fever with severe body ache for 4 days. Today he has abdominal pain, has vomited 3 times and noticed his gums bleeding while brushing.",
+      "vitals": "Pulse 108/min · BP 110/90 mmHg · RR 20/min · Temp 38.2 °C · SpO₂ 98%",
+      "critical": {
+        "minutes": 150,
+        "event": "He turns cold and clammy: pulse 124/min, BP 96/84 mmHg (pulse pressure only 12). He is going into shock."
+      },
+      "steps": [
+        {
+          "id": "h1",
+          "cat": "history",
+          "label": "Fever pattern and day of illness",
+          "result": "High fever for 4 days, now settling; pain behind the eyes and severe body ache.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Day of illness matters: the critical (leakage) phase of dengue starts as the fever settles."
+        },
+        {
+          "id": "h2",
+          "cat": "history",
+          "label": "Any bleeding?",
+          "result": "Gum bleeding today; no blood in vomit or stool.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Mucosal bleeding is a dengue warning sign."
+        },
+        {
+          "id": "h3",
+          "cat": "history",
+          "label": "Medicines taken?",
+          "result": "Took ibuprofen tablets twice yesterday from a chemist.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h4",
+          "cat": "history",
+          "label": "Others ill nearby?",
+          "result": "Several neighbours had dengue this month.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e1",
+          "cat": "exam",
+          "label": "Pulse pressure and perfusion",
+          "result": "BP 110/90 (pulse pressure 20 mmHg), capillary refill 2–3 seconds.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "A narrowing pulse pressure is an early sign of plasma leakage."
+        },
+        {
+          "id": "e2",
+          "cat": "exam",
+          "label": "Abdomen",
+          "result": "Tender liver, palpable 2 cm below the costal margin.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "Liver enlargement / tenderness is a warning sign."
+        },
+        {
+          "id": "e3",
+          "cat": "exam",
+          "label": "Tourniquet test and skin",
+          "result": "Tourniquet test positive; a few petechiae on the forearms.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e4",
+          "cat": "exam",
+          "label": "Chest",
+          "result": "Reduced breath sounds at the right base.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t1",
+          "cat": "tests",
+          "label": "CBC with haematocrit",
+          "result": "Platelets 35,000/µL · Haematocrit 48% (41% yesterday) · WBC 2,800/µL",
+          "min": 30,
+          "pts": 4,
+          "key": true,
+          "miss": "A rising haematocrit with falling platelets is the key warning sign — it guides fluids."
+        },
+        {
+          "id": "t2",
+          "cat": "tests",
+          "label": "Dengue NS1 antigen",
+          "result": "Positive.",
+          "min": 30,
+          "pts": 5,
+          "key": true,
+          "miss": "NS1 is the test of choice in the first 5 days of fever."
+        },
+        {
+          "id": "t3",
+          "cat": "tests",
+          "label": "Dengue IgM",
+          "result": "Negative (often still negative before day 5).",
+          "min": 30,
+          "pts": 5,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t4",
+          "cat": "tests",
+          "label": "Malaria smear / RDT",
+          "result": "Negative.",
+          "min": 15,
+          "pts": 3,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t5",
+          "cat": "tests",
+          "label": "Liver function tests",
+          "result": "AST 310 U/L, ALT 180 U/L.",
+          "min": 45,
+          "pts": 4,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t6",
+          "cat": "tests",
+          "label": "Ultrasound abdomen",
+          "result": "Gall-bladder wall oedema, mild ascites, small right pleural effusion.",
+          "min": 30,
+          "pts": 8,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t7",
+          "cat": "tests",
+          "label": "Blood culture",
+          "result": "Sent — result in 2 days.",
+          "min": 5,
+          "pts": 6,
+          "key": false,
+          "miss": ""
+        }
+      ],
+      "diagnosis": {
+        "question": "What is the most likely diagnosis?",
+        "options": [
+          "Dengue with warning signs",
+          "Severe falciparum malaria",
+          "Typhoid fever",
+          "Leptospirosis"
+        ],
+        "answer": 0,
+        "explanation": "Warning signs: abdominal pain, persistent vomiting, mucosal bleeding, liver enlargement, fluid accumulation, and a rising haematocrit with a rapid fall in platelets."
+      },
+      "management": {
+        "question": "What is the best next management?",
+        "options": [
+          {
+            "text": "Admit, stop ibuprofen, IV crystalloids guided by haematocrit and urine output, paracetamol for fever, close monitoring",
+            "pts": 50,
+            "outcome": "He gets through the 48-hour critical phase: haematocrit settles, platelets start rising and he goes home on day 8."
+          },
+          {
+            "text": "Transfuse platelets now because the count is 35,000",
+            "pts": 15,
+            "outcome": "Routine platelet transfusion in stable dengue does not prevent bleeding and uses a scarce resource. He still needed careful fluids."
+          },
+          {
+            "text": "Send home with paracetamol and oral fluids",
+            "pts": 0,
+            "outcome": "He returns 12 hours later in dengue shock and needs ICU care."
+          },
+          {
+            "text": "IV steroids, and continue ibuprofen for the pain",
+            "pts": 0,
+            "outcome": "NSAIDs worsen bleeding — he develops a gastrointestinal bleed. Steroids do not help dengue."
+          }
+        ],
+        "best": 0
+      },
+      "teaching": "In dengue, watch for warning signs as the fever settles. Give fluids by haematocrit and urine output, use paracetamol (never NSAIDs), and transfuse platelets only for significant bleeding.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Arthropod-borne and rodent-borne viral infections — Dengue"
+      },
+      "tags": [
+        "case"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cases-03",
+      "subject": "Medicine",
+      "topic": "Patient Cases",
+      "type": "case",
+      "difficulty": 2,
+      "question": "Crushing chest pain",
+      "title": "Crushing chest pain",
+      "emoji": "👴",
+      "who": "58 M · Smoker, diabetic · Emergency",
+      "presenting": "A 58-year-old man who smokes and has diabetes has crushing central chest pain for about an hour, spreading to the jaw, with sweating and nausea.",
+      "vitals": "Pulse 52/min · BP 100/70 mmHg · RR 22/min · SpO₂ 95% · Temp normal",
+      "critical": {
+        "minutes": 30,
+        "event": "The pain continues and the monitor now shows complete heart block, pulse 38/min. Time is heart muscle!"
+      },
+      "steps": [
+        {
+          "id": "h1",
+          "cat": "history",
+          "label": "Character and duration of pain",
+          "result": "Heavy, pressing pain for 70 minutes; does not change with breathing or posture.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Typical ischaemic pain lasting >20 minutes means possible MI."
+        },
+        {
+          "id": "h2",
+          "cat": "history",
+          "label": "Bleeding, stroke or recent surgery?",
+          "result": "No bleeding problems, no stroke, no recent surgery.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Always screen for contraindications before thrombolysis or antithrombotics."
+        },
+        {
+          "id": "h3",
+          "cat": "history",
+          "label": "Similar pain before?",
+          "result": "Chest tightness when climbing stairs for 2 months.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h4",
+          "cat": "history",
+          "label": "Tearing pain going to the back?",
+          "result": "No — not tearing, not going to the back.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e1",
+          "cat": "exam",
+          "label": "Pulse and BP in both arms",
+          "result": "Radial pulses equal; BP 100/70 in both arms.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e2",
+          "cat": "exam",
+          "label": "JVP and lungs",
+          "result": "JVP not raised; chest clear.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e3",
+          "cat": "exam",
+          "label": "Heart sounds",
+          "result": "Normal S1, S2; no murmur or rub.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t1",
+          "cat": "tests",
+          "label": "12-lead ECG",
+          "result": "ST elevation of 3 mm in II, III and aVF, with ST depression in I and aVL.",
+          "min": 5,
+          "pts": 2,
+          "key": true,
+          "miss": "The ECG within 10 minutes is the key test — STEMI is diagnosed on ECG."
+        },
+        {
+          "id": "t2",
+          "cat": "tests",
+          "label": "Troponin",
+          "result": "Raised — but the result took 60 minutes.",
+          "min": 60,
+          "pts": 6,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t3",
+          "cat": "tests",
+          "label": "Bedside blood glucose",
+          "result": "246 mg/dL.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t4",
+          "cat": "tests",
+          "label": "Chest X-ray",
+          "result": "Normal heart size, clear lungs.",
+          "min": 20,
+          "pts": 4,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t5",
+          "cat": "tests",
+          "label": "Echocardiogram",
+          "result": "Inferior wall not moving well.",
+          "min": 30,
+          "pts": 10,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t6",
+          "cat": "tests",
+          "label": "CT chest (aorta)",
+          "result": "No aortic dissection.",
+          "min": 60,
+          "pts": 15,
+          "key": false,
+          "miss": ""
+        }
+      ],
+      "diagnosis": {
+        "question": "What is the most likely diagnosis?",
+        "options": [
+          "Acute inferior wall STEMI",
+          "Acute aortic dissection",
+          "Acute pericarditis",
+          "Unstable angina (NSTE-ACS)"
+        ],
+        "answer": 0,
+        "explanation": "ST elevation in II, III, aVF with reciprocal changes in I and aVL = inferior STEMI (usually right coronary artery). The slow pulse fits inferior MI."
+      },
+      "management": {
+        "question": "What is the best next management?",
+        "options": [
+          {
+            "text": "Aspirin 300 mg + P2Y12 loading dose + anticoagulant, and urgent primary PCI (thrombolysis if PCI is not possible within 120 minutes)",
+            "pts": 50,
+            "outcome": "The blocked artery is opened quickly. His pain settles and he goes home on day 4 on secondary-prevention medicines with advice to stop smoking."
+          },
+          {
+            "text": "Wait for the troponin result before deciding",
+            "pts": 5,
+            "outcome": "Every minute of delay loses heart muscle. STEMI treatment starts from the ECG — troponin is not needed to begin reperfusion."
+          },
+          {
+            "text": "Sublingual nitrate and observe in the ward",
+            "pts": 5,
+            "outcome": "Nitrates may ease pain but do not open the artery, and with low BP in inferior MI they can cause a dangerous fall in pressure."
+          },
+          {
+            "text": "IV heparin only",
+            "pts": 15,
+            "outcome": "Anticoagulation without reperfusion leaves the artery blocked and the infarct grows."
+          }
+        ],
+        "best": 0
+      },
+      "teaching": "Chest pain → ECG within 10 minutes. ST elevation = reperfusion now (primary PCI or thrombolysis), plus aspirin and a P2Y12 inhibitor. Do not wait for troponin.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "ST-segment elevation myocardial infarction"
+      },
+      "tags": [
+        "case"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cases-04",
+      "subject": "Medicine",
+      "topic": "Patient Cases",
+      "type": "case",
+      "difficulty": 1,
+      "question": "Farmer found vomiting in the field",
+      "title": "Farmer found vomiting in the field",
+      "emoji": "🧑‍🌾",
+      "who": "30 M · Farmer · Emergency",
+      "presenting": "A 30-year-old farmer was found by his wife vomiting in the field, with a strong chemical smell on his clothes. He is drowsy and drooling.",
+      "vitals": "Pulse 48/min · BP 100/60 mmHg · RR 28/min · SpO₂ 88% · Temp 37 °C",
+      "critical": {
+        "minutes": 25,
+        "event": "His breathing worsens: SpO₂ 80%, frothy secretions — he needs immediate airway support."
+      },
+      "steps": [
+        {
+          "id": "h1",
+          "cat": "history",
+          "label": "What was he exposed to?",
+          "result": "An empty bottle of an organophosphate insecticide was found near him.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "The exposure history makes the diagnosis in most poisonings."
+        },
+        {
+          "id": "h2",
+          "cat": "history",
+          "label": "When was he last seen well?",
+          "result": "About an hour ago.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h3",
+          "cat": "history",
+          "label": "Opioids or sleeping pills at home?",
+          "result": "None at home.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h4",
+          "cat": "history",
+          "label": "Past illnesses?",
+          "result": "Previously healthy.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e1",
+          "cat": "exam",
+          "label": "Pupils",
+          "result": "Pinpoint pupils on both sides.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "Pinpoint pupils narrow the list to cholinergic poisoning, opioids or a pontine lesion."
+        },
+        {
+          "id": "e2",
+          "cat": "exam",
+          "label": "Chest and secretions",
+          "result": "Copious secretions; wheeze and crackles in both lungs.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "Bronchorrhoea is what kills in OP poisoning — atropine is titrated to a dry chest."
+        },
+        {
+          "id": "e3",
+          "cat": "exam",
+          "label": "Muscles",
+          "result": "Fasciculations over the arms and chest.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e4",
+          "cat": "exam",
+          "label": "Skin and clothes",
+          "result": "Wet, sweaty skin; clothes soaked with pesticide.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t1",
+          "cat": "tests",
+          "label": "Pulse oximetry and ABG",
+          "result": "SpO₂ 88%; pH 7.30, pCO₂ 50 mmHg (respiratory acidosis).",
+          "min": 10,
+          "pts": 4,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t2",
+          "cat": "tests",
+          "label": "ECG",
+          "result": "Sinus bradycardia 48/min; QTc 480 ms.",
+          "min": 5,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t3",
+          "cat": "tests",
+          "label": "Bedside blood glucose",
+          "result": "112 mg/dL.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t4",
+          "cat": "tests",
+          "label": "Plasma (butyryl)cholinesterase",
+          "result": "Very low — supports OP poisoning (but the result took 1 hour).",
+          "min": 60,
+          "pts": 8,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t5",
+          "cat": "tests",
+          "label": "CT brain",
+          "result": "Normal.",
+          "min": 60,
+          "pts": 12,
+          "key": false,
+          "miss": ""
+        }
+      ],
+      "diagnosis": {
+        "question": "What is the most likely diagnosis?",
+        "options": [
+          "Organophosphate poisoning (cholinergic crisis)",
+          "Opioid overdose",
+          "Pontine haemorrhage",
+          "Heat stroke"
+        ],
+        "answer": 0,
+        "explanation": "Pinpoint pupils + heavy secretions + bradycardia + fasciculations after insecticide exposure = cholinergic toxidrome."
+      },
+      "management": {
+        "question": "What is the best next management?",
+        "options": [
+          {
+            "text": "Airway and oxygen, remove clothes and wash the skin, IV atropine doubled every 5 minutes until the chest is clear, plus pralidoxime as per protocol",
+            "pts": 50,
+            "outcome": "He is \"atropinised\" within 30 minutes: chest clear, pulse above 80, pupils no longer pinpoint. He is weaned off support after 3 days."
+          },
+          {
+            "text": "IV naloxone",
+            "pts": 0,
+            "outcome": "Naloxone reverses opioids, not organophosphates. His secretions keep rising and he needs emergency intubation."
+          },
+          {
+            "text": "Gastric lavage first, then decide",
+            "pts": 5,
+            "outcome": "Lavage before securing the airway risks aspiration. Airway and atropine come first."
+          },
+          {
+            "text": "IV physostigmine",
+            "pts": 0,
+            "outcome": "Physostigmine is itself an anticholinesterase — it makes cholinergic poisoning worse!"
+          }
+        ],
+        "best": 0
+      },
+      "teaching": "OP poisoning: ABC, decontaminate, and give atropine early in doubling doses until the chest is dry, pulse > 80 and BP adequate. Do not wait for cholinesterase levels.",
+      "reference": {
+        "book": "Davidson's Principles and Practice of Medicine",
+        "chapter": "Poisoning — Organophosphorus insecticides"
+      },
+      "tags": [
+        "case"
+      ],
+      "verified": false
+    },
+    {
+      "id": "medic-cases-05",
+      "subject": "Medicine",
+      "topic": "Patient Cases",
+      "type": "case",
+      "difficulty": 3,
+      "question": "Fever, confusion and yellow eyes",
+      "title": "Fever, confusion and yellow eyes",
+      "emoji": "👨‍🦱",
+      "who": "35 M · Back from a forest area · Emergency",
+      "presenting": "A 35-year-old man who returned 10 days ago from 3 weeks of work in a forest area of Odisha has fever with chills for 5 days. Today he is confused and his family noticed yellow eyes.",
+      "vitals": "Pulse 116/min · BP 104/66 mmHg · RR 24/min · Temp 39.4 °C · SpO₂ 96%",
+      "critical": {
+        "minutes": 45,
+        "event": "He has another generalised fit lasting 3 minutes."
+      },
+      "steps": [
+        {
+          "id": "h1",
+          "cat": "history",
+          "label": "Travel and mosquito exposure",
+          "result": "Worked in a forest area; slept without a bed net.",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Travel to a falciparum-endemic area is the key clue."
+        },
+        {
+          "id": "h2",
+          "cat": "history",
+          "label": "Fever pattern",
+          "result": "Fever with chills and sweating, almost every day.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h3",
+          "cat": "history",
+          "label": "Any fits or vomiting?",
+          "result": "One short generalised fit this morning.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "h4",
+          "cat": "history",
+          "label": "Medicines taken?",
+          "result": "Paracetamol only; no antimalarials.",
+          "min": 2,
+          "pts": 1,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e1",
+          "cat": "exam",
+          "label": "Conscious level (GCS)",
+          "result": "GCS 10/15 — confused and drowsy.",
+          "min": 3,
+          "pts": 2,
+          "key": true,
+          "miss": "Impaired consciousness makes this severe (cerebral) malaria."
+        },
+        {
+          "id": "e2",
+          "cat": "exam",
+          "label": "Neck stiffness and meningeal signs",
+          "result": "No neck stiffness; Kernig sign negative.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e3",
+          "cat": "exam",
+          "label": "Eyes and skin",
+          "result": "Icterus present; marked pallor.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "e4",
+          "cat": "exam",
+          "label": "Abdomen",
+          "result": "Spleen palpable 3 cm, liver 2 cm.",
+          "min": 3,
+          "pts": 2,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t1",
+          "cat": "tests",
+          "label": "Bedside blood glucose",
+          "result": "52 mg/dL — LOW!",
+          "min": 2,
+          "pts": 1,
+          "key": true,
+          "miss": "Hypoglycaemia is common in severe malaria (and quinine makes it worse) — always check glucose in a confused or fitting patient."
+        },
+        {
+          "id": "t2",
+          "cat": "tests",
+          "label": "Peripheral smear / malaria RDT",
+          "result": "P. falciparum ring forms, parasitaemia 6%; RDT positive for P. falciparum.",
+          "min": 20,
+          "pts": 3,
+          "key": true,
+          "miss": "The smear or RDT confirms falciparum malaria."
+        },
+        {
+          "id": "t3",
+          "cat": "tests",
+          "label": "CBC",
+          "result": "Hb 7.8 g/dL; platelets 62,000/µL.",
+          "min": 30,
+          "pts": 4,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t4",
+          "cat": "tests",
+          "label": "Bilirubin and creatinine",
+          "result": "Bilirubin 4.2 mg/dL; creatinine 1.9 mg/dL.",
+          "min": 45,
+          "pts": 5,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t5",
+          "cat": "tests",
+          "label": "CT brain",
+          "result": "No bleed or mass.",
+          "min": 60,
+          "pts": 12,
+          "key": false,
+          "miss": ""
+        },
+        {
+          "id": "t6",
+          "cat": "tests",
+          "label": "Blood culture",
+          "result": "Sent — result in 2 days.",
+          "min": 5,
+          "pts": 6,
+          "key": false,
+          "miss": ""
+        }
+      ],
+      "diagnosis": {
+        "question": "What is the most likely diagnosis?",
+        "options": [
+          "Severe falciparum malaria (cerebral malaria)",
+          "Bacterial meningitis",
+          "Acute viral hepatitis with encephalopathy",
+          "Enteric fever"
+        ],
+        "answer": 0,
+        "explanation": "Falciparum parasites + impaired consciousness, fits, jaundice and hypoglycaemia = severe (cerebral) malaria."
+      },
+      "management": {
+        "question": "What is the best next management?",
+        "options": [
+          {
+            "text": "IV artesunate, IV dextrose for the hypoglycaemia with frequent glucose checks, control fits; then a full oral ACT course",
+            "pts": 50,
+            "outcome": "His parasite count falls quickly. He wakes up within 36 hours and recovers fully."
+          },
+          {
+            "text": "Oral chloroquine",
+            "pts": 0,
+            "outcome": "Chloroquine is not used for falciparum malaria, and oral treatment is unsuitable for severe malaria. He deteriorates."
+          },
+          {
+            "text": "IV quinine alone, no glucose",
+            "pts": 10,
+            "outcome": "Quinine kills the parasites but also raises insulin release; the untreated hypoglycaemia causes more fits."
+          },
+          {
+            "text": "IV ceftriaxone for meningitis only",
+            "pts": 0,
+            "outcome": "The malaria goes untreated and he deteriorates rapidly."
+          }
+        ],
+        "best": 0
+      },
+      "teaching": "Severe malaria: IV artesunate is first choice. Check and correct glucose repeatedly, manage fits, and complete an oral ACT course once he can swallow.",
+      "reference": {
+        "book": "Harrison's Principles of Internal Medicine",
+        "chapter": "Malaria — Severe falciparum malaria"
+      },
+      "tags": [
+        "case"
+      ],
+      "verified": false
+    }
+  ]
+}

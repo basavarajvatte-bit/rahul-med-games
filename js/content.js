@@ -54,7 +54,7 @@ export async function listDecks(type = 'mcq') {
   try {
     const { idb } = await import('./idb.js');
     const decks = await idb.all('decks'), qs = await idb.all('questions');
-    const playable = (q) => type === 'mcq' ? q.options?.length >= 2 : q.type === type;
+    const playable = (q) => type === 'mcq' ? q.options?.length >= 2 : type === 'case' ? !!q.steps : q.type === type;
     return decks.map((d) => ({ ...d, approved: qs.filter((q) => q.deckId === d.id && q.status === 'approved' && playable(q)).length }))
       .filter((d) => d.approved).sort((a, b) => b.created.localeCompare(a.created));
   } catch { return []; }

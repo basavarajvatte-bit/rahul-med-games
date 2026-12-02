@@ -12,7 +12,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Phase 2 – XP / levels / streak / badges, Revise queue (spaced repetition), stats & weak topics
 - [x] Extra – **PDF → Questions** (offline or Gemini AI, Review screen, decks, export/import)
 - [x] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
-- [ ] Phase 4 – Diagnose the Patient
+- [x] Phase 4 – Diagnose the Patient (5 cases)
 - [ ] Phase 5 – Lab Detective, Code Blue
 - [ ] Phase 6 – Label It, Boss Battle, Daily Challenge
 - [ ] Phase 7 – Admin screen (verify / edit / bulk add)
@@ -32,6 +32,7 @@ js/games/shooter.js   Answer Shooter game (canvas)
 js/games/drugmatch.js Drug Match (card flip)
 js/games/swipe.js     True/False Swipe
 js/games/fillgap.js   Fill the Gap (type or pick)
+js/games/diagnose.js  Diagnose the Patient (virtual patient cases)
 js/scoring.js         shared scoring + session saving
 js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
@@ -78,6 +79,10 @@ Rules:
 - **Fill the gap**: `"type": "fillgap"`, put `_____` in the sentence, give 3 `options`, `answer` = position of the right one,
   and `"accept": ["other spellings", "abbreviations"]` for typed answers (UK/US spellings and small typos are handled automatically).
 - **Drug Match** set: `"type": "match"`, `"labels": ["Drug", "Antidote"]`, `"pairs": [["Opioids", "Naloxone"], ...]` (8–12 pairs; 6 are used per game). Keep card text short (2–3 words).
+
+- **Patient case** (Diagnose the Patient): `"type": "case"` in `data/medicine/cases.json` — presenting complaint, vitals,
+  `steps` (history / exam / tests, each with `result`, `min` time, `pts` cost and `key: true` for essential steps plus a `miss` note),
+  `critical` (minutes before the patient worsens + what happens), `diagnosis` (4 options) and `management` (4 options, each with `pts` and an `outcome` story).
 
 The tools that build the starter data live outside the app; `data/index.json` lists, for every topic, how many questions of each type it has (`"types"`), which decides which games show that topic.
 

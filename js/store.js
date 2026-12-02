@@ -115,6 +115,7 @@ export const store = {
     return { total: cards.length, due: cards.filter((c) => c.due <= now).length,
       mastered: cards.filter(isMastered).length, nextDue: future.length ? Math.min(...future) : null };
   },
+  setCaseBest(id, score) { (state.cases ||= {})[id] = score; save(); },
   dropCards(ids) { if (!ids.length) return; for (const id of ids) delete state.srs[id]; save(); },
   reviseAnswer(q, ok) {
     state.srs[q.id] = review(state.srs[q.id], ok ? Grade.Good : Grade.Again);
