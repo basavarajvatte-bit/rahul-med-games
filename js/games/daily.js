@@ -24,7 +24,7 @@ const seededShuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length
 export async function dailySet(date = todayIST()) {
   // built-in questions only (PDF decks differ from phone to phone)
   const all = (await getQuestions({ subject: 'all', topic: 'all', type: 'any' }))
-    .filter((q) => !q.deckId && PLAYABLE.has(q.type) && q.options?.length >= 2).sort((a, b) => a.id.localeCompare(b.id));
+    .filter((q) => !q.deckId && !String(q.id).startsWith('adm-') && PLAYABLE.has(q.type) && q.options?.length >= 2).sort((a, b) => a.id.localeCompare(b.id));
   const r = rng('medquest-daily-' + date);
   return seededShuffle(all, r).slice(0, N).map((q) => ({ q, order: seededShuffle(q.options.map((_, k) => k), r) }));
 }

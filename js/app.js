@@ -16,6 +16,7 @@ import { startCodeBlue } from './games/codeblue.js';
 import { startLabelIt } from './games/labelit.js';
 import { bossScreen, bossOfWeek, weekKey } from './games/boss.js';
 import { dailyScreen, todayIST } from './games/daily.js';
+import { adminScreen } from './admin/screens.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
@@ -61,6 +62,7 @@ async function route() {
     if (page === 'stats') return statsScreen();
     if (page === 'pdf') return pdfScreen();
     if (page === 'boss') return bossScreen();
+    if (page === 'admin') return adminScreen(...args);
     if (page === 'daily') return dailyScreen();
     if (page === 'decks') return decksScreen();
     if (page === 'review') return reviewScreen(...args);
@@ -175,7 +177,9 @@ function settingsScreen() {
       <label>Your AI API key<input type="password" id="aiKeyIn" placeholder="Paste your key here" autocomplete="off" spellcheck="false"></label>
       <div class="row"><button class="btn-sm go" id="aiSave">💾 Save key</button><button class="btn-sm danger" id="aiDel">🗑 Delete key</button></div>
       <p class="muted small">Your key is saved only on this device and is sent only to Google when you make AI questions. Never share it with anyone.</p>
-    </div>`);
+    </div>
+    <h2>🛠 For doctors</h2>
+    <a class="btn secondary" href="#/admin">🛠 Admin — check, edit & add questions</a>`);
   const keyState = () => { const k = aiKey.get(); document.getElementById('keyState').innerHTML = k ? `<p class="small" style="color:var(--good)">✓ Key saved on this device (ends with …${esc(k.slice(-4))})</p>` : `<p class="small muted">No key saved yet.</p>`; };
   keyState();
   document.getElementById('aiModel').onchange = (e) => aiConfig.set({ model: e.target.value });

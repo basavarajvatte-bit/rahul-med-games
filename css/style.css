@@ -274,3 +274,10 @@ html.light .dg-label rect { fill: #0f172a; }
 pre.share { white-space: pre-wrap; font: 14px/1.5 system-ui, sans-serif; background: var(--card2); border-radius: 12px; padding: 12px; margin: 10px 0; }
 .btn.wa { background: #25d366; color: #05391b; }
 .home-card { margin-bottom: 10px; }
+
+/* Admin */
+input.search { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--card); border: 2px solid var(--card2); border-radius: 12px; padding: 11px 12px; min-height: 48px; margin-bottom: 4px; }
+input.search:focus { outline: none; border-color: var(--accent); }
+.linkbtn { background: none; border: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+.btn[disabled] { opacity: .45; cursor: default; }
+textarea.mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }

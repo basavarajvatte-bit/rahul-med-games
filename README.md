@@ -15,7 +15,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Phase 4 – Diagnose the Patient (5 cases)
 - [x] Phase 5 – Lab Detective (18 reports), Code Blue (4 emergencies)
 - [x] Phase 6 – Label It (heart, brachial plexus, cranial nerves), Boss Battle (weekly), Daily Challenge (WhatsApp share)
-- [ ] Phase 7 – Admin screen (verify / edit / bulk add)
+- [x] Phase 7 – Admin screen (verify / edit / flag / bulk add / export)
 - [ ] Phase 8 – Supabase login + leaderboard (optional): online Medi Runner board (daily / weekly / friends) + "Challenge a friend" link with the same question set
 
 ## Folder layout
@@ -44,6 +44,8 @@ js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
 js/stats.js           My progress: level, badges, subjects, weak topics
 js/idb.js             IndexedDB storage for PDF decks
+js/admin/*.js         Admin: local changes, bulk-text parser, screens
+tools/apply_admin_export.py  merges an Admin export into data/*.json
 js/pdf/*.js           PDF reading, cleaning, offline + AI question makers, validation, screens
 vendor/pdfjs/         pdf.js (Apache-2.0)
 prompts/              AI prompt text
@@ -104,6 +106,13 @@ The tools that build the starter data live outside the app; `data/index.json` li
 4. Bump `VERSION` in `sw.js` (e.g. `medquest-v2`) so installed apps refresh.
 
 (Phase 7 will add an Admin screen with a "Bulk add" box so questions can be pasted as plain text.)
+
+## Admin (for doctors)
+Settings → **🛠 Admin**. Check questions (filter by subject/topic/type/status, search), **✔ Verify**, **✏ Edit**, **🚩 Flag wrong**
+(flagged questions are hidden from all games), and **➕ Bulk add** by pasting plain text (format shown in the app).
+Changes apply on that device at once. To make them live for everyone: **Export changes** → send the `.json` file to the developer →
+`python3 tools/apply_admin_export.py medquest-admin-YYYY-MM-DD.json` → commit → bump `VERSION` in `sw.js`.
+`data/*.json` is the source of truth for all questions.
 
 ## Make questions from a PDF (in the app)
 Home → **📄 Make questions from a PDF** → Upload → choose pages → Offline or AI → **Review** (✔ Approve / ✏ Edit / 🗑 Delete).
