@@ -137,3 +137,10 @@ See CREDITS.md for every library and asset.
 
 Original code. Medi Runner's game feel is inspired by the BSD-licensed Chromium offline runner; no code, sprites or Google branding are used (the doctor, pill bottle, syringe and virus are drawn from simple shapes). Ideas only (no code) taken from OpenLabyrinth / other GPL or non-commercial projects.
 Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.
+
+## 📕 Harrison Brain (Phase B1 — Book Library)
+- Home → **Harrison Brain** → **Add Book Part (PDF)**. Pick one or many chapter/part PDFs of your own book.
+- The app reads every page once on your device (two-column order, headers/footers, headings, tables, figure captions) and keeps the exact text. Pause/Resume works, and it continues after the app is closed. Done pages are never read again.
+- Printed page numbers are found automatically (offset = printed − PDF page). Fix them in **Check page mapping**.
+- Backup saves page texts and fixes to a file on your device (PDFs not included). Personal study only.
+- Privacy: book files, page text and backups are never uploaded and are blocked from git by `.gitignore`. Tests use `tools/hb_dummy_pdf.py`, a dummy book written for tests.

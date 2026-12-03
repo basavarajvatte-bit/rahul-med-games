@@ -17,6 +17,7 @@ import { startLabelIt } from './games/labelit.js';
 import { bossScreen, bossOfWeek, weekKey } from './games/boss.js';
 import { dailyScreen, todayIST } from './games/daily.js';
 import { adminScreen } from './admin/screens.js';
+import { hbScreen } from './hb/screens.js';
 import { onlineScreen, profileScreen, challengeScreen, flush } from './online.js';
 
 export const GAMES = [
@@ -67,6 +68,7 @@ async function route() {
     if (page === 'online') return args[0] === 'me' ? profileScreen() : onlineScreen();
     if (page === 'challenge') return challengeScreen(args[0]);
     if (page === 'daily') return dailyScreen();
+    if (page === 'hb') return hbScreen(...args);
     if (page === 'decks') return decksScreen();
     if (page === 'review') return reviewScreen(...args);
     return homeScreen();
@@ -97,6 +99,7 @@ function homeScreen() {
     <a class="btn secondary" href="#/games">🎮 All games</a>
     <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
     <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
+    <a class="btn secondary" href="#/hb">📕 Harrison Brain <span class="small muted">(my book)</span></a>
     <a class="btn secondary" href="#/online">🌐 Online leaderboard & friends</a>
     <a class="btn secondary" href="#/pdf">📄 Make questions from a PDF</a>
     ${(() => { const d = (s.daily || {})[todayIST()], b = bossOfWeek(), bw = (s.bossWeeks || {})[weekKey()];
