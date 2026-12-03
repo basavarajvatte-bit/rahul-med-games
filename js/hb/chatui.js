@@ -4,6 +4,7 @@ import { store } from '../store.js';
 import { hdb } from './db.js';
 import { aiKey, aiConfig } from '../pdf/ai.js';
 import { getIndex, pageLabel, snippet } from './search.js';
+const vocab = async () => { try { const idx = await getIndex(); return (w) => idx.post.has(w); } catch { return () => true; } };
 import { blockHtml } from './screens.js';
 import { MODES, STARTERS, pageAsked, standalone, retrieve, buildPrompt, streamAI, verify, parseQuizzes, makeGameDeck,
   pageCard, pageExcerpt, readyBooks, chats, autoTitle, langOf } from './chat.js';
@@ -237,9 +238,13 @@ async function send(text, opts = {}) {
   if (pnum) {
     const pc = await pageCard(pnum);
     bot.local = true;
-    if (!pc) { bot.text = hing ? `Doctor, page ${pnum} tumhari upload ki hui book parts me nahi mila. Jis part me ye page hai, wo PDF Read tab me upload karo.` : `Doctor, page ${pnum} is not in the book parts you uploaded. Please upload the part that contains it (Read tab).`; return done(); }
+    const pname = pnum === 'first' ? 'first page' : pnum === 'last' ? 'last page' : `page ${pnum}`;
+    if (!pc) { bot.text = hing ? `Doctor, ${pname} tumhari upload ki hui book parts me nahi mila. Jis part me ye page hai, wo PDF Read tab me upload karo.` : `Doctor, page ${pnum} is not in the book parts you uploaded. Please upload the part that contains it (Read tab).`; return done(); }
     bot.pageCard = pc;
-    bot.text = hing ? 'Ye raha page, bilkul book jaisa. Isko kaise samjhaun — simple, exam ke liye, ya bedside pe?' : 'Here is the page, exactly as printed. Shall I explain it simply, for exams, or at the bedside?';
+    const where = pc.printed ? `page ${pc.printed}` : `PDF page ${pc.n}`;
+    const heads = /heading|title|naam|shirshak|topic|chapter/i.test(text) && pc.headings?.length
+      ? (hing ? `Is page (${where}) ki headings, bilkul book jaisi:\n` : `Headings on this page (${where}), exactly as printed:\n`) + pc.headings.map((h) => `- **${h}**`).join('\n') + '\n\n' : '';
+    bot.text = heads + (hing ? 'Ye raha page, bilkul book jaisa. Isko kaise samjhaun — simple, exam ke liye, ya bedside pe?' : 'Here is the page, exactly as printed. Shall I explain it simply, for exams, or at the bedside?');
     bot.offer = ['Explain simply', 'For exams', 'At the bedside'];
     store.bonusXp(1);
     return done();
@@ -291,7 +296,7 @@ async function send(text, opts = {}) {
     const prompt = await buildPrompt({ mode, message: text, msgs: chat.msgs.slice(0, -2), excerpts });
     let last = 0;
     await streamAI(prompt, { signal: busy.signal, onText: (t) => { bot.text = t; if (Date.now() - last > 120) { last = Date.now(); drawOne(bi); } } });
-    bot.verify = verify(bot.text, excerpts);
+    bot.verify = verify(bot.text, excerpts, await vocab());
     bot.quizzes = parseQuizzes(bot.text);
     if (/\+10 XP/.test(bot.text)) { store.bonusXp(10); bot.xp = 10; }
     store.bonusXp(2);
@@ -338,7 +343,7 @@ async function sendWith(text, excerpts, query) {
     const prompt = await buildPrompt({ mode: chat.mode, message: text, msgs: chat.msgs.slice(0, -2), excerpts });
     let last = 0;
     await streamAI(prompt, { signal: busy.signal, onText: (t) => { bot.text = t; if (Date.now() - last > 120) { last = Date.now(); drawOne(bi); } } });
-    bot.verify = verify(bot.text, excerpts); bot.quizzes = parseQuizzes(bot.text);
+    bot.verify = verify(bot.text, excerpts, await vocab()); bot.quizzes = parseQuizzes(bot.text);
     if (/\+10 XP/.test(bot.text)) { store.bonusXp(10); bot.xp = 10; }
   } catch (e) { bot.note = e.kind === 'stopped' ? 'Stopped.' : 'AI abhi jawab nahi de raha. Thodi der me try karo.'; }
   finally { busy = null; setSendButton(false); bot.streaming = false; drawOne(bi); await chats.save(chat); }

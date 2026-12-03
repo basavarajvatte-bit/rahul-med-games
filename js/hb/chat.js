@@ -5,7 +5,7 @@ import { findPage } from './ingest.js';
 import { streamAI, askAI, aiConfig } from '../pdf/ai.js';
 
 export const MODES = {
-  ask: { label: 'Ask', ic: '💬', text: 'Ask — answer the question. If it is a big topic, first ask the learner ONE short thinking question, then explain briefly.' },
+  ask: { label: 'Ask', ic: '💬', text: 'Ask — ANSWER THE QUESTION DIRECTLY FIRST, in the first sentence. Then add the why/mechanism briefly. Only after the answer, end with one short thinking question. Never reply to a question with only a question.' },
   teach: { label: 'Teach me', ic: '🧑‍🏫', text: 'Teach me — teach the topic in small steps (one step per reply, ≤100 words), ask the learner a question after each step, and adapt if the learner is wrong.' },
   viva: { label: 'Viva', ic: '🎓', text: 'Viva — an exam-style oral on this topic. Ask ONE question at a time (10 in total), grade each answer as "Score: N/10" with the model answer and pages, then ask the next.' },
   ward: { label: 'Ward Round', ic: '🛏', text: 'Ward Round — present a patient built ONLY from the excerpts, step by step (history → exam → tests → treatment). Let the learner ask and decide; score each step and explain with pages.' },
@@ -20,6 +20,8 @@ export const langOf = (m) => (/[\u0900-\u097F]/.test(m) || HINGLISH.test(m) ? 'H
 
 // "page 25 pe kya likha hai", "p. 1621", "25 page", "पेज 25"
 export function pageAsked(m) {
+  if (/\b(first|1st|pehl[ae]|pahl[ae]|starting|shuru)\b.{0,12}\b(page|pg|panna|पेज)\b/i.test(m)) return 'first';
+  if (/\b(last|aakhri|akhri|antim)\b.{0,12}\b(page|pg|panna|पेज)\b/i.test(m)) return 'last';
   const r = m.match(/(?:\bpage|\bpg|\bp\.|\bpanna|पेज|पृष्ठ)\s*(?:no\.?|number)?\s*(\d{1,5})\b/i) || m.match(/\b(\d{1,5})\s*(?:no\.?\s*)?(?:page|pg|पेज)\b/i);
   return r ? +r[1] : null;
 }
@@ -72,10 +74,16 @@ export async function readyBooks() {
 }
 
 export async function pageCard(num) {
-  const books = await readyBooks();
-  const hit = await findPage(books, num, 'printed');
+  const books = (await readyBooks()).sort((a, b) => (a.part || 0) - (b.part || 0) || (a.offset ?? 0) - (b.offset ?? 0));
+  let hit = null;
+  if (num === 'first' || num === 'last') {
+    const b = num === 'first' ? books[0] : books[books.length - 1];
+    const p = b && await hdb.page(b.id, num === 'first' ? 1 : b.pages);
+    if (p) hit = { book: b, page: p };
+  } else hit = await findPage(books, num, 'printed');
   if (!hit) return null;
-  return { bookId: hit.book.id, title: hit.book.title, n: hit.page.n, printed: hit.page.printed, byPdf: !!hit.byPdf || !hit.page.printed };
+  const headings = (hit.page.blocks || []).filter((x) => x.type === 'heading').map((x) => x.lines.join(' '));
+  return { bookId: hit.book.id, title: hit.book.title, n: hit.page.n, printed: hit.page.printed, byPdf: !!hit.byPdf || !hit.page.printed, headings };
 }
 
 // page excerpts for "explain this page" (whole page as one excerpt)
@@ -87,9 +95,9 @@ export async function pageExcerpt(bookId, n) {
 
 // ---------- verification ----------
 const NUM = /(\d+(?:[.,]\d+)?)\s*(%|mg\/kg|mg|mcg|µg|g\/dl|g|kg|ml\/kg|ml|l\b|mmol\/l|meq\/l|mmhg|iu|units?|hours?|h\b|min|days?|weeks?)?/gi;
-const contentWords = (s) => new Set(queryTerms(s).filter((w) => w.length > 3 && !/^\d/.test(w)));
+const contentWords = (s) => new Set(tokens(s).filter((w) => w.length > 3 && !/^\d/.test(w)));
 
-export function verify(reply, excerpts) {
+export function verify(reply, excerpts, inBook = () => true) {
   const byLabel = new Map(excerpts.map((c) => [pageLabel(c), c]));
   const allText = excerpts.map((c) => c.text).join('\n').toLowerCase().replace(/\s+/g, ' ');
   const body = reply.replace(/GENERAL KNOWLEDGE \(not from your book\):[\s\S]*?(END GENERAL|$)/i, '').replace(/QUIZ[\s\S]*?END/g, '');
@@ -112,7 +120,7 @@ export function verify(reply, excerpts) {
     const missing = nums.filter((n) => !((srcText || allText).includes(n.replace(',', '.')) || (srcText || allText).includes(n)));
     const numsOk = !missing.length;
     // 2) faithfulness: enough of the sentence's content words are in the cited text
-    const cw = [...contentWords(s.replace(/\[.*?\]/g, ''))];
+    const cw = [...contentWords(s.replace(/\[.*?\]/g, ''))].filter(inBook);
     const overlap = cw.length ? cw.filter((w) => (srcText || allText).includes(w)).length / cw.length : 1;
     const good = src.length > 0 && src.length === cites.length && numsOk && overlap >= 0.3;
     if (good) ok++; else { bad.push(s); if (missing.length) hidden.push([s, missing]); }

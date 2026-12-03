@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever files change so phones get the update.
-const VERSION = 'medquest-v19';
+const VERSION = 'medquest-v20';
 const SHELL = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
   'js/app.js', 'js/store.js', 'js/content.js', 'js/fx.js', 'js/games/quizblitz.js', 'js/games/medirunner.js', 'js/games/shooter.js', 'js/games/drugmatch.js', 'js/games/swipe.js', 'js/games/fillgap.js', 'js/games/diagnose.js', 'js/games/labdetective.js', 'js/games/codeblue.js', 'js/games/labelit.js', 'js/games/boss.js', 'js/games/daily.js', 'js/diagrams.js', 'js/admin/data.js', 'js/admin/parse.js', 'js/admin/screens.js', 'js/online.js', 'js/result.js', 'js/scoring.js', 'js/srs.js', 'js/revise.js', 'js/stats.js', 'js/idb.js',
