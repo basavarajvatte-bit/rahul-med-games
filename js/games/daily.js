@@ -7,6 +7,7 @@ import { fx } from '../fx.js';
 import { rewardsHtml } from '../result.js';
 import { saveSession } from '../scoring.js';
 import { labPanelHtml } from './labdetective.js';
+export { rng };
 
 const N = 10, PTS = { 1: 10, 2: 15, 3: 20 }, PLAYABLE = new Set(['mcq', 'truefalse', 'fillgap', 'lab']);
 

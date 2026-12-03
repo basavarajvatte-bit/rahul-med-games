@@ -13,6 +13,7 @@ MedQuest is original code. Every list below must stay complete when something ne
 ## Online services (optional)
 | Service | Used for | Notes |
 |---|---|---|
+| Supabase (free tier) | Online leaderboards, friends, challenges | Project *study-companion*, `mq_*` tables; only nickname, friend code and scores are stored. |
 | Google Gemini API | AI mode of PDF → Questions | Uses the student's own free key, saved only on their device. Only the text of the chosen pages is sent. |
 
 ## Graphics

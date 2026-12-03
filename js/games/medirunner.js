@@ -7,6 +7,8 @@ import { store } from '../store.js';
 import { fx } from '../fx.js';
 import { showResult } from '../result.js';
 import { streakMult as mult, saveSession } from '../scoring.js';
+import { rng } from './daily.js';
+import { player, getChallenge, createChallenge, challengeShareHtml } from '../online.js';
 
 const ROUND = 120;          // seconds per race
 const FREE_TIME = 4;        // full points if answered within this many seconds
@@ -18,8 +20,20 @@ const TYPES = ['pill', 'syringe', 'virus'];
 const speedAt = (t) => 260 + 300 * Math.min(1, t / ROUND);   // px/s, rises over the round
 const levelAt = (t) => (t < 40 ? 1 : t < 80 ? 2 : 3);          // question difficulty rises too
 
-export async function startMediRunner({ subject, topic, label }) {
-  const all = await getQuestions({ subject, topic, type: 'mcq' });
+// Every race uses a seed, so the same seed + same question list = same questions in the same order.
+// That is what makes "Challenge a friend" fair. Challenges use built-in questions only (the same on every phone).
+const builtInOnly = (q) => !q.deckId && !String(q.id).startsWith('adm-');
+const newSeed = () => Math.random().toString(36).slice(2, 10);
+
+export async function startMediRunner({ subject, topic, label, extra }) {
+  let ch = null;
+  if (extra?.startsWith('ch:')) {
+    ch = await getChallenge(extra.slice(3));
+    if (!ch) { render(`<div class="card"><b>⚠️ Challenge not found (are you online?).</b></div><a class="btn" href="#/home">🏠 Home</a>`); return; }
+  }
+  let all = (await getQuestions({ subject, topic, type: 'mcq' })).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  if (ch) all = all.filter(builtInOnly);
+  const shareable = !ch && !subject.startsWith('deck:') && all.length > 0 && all.every(builtInOnly);
   if (!all.length) {
     render(`<div class="card"><b>No questions here yet.</b><a class="btn" href="#/pick/medirunner">Choose topic</a></div>`);
     return;
@@ -27,7 +41,7 @@ export async function startMediRunner({ subject, topic, label }) {
   const board = store.board('medirunner').slice(0, 5);
   render(`<div class="card center">
       <div style="font-size:48px">🏃‍♂️</div><h1>Medi Runner</h1>
-      <p class="muted">${esc(label.replace('Medi Runner · ', ''))}</p>
+      <p class="muted">${ch ? `⚔️ Challenge from <b>${esc(ch.by)}</b> — same questions for both of you` : esc(label.replace('Medi Runner · ', ''))}</p>
       <p>A <b>2-minute race</b>. Before each obstacle a question pops up with 2 choices.<br>
       Take your time — the doctor waits at the obstacle until you answer. Fast answers get <b>full points</b>, slow ones a bit less.<br>
       Right = jump + points (3 in a row = <b>x2</b>). Wrong = you stumble and slow down. No game over!</p>
@@ -35,10 +49,11 @@ export async function startMediRunner({ subject, topic, label }) {
     </div>
     ${board.length ? `<h2>🏆 Your best races</h2><div class="card">${board.map((b, i) =>
       `<div class="row"><b>#${i + 1}</b><span class="spacer"></span><b>${b.score}</b><span class="muted small">${b.acc}% · ${esc(b.date)}</span></div>`).join('')}</div>` : ''}`);
-  document.getElementById('go').onclick = () => run(all);
+  document.getElementById('go').onclick = () => run(all, { seed: ch ? ch.seed : newSeed(), ch, shareable, subject, topic });
 }
 
-function run(all) {
+function run(all, meta) {
+  const rnd = rng('medirunner-' + meta.seed);
   render(`
     <div class="hud"><div class="timer" id="mt">2:00</div><div class="combo" id="mm">x1</div><div class="score" id="ms">0</div><button class="icon-btn" id="pz" aria-label="Pause">⏸</button></div>
     <div class="mr-stage" id="stage"><canvas id="cv" aria-label="Runner track. Tap to jump."></canvas>
@@ -167,13 +182,14 @@ function run(all) {
     if (!pool.length) pool = all.filter((q) => !used.has(q.id) && q.difficulty <= lvl);
     if (!pool.length) pool = all.filter((q) => !used.has(q.id));
     if (!pool.length) { used.clear(); pool = all; }
-    const q = pool[(Math.random() * pool.length) | 0];
+    const q = pool[(rnd() * pool.length) | 0];
     used.add(q.id);
     return withChoices(q, false);
   }
   function withChoices(q, again) {
     const wrongs = q.options.map((_, i) => i).filter((i) => i !== q.answer);
-    return { q, again, choices: shuffle([q.answer, wrongs[(Math.random() * wrongs.length) | 0]]) };
+    const wrong = wrongs[(rnd() * wrongs.length) | 0];
+    return { q, again, choices: rnd() < 0.5 ? [q.answer, wrong] : [wrong, q.answer] };
   }
 
   function ask() {
@@ -309,7 +325,7 @@ function run(all) {
   function finish(quit) {
     if (!g.running) return;
     stop();
-    const { rewards, correct, total, acc, rank, prevBest, isBest, missed } = saveSession({ game: 'medirunner', score: g.score, log: g.log, board: !quit, bestStreak: g.bestStreak });
+    const { rewards, correct, total, acc, rank, prevBest, isBest, missed } = saveSession({ game: 'medirunner', score: g.score, log: g.log, board: !quit, bestStreak: g.bestStreak, challenge: meta.ch?.code || null });
     fx.end();
     // missed questions, marked if they were answered right later in the race
     const wrongLog = missed.map((l) => ({ ...l, fixed: !retry.some((r) => r.q === l.q) }));
@@ -322,5 +338,20 @@ function run(all) {
       log: wrongLog.length ? wrongLog : [], pickHash: '#/pick/medirunner'
     });
     if (!wrongLog.length && total) document.querySelector('main').insertAdjacentHTML('beforeend', '<div class="card center">🎯 No wrong answers — perfect run!</div>');
+    // ---- online: challenge results / Challenge a friend ----
+    const host = document.createElement('div');
+    document.getElementById('again').insertAdjacentElement('beforebegin', host);
+    if (meta.ch) host.innerHTML = `<a class="btn" href="#/challenge/${esc(meta.ch.code)}">🏆 See the challenge scores</a>`;
+    else if (!quit && total && meta.shareable) {
+      if (!player.get()) host.innerHTML = `<a class="btn secondary" href="#/online">🌐 Go online to challenge friends</a>`;
+      else {
+        host.innerHTML = `<button class="btn" id="chal">⚔️ Challenge a friend (same questions)</button>`;
+        document.getElementById('chal').onclick = async (e) => {
+          e.target.disabled = true; e.target.textContent = 'Creating challenge…';
+          try { const code = await createChallenge({ seed: meta.seed, subject: meta.subject, topic: meta.topic, score: g.score, acc, total }); host.innerHTML = challengeShareHtml(code, g.score); }
+          catch (err) { e.target.disabled = false; e.target.textContent = '⚠️ ' + (navigator.onLine ? err.message : 'You are offline') + ' — tap to retry'; }
+        };
+      }
+    }
   }
 }

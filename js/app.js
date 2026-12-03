@@ -17,6 +17,7 @@ import { startLabelIt } from './games/labelit.js';
 import { bossScreen, bossOfWeek, weekKey } from './games/boss.js';
 import { dailyScreen, todayIST } from './games/daily.js';
 import { adminScreen } from './admin/screens.js';
+import { onlineScreen, profileScreen, challengeScreen, flush } from './online.js';
 
 export const GAMES = [
   { id: 'quizblitz', name: 'Quiz Blitz', ic: '⚡', desc: '60-sec MCQ rush, combo bonus', ready: true, start: startQuizBlitz },
@@ -63,6 +64,8 @@ async function route() {
     if (page === 'pdf') return pdfScreen();
     if (page === 'boss') return bossScreen();
     if (page === 'admin') return adminScreen(...args);
+    if (page === 'online') return args[0] === 'me' ? profileScreen() : onlineScreen();
+    if (page === 'challenge') return challengeScreen(args[0]);
     if (page === 'daily') return dailyScreen();
     if (page === 'decks') return decksScreen();
     if (page === 'review') return reviewScreen(...args);
@@ -94,6 +97,7 @@ function homeScreen() {
     <a class="btn secondary" href="#/games">🎮 All games</a>
     <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
     <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
+    <a class="btn secondary" href="#/online">🌐 Online leaderboard & friends</a>
     <a class="btn secondary" href="#/pdf">📄 Make questions from a PDF</a>
     ${(() => { const d = (s.daily || {})[todayIST()], b = bossOfWeek(), bw = (s.bossWeeks || {})[weekKey()];
       return `<a class="card home-card" href="#/daily" style="display:block;margin-top:12px">
@@ -147,7 +151,7 @@ async function pickScreen(gameId, subjectId) {
 // does this topic have questions this game can use?
 const hasType = (t, game) => !t.types ? true : (game.qtype || 'mcq') === 'mcq' ? t.types.mcq > 0 : t.types[game.qtype] > 0;
 
-async function playScreen(gameId, subjectId = 'all', topicId = 'all') {
+async function playScreen(gameId, subjectId = 'all', topicId = 'all', extra = '') {
   const game = GAMES.find((g) => g.id === gameId && g.ready);
   if (!game) return go('#/games');
   const idx = await getIndex();
@@ -158,7 +162,7 @@ async function playScreen(gameId, subjectId = 'all', topicId = 'all') {
   else if (subjectId.startsWith('deck:')) from = (await listDecks(game.qtype || 'mcq')).find((d) => d.id === subjectId.slice(5))?.name || 'PDF deck';
   const label = `${game.name} · ${from}${topic ? ' – ' + topic.name : ''}`;
   store.setLastGame({ game: gameId, subject: subjectId, topic: topicId, label });
-  await game.start({ subject: subjectId, topic: topicId, label });
+  await game.start({ subject: subjectId, topic: topicId, label, extra });
 }
 
 function settingsScreen() {
@@ -202,3 +206,4 @@ function applyTheme() {
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+flush();   // send any scores saved while offline
