@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Harrison (AI) — cartoon of a kind elderly doctor">
+  <circle cx="60" cy="60" r="58" fill="#1e3a5f"/>
+  <!-- white coat + shoulders -->
+  <path d="M18 118c2-24 18-36 42-36s40 12 42 36z" fill="#f8fafc"/>
+  <path d="M60 82l-12 36h24z" fill="#cbd5e1"/>
+  <path d="M48 84l12 14 12-14" fill="#e2e8f0"/>
+  <!-- bow tie -->
+  <path d="M60 92l-11-6v12zM60 92l11-6v12z" fill="#b91c1c"/><circle cx="60" cy="92" r="3" fill="#7f1d1d"/>
+  <!-- stethoscope -->
+  <path d="M40 84c-4 14 2 24 10 26M80 84c4 14-2 24-10 26" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="111" r="5" fill="#64748b" stroke="#334155" stroke-width="2"/><path d="M50 110q5 4 5 1M70 110q-5 4-5 1" stroke="#334155" stroke-width="3" fill="none"/>
+  <!-- neck + face -->
+  <rect x="52" y="70" width="16" height="14" rx="6" fill="#e8b98f"/>
+  <ellipse cx="60" cy="52" rx="23" ry="26" fill="#f0c9a0"/>
+  <ellipse cx="36" cy="54" rx="4" ry="6" fill="#e8b98f"/><ellipse cx="84" cy="54" rx="4" ry="6" fill="#e8b98f"/>
+  <!-- white hair (balding top, side tufts) -->
+  <path d="M37 46c-2-12 4-22 12-24-6 6-7 14-6 22zM83 46c2-12-4-22-12-24 6 6 7 14 6 22z" fill="#f1f5f9"/>
+  <path d="M46 28c8-6 20-6 28 0-8-2-20-2-28 0z" fill="#e2e8f0"/>
+  <!-- eyebrows, round glasses, kind eyes -->
+  <path d="M44 42q6-4 12 0M64 42q6-4 12 0" stroke="#e2e8f0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="50" cy="51" r="7.5" fill="none" stroke="#475569" stroke-width="2"/><circle cx="70" cy="51" r="7.5" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M57.5 51h5" stroke="#475569" stroke-width="2"/>
+  <path d="M46 52q4-3 8 0M66 52q4-3 8 0" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- nose, white moustache, smile -->
+  <path d="M60 54q-3 8 1 9" stroke="#c98f62" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M48 66q6-5 12-1 6-4 12 1-6 3-12 1-6 2-12-1z" fill="#f1f5f9"/>
+  <path d="M52 70q8 6 16 0" stroke="#9a5b3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- small AI spark -->
+  <circle cx="98" cy="22" r="11" fill="#38bdf8"/><text x="98" y="26.5" font-family="system-ui,sans-serif" font-size="11" font-weight="800" text-anchor="middle" fill="#0f172a">AI</text>
+</svg>

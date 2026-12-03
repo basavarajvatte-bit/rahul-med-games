@@ -144,3 +144,11 @@ Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.
 - Printed page numbers are found automatically (offset = printed − PDF page). Fix them in **Check page mapping**.
 - Backup saves page texts and fixes to a file on your device (PDFs not included). Personal study only.
 - Privacy: book files, page text and backups are never uploaded and are blocked from git by `.gitignore`. Tests use `tools/hb_dummy_pdf.py`, a dummy book written for tests.
+
+## 🩺 Talk to Harrison (AI chat)
+- Tap the big **Harrison** button in the bottom bar (or type in "Ask Harrison anything" on Home).
+- "Harrison (AI)" is an AI teacher inspired by Dr. Tinsley R. Harrison's bedside style. It is not the real person and answers only from your uploaded book pages, with page chips like [p. 1621].
+- Book search runs on the device (keyword BM25 + re-rank). Only small excerpts go to your own Gemini key, after a one-time notice. Numbers not found in the book are hidden and the sentence is marked ⚠. A badge shows how many sentences were verified.
+- "page 25 pe kya likha hai" shows the exact stored page text (never AI-rewritten).
+- Modes: Ask, Teach me, Viva, Ward Round, Page talk, Quick answer. Also: quiz cards, "Make a game" (8 MCQs → Medi Runner / Answer Shooter), voice in/out, saved chats with search.
+- Without a key, or when offline, it shows matching book lines instead of an AI answer.

@@ -26,9 +26,55 @@ export const PROVIDERS = {
       }
       const data = await res.json();
       return (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+    },
+    // plain-text reply, delivered piece by piece (onText gets the whole text so far)
+    async stream({ key, model, prompt, signal, onText, temperature = 0.4 }) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+        method: 'POST', signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature } })
+      });
+      if (!res.ok) {
+        const err = new Error(res.status === 429 ? 'limit' : res.status === 400 || res.status === 403 ? 'key' : 'server');
+        err.status = res.status; throw err;
+      }
+      const reader = res.body.getReader(), dec = new TextDecoder();
+      let buf = '', text = '';
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+          if (!line.startsWith('data:')) continue;
+          try {
+            const d = JSON.parse(line.slice(5));
+            text += (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+            onText?.(text);
+          } catch { /* partial line */ }
+        }
+      }
+      return text;
     }
   }
 };
+
+// Streaming chat reply with plain-language errors: err.kind = 'nokey' | 'key' | 'limit' | 'offline' | 'server' | 'stopped'
+export async function streamAI(prompt, { signal, onText } = {}) {
+  const cfg = aiConfig.get(), p = PROVIDERS[cfg.provider], key = aiKey.get();
+  const fail = (kind) => Object.assign(new Error(kind), { kind });
+  if (!key) throw fail('nokey');
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw fail('offline');
+  try { return await p.stream({ key, model: cfg.model, prompt, signal, onText }); }
+  catch (e) {
+    if (signal?.aborted) throw fail('stopped');
+    if (e.status === 429) throw fail('limit');
+    if (e.status === 400 || e.status === 403) throw fail('key');
+    if (e.status) throw fail('server');
+    throw fail('offline');
+  }
+}
 
 export const aiKey = {
   get: () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } },

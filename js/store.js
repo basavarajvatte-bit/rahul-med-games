@@ -80,6 +80,17 @@ export const store = {
   setting: (k) => state.settings[k],
   setSetting(k, v) { state.settings[k] = v; save(); },
   setLastGame(g) { state.lastGame = g; save(); },
+  // XP from Harrison chat (asking +2, quiz/challenge +10); max 150 chat XP per day so it can't be farmed
+  bonusXp(n) {
+    const today = localDate();
+    if (state.chatXp?.day !== today) state.chatXp = { day: today, xp: 0 };
+    const give = Math.max(0, Math.min(n, 150 - state.chatXp.xp));
+    state.chatXp.xp += give;
+    if (!state.playDays.includes(today)) state.playDays.push(today);
+    const up = give ? addXp(give) : null;
+    save();
+    return up;
+  },
 
   // items: [{ q, ok }] — every answer in the round. Returns rewards for the result screen.
   recordRound({ game, score, items, bestStreak = 0 }) {

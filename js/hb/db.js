@@ -4,7 +4,8 @@
 //   pages  { key: "<bookId>:<n>", bookId, n, printed, raw_text, clean_text, blocks[], columns, ocr, hash, ... }
 //   jobs   { id: bookId, next, startedAt, msPerPage }
 //   blobs  { id: bookId, blob }   ← only used when OPFS is not available
-const DB = 'medquest-hb', VERSION = 1;
+//   chats  { id, title, mode, updated, msgs[] }   ← Harrison chat history
+const DB = 'medquest-hb', VERSION = 2;
 let dbp = null;
 
 function open() {
@@ -12,13 +13,14 @@ function open() {
   dbp = new Promise((resolve, reject) => {
     const req = indexedDB.open(DB, VERSION);
     req.onupgradeneeded = () => {
-      const db = req.result;
-      db.createObjectStore('books', { keyPath: 'id' });
-      db.createObjectStore('pages', { keyPath: 'key' }).createIndex('bookId', 'bookId');
-      db.createObjectStore('jobs', { keyPath: 'id' });
-      db.createObjectStore('blobs', { keyPath: 'id' });
+      const db = req.result, have = (n) => db.objectStoreNames.contains(n);
+      if (!have('books')) db.createObjectStore('books', { keyPath: 'id' });
+      if (!have('pages')) db.createObjectStore('pages', { keyPath: 'key' }).createIndex('bookId', 'bookId');
+      if (!have('jobs')) db.createObjectStore('jobs', { keyPath: 'id' });
+      if (!have('blobs')) db.createObjectStore('blobs', { keyPath: 'id' });
+      if (!have('chats')) db.createObjectStore('chats', { keyPath: 'id' });
     };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => { const db = req.result; db.onversionchange = () => { db.close(); dbp = null; }; resolve(db); };
     req.onerror = () => { dbp = null; reject(req.error); };
   });
   return dbp;

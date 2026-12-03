@@ -18,6 +18,7 @@ import { bossScreen, bossOfWeek, weekKey } from './games/boss.js';
 import { dailyScreen, todayIST } from './games/daily.js';
 import { adminScreen } from './admin/screens.js';
 import { hbScreen } from './hb/screens.js';
+import { askScreen, listen, speechOk } from './hb/chatui.js';
 import { onlineScreen, profileScreen, challengeScreen, flush } from './online.js';
 
 export const GAMES = [
@@ -55,6 +56,9 @@ async function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/').map(decodeURIComponent);
   const [page, ...args] = parts;
   backBtn.hidden = page === 'home';
+  const tab = { home: 'home', hb: 'hb', ask: 'ask', games: 'games', pick: 'games', boss: 'games', daily: 'games', stats: 'stats', revise: 'stats', online: 'stats' }[page];
+  document.querySelectorAll('#bottomnav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
+  document.body.classList.toggle('playing', page === 'play');
   try {
     if (page === 'games') return gamesScreen();
     if (page === 'pick') return pickScreen(...args);
@@ -69,6 +73,7 @@ async function route() {
     if (page === 'challenge') return challengeScreen(args[0]);
     if (page === 'daily') return dailyScreen();
     if (page === 'hb') return hbScreen(...args);
+    if (page === 'ask') return askScreen(...args);
     if (page === 'decks') return decksScreen();
     if (page === 'review') return reviewScreen(...args);
     return homeScreen();
@@ -83,6 +88,14 @@ function homeScreen() {
   const acc = t.total ? Math.round((t.correct / t.total) * 100) : 0;
   const last = s.lastGame;
   render(`
+    <div class="card hb-askcard">
+      <div class="row"><img src="icons/harrison.svg" alt="" class="hb-av"><div style="flex:1"><b>Ask Harrison anything</b><div class="small muted">AI teacher · answers only from your book, with page numbers</div></div></div>
+      <form id="homeAsk" class="hb-input" style="margin-top:10px">
+        <button type="button" class="icon-btn" id="homeMic" ${speechOk() ? '' : 'hidden'}>🎙</button>
+        <input id="homeQ" placeholder="e.g. Poisoning ka treatment kya hai?" autocomplete="off">
+        <button class="btn-sm go">➤</button>
+      </form>
+    </div>
     <div class="card hero">
       <h1>Namaste, Doctor 👋</h1>
       <a href="#/stats" style="display:block;margin:4px 0 12px">
@@ -99,7 +112,7 @@ function homeScreen() {
     <a class="btn secondary" href="#/games">🎮 All games</a>
     <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
     <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
-    <a class="btn secondary" href="#/hb">📕 Harrison Brain <span class="small muted">(my book)</span></a>
+    <a class="btn secondary" href="#/hb">📕 Harrison Brain — my book <span class="small muted">(Read)</span></a>
     <a class="btn secondary" href="#/online">🌐 Online leaderboard & friends</a>
     <a class="btn secondary" href="#/pdf">📄 Make questions from a PDF</a>
     ${(() => { const d = (s.daily || {})[todayIST()], b = bossOfWeek(), bw = (s.bossWeeks || {})[weekKey()];
@@ -111,6 +124,36 @@ function homeScreen() {
           <div class="muted small">${esc(b.name)}${bw?.defeated ? ' · defeated 🏆' : ''}</div></div><span class="badge ${bw?.defeated ? '' : 'warn'}">${bw?.defeated ? '✓' : 'Fight'}</span></div></a>`; })()}
     <p class="center muted small">MedQuest · made by Dr. Rahul · questions are being doctor-verified</p>
   `);
+  const ask = () => { const v = document.getElementById('homeQ').value.trim(); go(v ? `#/ask/q/${encodeURIComponent(v)}` : '#/ask'); };
+  document.getElementById('homeAsk').onsubmit = (e) => { e.preventDefault(); ask(); };
+  document.getElementById('homeMic').onclick = () => listen((t) => { document.getElementById('homeQ').value = t; }, ask);
+  tour();
+}
+
+// first open after the Harrison update: a 3-step tour pointing at the Harrison tab
+function tour() {
+  let step = 0;
+  try { if (localStorage.getItem('medquest.tourHB')) return; } catch { return; }
+  const steps = [
+    ['🩺 Naya! <b>Harrison</b> tab', 'Neeche beech wala bada button — yahan apni Harrison book se kuch bhi pucho. Har jawab page number ke saath.', 'ask'],
+    ['📖 Pehle book daalo', '<b>Read</b> tab → <b>Add Book Part (PDF)</b>. Book aapke device me hi rehti hai.', 'hb'],
+    ['🔑 Free AI key', '⚙︎ Settings → <b>Your AI API key</b>. Bina key ke bhi Harrison aapki book ki lines dikha dega.', 'ask']
+  ];
+  const show = () => {
+    document.getElementById('tour')?.remove();
+    if (step >= steps.length) { try { localStorage.setItem('medquest.tourHB', '1'); } catch { /* blocked */ } document.querySelectorAll('#bottomnav a').forEach((a) => a.classList.remove('pulse')); return; }
+    const [t, d, tab] = steps[step];
+    document.querySelectorAll('#bottomnav a').forEach((a) => a.classList.toggle('pulse', a.dataset.tab === tab));
+    const tabEl = document.querySelector(`#bottomnav a[data-tab="${tab}"]`).getBoundingClientRect();
+    const el = document.createElement('div');
+    el.id = 'tour'; el.className = 'tour';
+    el.innerHTML = `<b>${t}</b><p class="small">${d}</p><div class="row"><span class="small muted">${step + 1}/3</span><span class="spacer"></span><button class="btn-sm" id="tourSkip">Skip</button><button class="btn-sm go" id="tourNext">${step === 2 ? 'Done' : 'Next'}</button></div>`;
+    document.body.appendChild(el);
+    el.style.setProperty('--arrow', Math.max(20, Math.min(el.offsetWidth - 20, tabEl.left + tabEl.width / 2 - el.getBoundingClientRect().left)) + 'px');
+    document.getElementById('tourNext').onclick = () => { step++; show(); };
+    document.getElementById('tourSkip').onclick = () => { step = 99; show(); };
+  };
+  show();
 }
 
 function gamesScreen() {
@@ -176,14 +219,14 @@ function settingsScreen() {
     ${sw('sound', '🔊 Sound effects', s.sound)}
     ${sw('vibration', '📳 Vibration (Android)', s.vibration)}
     <p class="muted small">Your progress is saved only on this device.</p>
-    <h2>🤖 AI question maker (for PDFs)</h2>
+    <h2>🤖 AI key (Harrison chat + PDF questions)</h2>
     <div class="card form">
       <label>AI provider<select id="aiProv"><option value="gemini">${PROVIDERS.gemini.name}</option></select></label>
       <label>Model<select id="aiModel">${PROVIDERS.gemini.models.map((m) => `<option value="${m.id}" ${m.id === aiConfig.get().model ? 'selected' : ''}>${m.label}</option>`).join('')}</select></label>
       <div id="keyState"></div>
       <label>Your AI API key<input type="password" id="aiKeyIn" placeholder="Paste your key here" autocomplete="off" spellcheck="false"></label>
       <div class="row"><button class="btn-sm go" id="aiSave">💾 Save key</button><button class="btn-sm danger" id="aiDel">🗑 Delete key</button></div>
-      <p class="muted small">Your key is saved only on this device and is sent only to Google when you make AI questions. Never share it with anyone.</p>
+      <p class="muted small">Your key is saved only on this device and is sent only to Google when you ask Harrison or make AI questions. Never share it with anyone.</p>
     </div>
     <h2>🛠 For doctors</h2>
     <a class="btn secondary" href="#/admin">🛠 Admin — check, edit & add questions</a>`);

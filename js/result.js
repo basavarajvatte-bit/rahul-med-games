@@ -14,6 +14,7 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
     <button class="btn" id="again">🔁 Play again</button>
     <a class="btn secondary" href="${pickHash}">${pickLabel}</a>
     <a class="btn ghost" href="#/home">🏠 Home</a>
+    ${log.some((x) => !x.ok && x.q?.options) ? '<button class="btn secondary" id="discuss">🩺 Discuss my mistakes with Harrison</button>' : ''}
     ${extraHtml}
     ${log.length ? `<h2>Answers & explanations</h2>` : ''}
     ${log.map(({ q, picked, ok, fixed, typed }, n) => `
@@ -26,6 +27,12 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
         <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)}</div>
       </div>`).join('')}
   `);
+  const d = document.getElementById('discuss');
+  if (d) d.onclick = () => {
+    const m = log.filter((x) => !x.ok && x.q?.options).slice(0, 5).map((x) => ({ q: x.q.question, right: x.q.options[x.q.answer], mine: x.picked == null ? (x.typed || '') : x.q.options[x.picked] }));
+    try { sessionStorage.setItem('hb.mistakes', JSON.stringify(m)); } catch { /* blocked */ }
+    location.hash = '#/ask/mistakes';
+  };
   document.getElementById('again').onclick = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 

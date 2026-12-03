@@ -3,6 +3,8 @@ import { render, esc, go } from '../app.js';
 import { hdb } from './db.js';
 import { storageInfo, askPersistent, mb, deleteBookFile } from './files.js';
 import { addBooks, runner, setOffset, setPageOverride, findPage, MAX_MB } from './ingest.js';
+import { readBookFile } from './files.js';
+import { openPdf } from '../pdf/extract.js';
 
 const $ = (id) => document.getElementById(id);
 const isIpad = () => /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
@@ -10,11 +12,11 @@ const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const fmtTime = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${(s / 3600).toFixed(1)} h`; };
 let unsub = null;
 
-export async function hbScreen(sub, id, extra) {
+export async function hbScreen(sub, id, extra, ...rest) {
   if (unsub) { unsub(); unsub = null; }
   if (sub === 'book') return bookScreen(id);
   if (sub === 'map') return mappingScreen(id, +extra || 1);
-  if (sub === 'page') return pageScreen(id, +extra || 1);
+  if (sub === 'page') return pageScreen(id, +extra || 1, rest.join('/'));
   return libraryScreen();
 }
 
@@ -133,19 +135,72 @@ async function bookScreen(id) {
   };
 }
 
-// ================= Exact page text (B2 adds the full reader) =================
-async function pageScreen(id, n) {
+// ================= Reader: exact page text (+ original page, highlight, Ask Harrison) =================
+async function pageScreen(id, n, hl = '') {
   const [b, p] = await Promise.all([hdb.get('books', id), hdb.page(id, n)]);
   if (!b || !p) return go('#/hb');
   render(`<div class="row"><a class="btn-sm" href="#/hb/page/${id}/${n - 1}" ${n <= 1 ? 'style="visibility:hidden"' : ''}>◀</a>
-      <div style="flex:1;text-align:center"><b>${p.printed ? `Page ${p.printed}` : `PDF page ${n}`}</b><div class="small muted">${esc(b.title)} · PDF ${n}/${b.pages} · ${p.columns === 2 ? '2 columns' : '1 column'}${p.ocr ? ' · OCR — may have errors' : ''}</div></div>
+      <div style="flex:1;text-align:center"><b>${p.printed ? `Page ${p.printed}` : `PDF page ${n}`}</b><div class="small muted">${esc(b.title)} · PDF ${n}/${b.pages} · ${p.columns === 2 ? '2 columns' : '1 column'}${p.ocr ? ' · <span style="color:var(--warn)">OCR — may have errors</span>' : ''}</div></div>
       <a class="btn-sm" href="#/hb/page/${id}/${n + 1}" ${n >= b.pages ? 'style="visibility:hidden"' : ''}>▶</a></div>
-    <div class="card raw">${p.blocks.map((bl) => blockHtml(bl)).join('') || '<p class="muted">No text on this page.' + (p.needsOcr ? ' It looks scanned — OCR needs internet once.' : '') + '</p>'}</div>
-    <p class="small muted">Exact text from your PDF, in reading order. The full reader with the original page view comes in Phase B2.</p>
-    <a class="btn ghost" href="#/hb/book/${id}">← Book</a>`);
+    <div class="row wrap" style="margin:8px 0"><button class="btn-sm" id="orig">📄 Original page</button><a class="btn-sm" href="#/hb/book/${id}">📗 Book</a></div>
+    <div id="origBox"></div>
+    <div class="card raw" id="rawText">${p.blocks.map((bl) => blockHtml(bl)).join('') || '<p class="muted">No text on this page.' + (p.needsOcr ? ' It looks scanned — OCR needs internet once.' : '') + '</p>'}</div>
+    <p class="small muted">Exact text from your PDF, in reading order. Long-press or select a sentence to ask Harrison about it.</p>
+    <a class="hb-fab" href="#/ask/about/${id}/${n}" title="Ask Harrison about this page">🩺<span>Ask</span></a>
+    <button class="hb-askpill" id="askSel" hidden>🩺 Ask Harrison about this</button>`);
+  $('orig').onclick = () => showOriginal(id, n);
+  if (hl === '~orig') showOriginal(id, n);
+  else if (hl) highlight(hl);
+  // selection → "Ask Harrison about this"
+  const pill = $('askSel');
+  const selText = () => { const sel = getSelection(); return sel && !sel.isCollapsed && $('rawText')?.contains(sel.anchorNode) ? sel.toString().trim() : ''; };
+  const onSel = () => { if (!$('askSel')) return document.removeEventListener('selectionchange', onSel); pill.hidden = selText().length < 8; };
+  document.addEventListener('selectionchange', onSel);
+  pill.onclick = () => { const t = selText() || pill.dataset.t || ''; go(`#/ask/about/${id}/${n}/${encodeURIComponent(t.slice(0, 400))}`); };
+  // long-press a paragraph → pick its sentence under the finger
+  let timer = null;
+  $('rawText').addEventListener('touchstart', (e) => {
+    const el = e.target.closest('.raw-p,.raw-h,.raw-cap,td'); if (!el) return;
+    timer = setTimeout(() => {
+      const sentences = el.textContent.split(/(?<=[.!?])\s+/);
+      const t = sentences.length === 1 ? sentences[0] : sentences.reduce((a, x) => (x.length > a.length ? x : a), '');
+      document.querySelectorAll('#rawText .hl').forEach((x) => x.classList.remove('hl'));
+      el.classList.add('hl'); pill.dataset.t = t.slice(0, 400); pill.hidden = false;
+    }, 550);
+  }, { passive: true });
+  ['touchend', 'touchmove', 'touchcancel'].forEach((ev) => $('rawText').addEventListener(ev, () => clearTimeout(timer), { passive: true }));
 }
 
-function blockHtml(bl) {
+function highlight(text) {
+  const want = new Set(text.toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+  if (!want.size) return;
+  let best = null, bestScore = 0;
+  document.querySelectorAll('#rawText .raw-p, #rawText .raw-h, #rawText .raw-cap, #rawText td').forEach((el) => {
+    const words = el.textContent.toLowerCase().match(/[a-z0-9]{3,}/g) || [];
+    const sc = [...want].filter((w) => words.includes(w)).length / want.size;
+    if (sc > bestScore) { bestScore = sc; best = el; }
+  });
+  if (best && bestScore >= 0.3) { best.classList.add('hl'); setTimeout(() => best.scrollIntoView({ block: 'center' }), 50); }
+}
+
+async function showOriginal(id, n) {
+  const box = $('origBox'); if (!box) return;
+  box.innerHTML = '<div class="card small">⏳ Drawing the original page…</div>';
+  try {
+    const file = await readBookFile(id);
+    if (!file) throw new Error('missing');
+    const doc = await openPdf(file);
+    const page = await doc.getPage(n);
+    const w = Math.min(box.clientWidth || 360, 900), vp1 = page.getViewport({ scale: 1 }), scale = (w / vp1.width) * Math.min(2, devicePixelRatio || 1);
+    const vp = page.getViewport({ scale });
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.className = 'orig-page';
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    box.innerHTML = ''; box.appendChild(c);
+    try { await (doc.loadingTask?.destroy ? doc.loadingTask.destroy() : doc.destroy?.()); } catch { /* closed */ }
+  } catch { box.innerHTML = '<div class="card small">The PDF file is not on this device any more. Add it again in the Book Library to see the original page.</div>'; }
+}
+
+export function blockHtml(bl) {
   if (bl.type === 'header' || bl.type === 'footer') return `<div class="raw-edge">${esc(bl.lines.join(' '))}</div>`;
   if (bl.type === 'heading') return `<div class="raw-h h${bl.level || 2}">${esc(bl.lines.join(' '))}</div>`;
   if (bl.type === 'caption') return `<div class="raw-cap">${bl.kind === 'table' ? '📋' : '🖼'} ${esc(bl.lines.join(' '))}</div>`;
