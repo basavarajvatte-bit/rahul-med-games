@@ -378,3 +378,19 @@ body.playing main { padding-bottom: 40px; }
   padding: 10px 16px; background: var(--accent); color: #0f172a; font-weight: 800; box-shadow: var(--shadow); }
 .hidnum { font-size: 12px; color: var(--warn); font-weight: 700; }
 .hb-gen { padding: 4px 2px; font-size: 13px; color: var(--muted); }
+
+/* Harrison commands */
+.hb-act { border: 1px solid var(--accent); }
+.hb-flash { display: block; width: 100%; min-height: 120px; margin: 8px 0; border-radius: 14px; border: 2px dashed var(--accent); background: var(--card); color: var(--text); font-size: 17px; padding: 16px; }
+.hb-flash.back { border-style: solid; background: rgba(56,189,248,.12); }
+.hb-match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.hb-mi { display: block; width: 100%; margin-bottom: 6px; padding: 9px 8px; border-radius: 10px; border: 1px solid var(--card); background: var(--card); color: var(--text); font-size: 14px; text-align: left; min-height: 44px; }
+.hb-mi.sel { border-color: var(--accent); background: rgba(56,189,248,.2); }
+.hb-mi.ok { border-color: var(--good); background: rgba(34,197,94,.18); opacity: .8; }
+.shake { animation: shake .3s; border-color: var(--bad) !important; } @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.chip.act { border-color: var(--accent2); }
+.hb-text table { border-collapse: collapse; font-size: 13px; margin: 6px 0; display: block; overflow-x: auto; }
+.hb-text td, .hb-text th { border: 1px solid var(--card2); padding: 4px 6px; vertical-align: top; }
+.hb-text th { background: var(--card2); }
+.hb-slash { position: absolute; left: 0; right: 0; bottom: 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; max-height: 40vh; overflow: auto; background: var(--bg); border: 1px solid var(--card2); border-radius: 14px; box-shadow: var(--shadow); }
+.hb-slash[hidden] { display: none; }

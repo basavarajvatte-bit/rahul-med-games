@@ -1,0 +1,1 @@
+Compare {a} and {b} using ONLY the excerpts. Format: one markdown table (| Feature | {a} | {b} |) with 5-8 rows (cause, features, tests, treatment, complications…), each cell ending with its [p. X]. If something is not in the excerpts write "not in your pages". After the table, one clinical pearl.

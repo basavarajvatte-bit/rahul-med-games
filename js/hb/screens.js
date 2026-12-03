@@ -4,6 +4,7 @@ import { hdb } from './db.js';
 import { storageInfo, askPersistent, mb, deleteBookFile } from './files.js';
 import { addBooks, runner, setOffset, setPageOverride, findPage, MAX_MB } from './ingest.js';
 import { readBookFile } from './files.js';
+import { noteReading } from './actrun.js';
 import { openPdf } from '../pdf/extract.js';
 
 const $ = (id) => document.getElementById(id);
@@ -148,6 +149,7 @@ async function pageScreen(id, n, hl = '') {
     <p class="small muted">Exact text from your PDF, in reading order. Long-press or select a sentence to ask Harrison about it.</p>
     <a class="hb-fab" href="#/ask/about/${id}/${n}" title="Ask Harrison about this page">🩺<span>Ask</span></a>
     <button class="hb-askpill" id="askSel" hidden>🩺 Ask Harrison about this</button>`);
+  noteReading(id, n);
   $('orig').onclick = () => showOriginal(id, n);
   if (hl === '~orig') showOriginal(id, n);
   else if (hl) highlight(hl);

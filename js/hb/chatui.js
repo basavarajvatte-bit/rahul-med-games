@@ -6,6 +6,10 @@ import { aiKey, aiConfig } from '../pdf/ai.js';
 import { getIndex, pageLabel, snippet } from './search.js';
 const vocab = async () => { try { const idx = await getIndex(); return (w) => idx.post.has(w); } catch { return () => true; } };
 import { blockHtml } from './screens.js';
+import { ACTIONS, EXAMPLES, parseCommand, actionPhrase, toolDeclarations, fromToolCall } from './actions.js';
+import { resolveTopic, generate, saveDeck, launchGame, findDeck, deckItems, listHbDecks, whyMissing } from './actrun.js';
+import { review, Grade } from '../srs.js';
+import { pickTool } from '../pdf/ai.js';
 import { MODES, STARTERS, pageAsked, standalone, retrieve, buildPrompt, streamAI, verify, parseQuizzes, makeGameDeck,
   pageCard, pageExcerpt, readyBooks, chats, autoTitle, langOf } from './chat.js';
 
@@ -15,6 +19,8 @@ let chat = null, busy = null;            // busy = AbortController while a reply
 
 export async function askScreen(sub, ...rest) {
   if (sub === 'list') return listScreen();
+  if (sub === 'tests') return testsScreen();
+  if (sub === 'c' && rest[0] && rest[1] === 'result') return resultIntoChat(rest[0]);
   if (sub === 'c' && rest[0]) { chat = (await chats.get(rest[0])) || newChat(); return chatScreen(); }
   if (sub === 'new') { chat = newChat(); return chatScreen(); }
   if (sub === 'q' && rest[0]) { chat = newChat(); await chatScreen(); return send(rest.join('/')); }
@@ -43,13 +49,14 @@ async function chatScreen() {
     <div class="hb-head">
       <img src="${AVATAR}" alt="" class="hb-av">
       <div style="flex:1;min-width:0"><b>Harrison (AI)</b><div class="hb-sub">AI teacher inspired by Dr. Tinsley R. Harrison's bedside style — answers only from your book</div></div>
-      <a class="icon-btn" href="#/ask/list" title="My chats">🗂</a><button class="icon-btn" id="newc" title="New chat">＋</button>
+      <button class="icon-btn" id="helpBtn" title="What can you do?">❓</button><a class="icon-btn" href="#/ask/list" title="My chats">🗂</a><button class="icon-btn" id="newc" title="New chat">＋</button>
     </div>
     <div class="hb-modes" id="modes">${Object.entries(MODES).map(([k, m]) => `<button class="chip ${chat.mode === k ? 'on' : ''}" data-mode="${k}">${m.ic} ${m.label}</button>`).join('')}</div>
     <label class="toggle small hb-gen"><span>🌐 Allow general knowledge (shown in a separate box)</span><span class="switch"><input type="checkbox" id="gen" ${aiConfig.get().allowGeneral ? 'checked' : ''}><span></span></span></label>
     <div id="state"></div>
     <div id="msgs" class="hb-msgs"></div>
     <div class="hb-input">
+      <div class="hb-slash" id="slash" hidden></div>
       <button class="icon-btn" id="mic" title="Speak" ${speechOk() ? '' : 'hidden'}>🎙</button>
       <textarea id="msg" rows="1" placeholder="Ask Harrison… (e.g. page 25 pe kya likha hai?)"></textarea>
       <button class="btn-sm go" id="send">➤</button>
@@ -64,7 +71,18 @@ async function chatScreen() {
   $('gen').onchange = (e) => aiConfig.set({ allowGeneral: e.target.checked });
   $('send').onclick = () => { if (busy) { busy.abort(); return; } const v = $('msg').value.trim(); if (v) { $('msg').value = ''; grow(); send(v); } };
   $('msg').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('send').click(); } };
-  $('msg').oninput = grow;
+  $('msg').oninput = () => {
+    grow();
+    const v = $('msg').value, sl = $('slash');
+    if (v.startsWith('/')) {
+      const q = v.slice(1).toLowerCase();
+      sl.innerHTML = Object.entries(EXAMPLES).filter(([a, ex]) => !q || a.includes(q) || ex.toLowerCase().includes(q) || ACTIONS[a].title.toLowerCase().includes(q))
+        .map(([a, ex]) => `<button class="chip sm" data-fill="${esc(ex)}">${ACTIONS[a].ic} ${esc(ACTIONS[a].title)}</button>`).join('');
+      sl.hidden = false;
+      sl.querySelectorAll('[data-fill]').forEach((b) => b.onclick = () => { $('msg').value = b.dataset.fill; sl.hidden = true; $('msg').focus(); grow(); });
+    } else sl.hidden = true;
+  };
+  $('helpBtn').onclick = () => send('What can you do?');
   $('mic').onclick = () => listen((t) => { $('msg').value = t; grow(); }, () => $('send').click());
   onLeave(() => { busy?.abort(); speechSynthesis?.cancel?.(); });
   await drawState();
@@ -126,10 +144,12 @@ function msgHtml(m, i) {
   if (m.pages?.length) inner += m.pages.map(pageCardHtml).join('');
   if (m.verify && m.verify.checked) inner += `<span class="hb-badge ${m.verify.ok === m.verify.checked ? 'ok' : 'warn'}">${m.verify.ok === m.verify.checked ? '✔' : '⚠'} ${m.verify.ok}/${m.verify.checked} verified from your book</span>`;
   if (m.xp) inner += `<span class="hb-badge ok">+${m.xp} XP</span>`;
+  inner += extraHtml(m, i);
   if (m.note) inner += `<div class="hb-note small">${m.note}</div>`;
   const tools = !m.streaming && m.text && !m.local ? `<div class="hb-tools">
       <button class="icon-btn sm" data-speak="${i}" title="Read aloud">🔊</button>
-      ${m.excerpts?.length ? ['Explain simply', 'Exam points', 'Quiz me', 'Show pages', 'Make a game'].map((q) => `<button class="chip sm" data-quick="${q}" data-i="${i}">${q}</button>`).join('') : ''}</div>` : '';
+      ${m.excerpts?.length ? ['Explain simply', 'Exam points', 'Quiz me', 'Show pages', 'Make a game'].map((q) => `<button class="chip sm" data-quick="${q}" data-i="${i}">${q}</button>`).join('') : ''}</div>
+      ${m.topic ? `<div class="hb-tools">${['match_pairs', 'play_runner', 'make_mcq', 'viva'].map((a) => `<button class="chip sm act" data-cmd="${esc(actionPhrase(a, m.topic))}">${ACTIONS[a].ic} ${esc(ACTIONS[a].title)}</button>`).join('')}</div>` : ''}` : '';
   const offers = m.offer ? `<div class="hb-tools">${m.offer.map((o) => `<button class="chip sm" data-offer="${esc(o)}" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : '';
   return `<div class="hb-row" data-msg="${i}"><img src="${AVATAR}" alt="" class="hb-av sm"><div class="hb-bubble">${inner}${tools}${offers}</div></div>`;
 }
@@ -150,8 +170,13 @@ function formatReply(m) {
     const c = cmap.get(lab.replace(/p\.(\d)/i, 'p. $1').toLowerCase());
     return c ? `<a class="cite" data-cite="${esc(c.bookId)}|${c.n}">${esc(lab)}</a>` : `<span class="cite bad" title="This page was not in the excerpts">${esc(lab)}?</span>`;
   });
+  // markdown tables (compare / table summaries)
+  h = h.replace(/((?:^\|.*\|\s*$\n?){2,})/gm, (blk) => {
+    const rows = blk.trim().split('\n').filter((r) => !/^\|[\s:|-]+\|$/.test(r.trim()));
+    return '<table>' + rows.map((r, k) => '<tr>' + r.trim().replace(/^\||\|$/g, '').split('|').map((c) => k ? `<td>${c.trim()}</td>` : `<th>${c.trim()}</th>`).join('') + '</tr>').join('') + '</table>\n\n';
+  });
   h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^[-•]\s+(.*)$/gm, '<li>$1</li>').replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, '<ul>$1</ul>').replace(/<\/li>\s*<li>/g, '</li><li>');
-  h = h.split(/\n{2,}/).map((p) => p.startsWith('<ul>') ? p : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  h = h.split(/\n{2,}/).map((p) => p.startsWith('<ul>') || p.startsWith('<table>') ? p : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
   if (general) h += `<div class="hb-general"><b>🌐 General knowledge (not from your book)</b><p>${esc(general).replace(/\n/g, '<br>')}</p></div>`;
   return h;
 }
@@ -175,6 +200,7 @@ function quizHtml(q, i, qi, picked) {
 }
 
 function wire(root) {
+  wireExtra(root);
   root.querySelectorAll('[data-cite]').forEach((a) => a.onclick = (e) => {
     e.preventDefault();
     const [b, n] = a.dataset.cite.split('|');
@@ -233,6 +259,14 @@ async function send(text, opts = {}) {
     return done();
   }
 
+  // 2a) commands: "dengue pe runner chalao" → Harrison does it
+  if (!opts.pageCtx && !opts.noCmd) {
+    let cmd = opts.cmd || parseCommand(text);
+    if (!cmd && aiKey.get() && COMMANDISH.test(text) && !/\?\s*$/.test(text)) cmd = await aiPick(text);
+    const singlePage = cmd?.action === 'show_page' && cmd.params.pages && cmd.params.pages[0] === cmd.params.pages[1];
+    if (cmd && !singlePage) return runCommand(cmd, bot, bi, hing, done);
+  }
+
   // 2) exact page lookup — never rewritten by AI
   const pnum = !opts.pageCtx && pageAsked(text);
   if (pnum) {
@@ -289,11 +323,17 @@ async function send(text, opts = {}) {
   }
 
   // 5) AI reply, streamed
+  bot.topic = (user.topic || '').split(/\s+/).filter((w) => w.length > 2 && !/^(kya|hai|what|is|the|ka|ki|ke|how|why|treatment|explain|samjhao|batao)$/i.test(w)).slice(0, 4).join(' ') || null;
+  return streamInto(bot, bi, { mode, message: text, excerpts, results: !opts.pageCtx });
+}
+
+async function streamInto(bot, bi, { mode, message, excerpts, results = true }) {
+  bot.excerpts = excerpts;
   bot.streaming = true; drawOne(bi);
   busy = new AbortController();
   setSendButton(true);
   try {
-    const prompt = await buildPrompt({ mode, message: text, msgs: chat.msgs.slice(0, -2), excerpts });
+    const prompt = await buildPrompt({ mode, message, msgs: chat.msgs.slice(0, -2), excerpts });
     let last = 0;
     await streamAI(prompt, { signal: busy.signal, onText: (t) => { bot.text = t; if (Date.now() - last > 120) { last = Date.now(); drawOne(bi); } } });
     bot.verify = verify(bot.text, excerpts, await vocab());
@@ -303,10 +343,10 @@ async function send(text, opts = {}) {
   } catch (e) {
     const msg = { nokey: keyHelp(false), key: 'Doctor, tumhari AI key accept nahi hui. ⚙︎ Settings me key dobara check karke save karo.', limit: 'Free AI limit abhi khatam ho gayi. Thodi der me try karo — tab tak book ke pages neeche hain.',
       offline: 'Internet nahi mil raha. Thodi der me try karo — book ke pages neeche hain (offline bhi chalte hain).', server: 'AI abhi jawab nahi de raha. Thodi der me try karo.', stopped: 'Stopped.' }[e.kind] || 'Kuch gadbad hui. Thodi der me try karo.';
-    if (e.kind !== 'stopped') { bot.note = msg; if (!opts.pageCtx) bot.results = excerpts.slice(0, 4).map((c) => ({ chunk: c })); }
-    else bot.note = msg;
+    bot.note = msg;
+    if (e.kind !== 'stopped' && results) bot.results = excerpts.slice(0, 4).map((c) => ({ chunk: c }));
   } finally { busy = null; setSendButton(false); }
-  return done();
+  bot.streaming = false; drawOne(bi); await chats.save(chat);
 }
 
 function setSendButton(stop) { const b = $('send'); if (b) { b.textContent = stop ? '■ Stop' : '➤'; b.classList.toggle('danger', stop); } }
@@ -389,4 +429,317 @@ function speak(text, btn) {
   u.rate = 0.92; u.pitch = 0.85;
   btn?.classList.add('listening'); u.onend = () => btn?.classList.remove('listening');
   speechSynthesis.speak(u);
+}
+
+// =====================================================================
+// Harrison Commands: understand → find topic → make content → play
+// =====================================================================
+const COMMANDISH = /\b(banao|bana do|chalao|chala do|karao|khilao|khel|game|make|create|play|start|generate|lagwao|practice|test me|quiz)\b/i;
+const autoStart = () => { try { return localStorage.getItem('medquest.hbAuto') === '1'; } catch { return false; } };
+
+async function aiPick(text) {
+  try {
+    const fc = await pickTool(`${await (await fetch('prompts/harrison_agent.txt')).text()}\n\nLEARNER: ${text}`, toolDeclarations());
+    return fromToolCall(fc);
+  } catch { return null; }
+}
+
+async function runCommand(cmd, bot, bi, hing, done) {
+  const { action, params } = cmd;
+  bot.local = true;
+  const A = ACTIONS[action];
+  if (action === 'create_plan') {
+    bot.plan = { steps: params.steps.map((st) => ({ ...st, status: 'todo' })) };
+    bot.text = hing ? 'Bahut khoob, Doctor! Ye raha aaj ka plan — ek-ek karke chalte hain:' : 'Very well, Doctor! Here is the plan — one step at a time:';
+    return done();
+  }
+  if (action === 'help') { bot.help = true; bot.text = hing ? 'Doctor, main ye sab kar sakta hoon — kisi bhi chip pe tap karo, ya apne shabdon me bolo:' : 'Doctor, here is what I can do — tap any chip or just say it in your words:'; return done(); }
+  if (action === 'revise_mistakes' || action === 'daily_dose') {
+    const q = store.queueInfo();
+    bot.text = q.total ? (hing ? `Doctor, tumhari Revise list me **${q.total}** sawal hain (${q.due} aaj due). Chalo, galtiyan sudhaarte hain!` : `Doctor, your Revise list has **${q.total}** questions (${q.due} due today). Let's fix those mistakes!`)
+      : (hing ? 'Doctor, abhi Revise list khaali hai — koi game khelo, galat sawal yahan aa jayenge.' : 'Doctor, your Revise list is empty — play a game and wrong answers will come here.');
+    bot.links = [['🔁 Open Revise', '#/revise']];
+    return done();
+  }
+  if (action === 'set_study_focus') {
+    try { localStorage.setItem('medquest.hbFocus', params.topic || ''); } catch { /* blocked */ }
+    bot.text = hing ? `Theek hai Doctor, focus: **${params.topic || '—'}**. Iske suggestions ab isi topic pe dunga.` : `All right, Doctor — focus set to **${params.topic || '—'}**. My suggestions will use this topic.`;
+    bot.cmdChips = params.topic ? ['play_runner', 'make_mcq', 'match_pairs'].map((a) => actionPhrase(a, params.topic)) : null;
+    return done();
+  }
+  if (action === 'replay_deck') {
+    const all = await listHbDecks();
+    const d = (params.topic && await findDeck({ label: params.topic })) || all.find((x) => ACTIONS[x.hb.action]?.play === 'game') || all[0];
+    if (!d) { bot.text = hing ? 'Doctor, koi saved game nahi mila. Naya bana dun?' : 'Doctor, I found no saved game. Shall I make a new one?'; bot.cmdChips = params.topic ? [actionPhrase('play_runner', params.topic)] : null; return done(); }
+    const n = (await deckItems(d.id)).length;
+    bot.act = { action: d.hb.action, params: {}, label: d.hb.topic, source: d.hb.source, count: n, difficulty: d.hb.difficulty || 'mixed', status: 'confirm', deckId: d.id, replay: true };
+    bot.text = hing ? `Mil gaya, Doctor: **${d.name}**.` : `Found it, Doctor: **${d.name}**.`;
+    return done();
+  }
+  if (!A?.ready) {
+    const alt = action === 'table_hero' ? ['match_pairs', 'quiz_blitz', 'make_mcq'] : action === 'order_steps' ? ['teach_me', 'make_mcq', 'flashcards'] : ['play_runner', 'match_pairs', 'make_mcq'];
+    const topic = params.table ? `Table ${params.table}` : params.topic || 'this topic';
+    bot.text = hing ? `Doctor, **${A?.title || 'ye game'}** abhi ban raha hai — agle update me aayega. Tab tak inme se ek try karo:` : `Doctor, **${A?.title || 'this game'}** is coming in the next update. Meanwhile try one of these:`;
+    bot.cmdChips = alt.map((a) => params.table ? `${ACTIONS[a].title} from table ${params.table}` : actionPhrase(a, topic));
+    return done();
+  }
+  if (action === 'compare') {
+    if (!params.a || !params.b) { bot.text = hing ? 'Doctor, kin do topics ko compare karun? Jaise "Dengue aur malaria compare karo".' : 'Doctor, which two topics? E.g. "Compare dengue and malaria".'; return done(); }
+    const [ra, rb] = await Promise.all([resolveTopic({ topic: params.a, anyMatch: true }), resolveTopic({ topic: params.b, anyMatch: true })]);
+    const ex = [...(ra.excerpts || []).slice(0, 4), ...(rb.excerpts || []).slice(0, 4)];
+    if (!ex.length) { bot.text = whyMissing(ra.excerpts ? rb : ra); bot.links = [['📖 Book Library', '#/hb']]; return done(); }
+    const note = !ra.excerpts ? `(${params.a} not found in your pages) ` : !rb.excerpts ? `(${params.b} not found in your pages) ` : '';
+    const instr = (await tplText('compare')).replaceAll('{a}', params.a).replaceAll('{b}', params.b) + ' (A markdown table IS allowed for this reply.) ' + note;
+    return talk(bot, bi, ex, 'quick', instr);
+  }
+  if (action === 'show_page') {
+    const r = await resolveTopic(params);
+    if (r.missing) { bot.text = whyMissing(r); return done(); }
+    bot.pages = [];
+    const seen = new Set();
+    for (const c of r.excerpts) { const k = c.bookId + ':' + c.n; if (seen.has(k) || bot.pages.length >= 5) continue; seen.add(k); bot.pages.push({ bookId: c.bookId, n: c.n, printed: c.printed, title: c.title }); }
+    bot.text = (hing ? `Ye rahe ${r.label}, bilkul book jaise:` : `Here is ${r.label}, exactly as printed:`) + (r.tableText ? `\n**${r.tableText}**` : '');
+    bot.excerpts = r.excerpts;
+    bot.cmdChips = [`${r.label} ke flashcards`, `${r.label} se 10 MCQ do`];
+    return done();
+  }
+
+  // everything else needs a topic from the book
+  const r = await resolveTopic(params);
+  if (r.missing) { bot.text = whyMissing(r); if (r.missing === 'notfound' || r.missing === 'nobook') bot.links = [['📖 Go to Library', '#/hb']]; return done(); }
+  if (r.choose) {
+    bot.text = hing ? 'Doctor, ye topic kai jagah hai. Kaunsa?' : 'Doctor, this appears in a few places. Which one?';
+    bot.choose = { action, params, options: [...r.choose, { label: 'Sab (all)', topic: r.topic, any: true }] };
+    return done();
+  }
+  if (A.play === 'talk') {
+    const topic = r.label;
+    const instr = action === 'viva' ? (await tplText('viva')).replace('{topic}', topic).replace('{count}', params.count || 5)
+      : action === 'summarize' ? (await tplText('summary')).replace('{topic}', topic).replace('{style}', params.style || '5 bullets') + (params.style === 'a table' ? ' (A markdown table IS allowed for this reply.)' : '')
+      : action === 'mnemonic' ? (await tplText('mnemonic')).replace('{topic}', topic)
+      : action === 'teach_me' ? `Teach me ${topic} step by step. Start with step 1 only, then ask me one question.`
+      : `Start a ward round on ${topic}: present the patient's first complaint only and ask me what I want to ask or examine first.`;
+    const mode = { viva: 'viva', teach_me: 'teach', ward_round: 'ward' }[action] || 'quick';
+    if (['viva', 'teach', 'ward'].includes(mode)) { chat.mode = mode; document.querySelectorAll('[data-mode]').forEach((x) => x.classList.toggle('on', x.dataset.mode === mode)); }
+    if (!aiKey.get()) { bot.text = hing ? `**${A.title}** ke liye AI key chahiye. Tab tak ${topic} ki book lines:` : `**${A.title}** needs an AI key. Meanwhile, the book lines on ${topic}:`; bot.results = r.excerpts.slice(0, 5).map((c) => ({ chunk: c })); bot.note = keyHelp(false); return done(); }
+    bot.local = false;
+    return talk(bot, bi, r.excerpts, mode, instr);
+  }
+  // content actions → action card
+  const count = Math.max(A.min || 1, params.count || A.def || 10);
+  bot.act = { action, params, label: r.label, source: r.source, count, difficulty: params.difficulty || 'mixed', status: 'confirm', excerpts: r.excerpts, okShort: !!(params.auto || autoStart()) };
+  bot.excerpts = r.excerpts;
+  bot.text = funLine(action, r.label, hing);
+  if (!aiKey.get()) bot.note = 'No AI key: questions will be made offline from your book lines (simpler, fewer). Add a free key in ⚙︎ Settings for better ones.';
+  await done();
+  if (params.auto || autoStart()) startAct(bi);
+}
+
+const funLine = (a, topic, hing) => ({
+  play_runner: hing ? `Chalo Doctor, dekhte hain ${topic} me kitna tez daudte ho! 🏃` : `Very well, Doctor — let's see how fast you run through ${topic}! 🏃`,
+  play_shooter: hing ? `Nishana lagao, Doctor — ${topic} ke sahi jawab pe! 🎯` : `Take aim, Doctor — only the right answers on ${topic}! 🎯`,
+  match_pairs: hing ? `Jodiyan milao, Doctor — ${topic}! 🧩` : `Let's match some pairs on ${topic}, Doctor! 🧩`,
+  quiz_blitz: hing ? `Ghadi chal rahi hai, Doctor — ${topic} quiz! ⚡` : `The clock is ticking, Doctor — ${topic} quiz! ⚡`,
+  make_mcq: hing ? `${topic} ke MCQ, yahin chat me. ✍️` : `MCQs on ${topic}, right here in the chat. ✍️`,
+  flashcards: hing ? `${topic} ke flashcards — palto, yaad karo. 🃏` : `Flashcards on ${topic} — flip and remember. 🃏`
+}[a] || (hing ? `Taiyaar, Doctor — ${topic}.` : `Ready, Doctor — ${topic}.`));
+
+const tplCache = {};
+const tplText = async (n) => (tplCache[n] ||= await (await fetch(`prompts/actions/${n}.txt`)).text());
+
+async function talk(bot, bi, excerpts, mode, instruction) {
+  bot.local = false;
+  return streamInto(bot, bi, { mode, message: instruction, excerpts });
+}
+
+// ---------- action card: settings → generate → play ----------
+let genAbort = null;
+async function startAct(i) {
+  const m = chat.msgs[i], a = m.act, A = ACTIONS[a.action];
+  if (a.status === 'gen') return;
+  a.status = 'gen'; a.progress = 'Pages dhoondh raha hoon…'; drawOne(i);
+  genAbort = new AbortController();
+  try {
+    let items, deckId = a.deckId;
+    if (deckId && !a.fresh) items = await deckItems(deckId);
+    else {
+      const g = await generate({ action: a.action, excerpts: a.excerpts, count: a.count, difficulty: a.difficulty, label: a.label, signal: genAbort.signal, onProgress: (t) => { a.progress = t; drawOne(i); } });
+      items = g.items; deckId = g.deckId; a.by = g.by;
+    }
+    const n = A.content === 'pairs' && items[0]?.pairs ? items.reduce((s, q) => s + (q.hbPairs || q.pairs.map(([l, r]) => ({ left: l, right: r }))).length, 0) : items.length;
+    a.made = n;
+    if (n < A.min) { a.status = 'short'; drawOne(i); return chats.save(chat); }
+    if (n < a.count && !a.okShort) { a.status = 'few'; a.items = items; drawOne(i); return chats.save(chat); }
+    if (!deckId) { const d = await saveDeck({ action: a.action, label: a.label, source: a.source, items, difficulty: a.difficulty }); deckId = d.id; a.deckName = d.name; }
+    a.deckId = deckId; a.status = 'ready';
+    await openActivity(i, items);
+  } catch (e) {
+    a.status = 'confirm'; a.progress = genAbort?.signal.aborted ? 'Cancelled.' : 'Kuch gadbad hui — dobara Start dabao.';
+  } finally { genAbort = null; }
+  drawOne(i); chats.save(chat);
+}
+
+async function openActivity(i, items) {
+  const m = chat.msgs[i], a = m.act, A = ACTIONS[a.action];
+  if (A.play === 'game') return launchGame(a.action, a.deckId, { chatId: chat.id, label: a.label, msg: i });
+  const all = items || await deckItems(a.deckId);
+  if (a.action === 'make_mcq') {
+    m.quizzes = all.map((q) => ({ q: q.question, opts: q.options4 || q.options, ans: q.options4 ? q.answer4 : q.answer, why: `${q.explanation || ''} [${q.pageLabel || q.page}]` }));
+    m.quizAns = {};
+  } else if (a.action === 'flashcards') {
+    const cards = all[0]?.front ? all : all.map((q) => ({ front: q.question, back: q.back, quote: q.explanation, page: q.page, id: q.id }));
+    m.cards = { list: cards.map((c, k) => ({ ...c, id: c.id || `${a.deckId}-${k}` })), i: 0, flip: false, known: 0, again: 0 };
+  } else if (a.action === 'match_pairs') {
+    const pairs = all[0]?.left ? all : all.flatMap((q) => q.hbPairs || q.pairs.map(([l, r]) => ({ left: l, right: r, page: q.page })));
+    const use = pairs.slice(0, 8);
+    m.match = { pairs: use, right: shuffle(use.map((_, k) => k)), sel: null, done: [], wrong: 0 };
+  }
+  m.excerpts ||= a.excerpts;
+}
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function actHtml(m, i) {
+  const a = m.act, A = ACTIONS[a.action];
+  const counts = A.content === 'pairs' ? [4, 6, 10] : A.play === 'game' && A.min >= 10 ? [12, 20, 40] : [5, 10, 20];
+  const chip = (k, v, on, label = v) => `<button class="chip sm ${on ? 'on' : ''}" data-set="${i}|${k}|${v}">${label}</button>`;
+  let body = '';
+  if (a.status === 'confirm') body = `<div class="row wrap" style="gap:6px;margin:8px 0">${a.replay ? '' : counts.map((c) => chip('count', c, a.count === c)).join('')}<span style="width:8px"></span>${a.replay ? '' : ['easy', 'mixed', 'hard'].map((d) => chip('difficulty', d, a.difficulty === d, d[0].toUpperCase() + d.slice(1))).join('')}</div>
+      ${a.progress ? `<div class="small muted">${esc(a.progress)}</div>` : ''}
+      <div class="row wrap" style="gap:6px"><button class="btn-sm go" data-start="${i}">Start ▶</button><button class="btn-sm" data-change="${i}">Change topic</button></div>`;
+  else if (a.status === 'gen') body = `<div class="small" style="margin:8px 0">⏳ ${esc(a.progress || '')}</div><button class="btn-sm danger" data-cancel="${i}">Cancel</button>`;
+  else if (a.status === 'short') body = `<p class="small">Doctor, is topic me sirf <b>${a.made}</b> ban paaye — game ke liye kam se kam ${A.min} chahiye.</p><button class="btn-sm go" data-more="${i}">Add related pages</button>`;
+  else if (a.status === 'few') body = `<p class="small">Doctor, is topic me sirf <b>${a.made}</b> ban paaye — ${a.made} se khelein ya related topic add karun?</p><div class="row wrap" style="gap:6px"><button class="btn-sm go" data-playn="${i}">Play ${a.made}</button><button class="btn-sm" data-more="${i}">Add related</button></div>`;
+  else if (a.status === 'ready') body = `<div class="row wrap" style="gap:6px;margin-top:8px">${A.play === 'game' ? `<button class="btn-sm go" data-start="${i}">▶ Play again</button>` : ''}${a.action === 'match_pairs' ? `<button class="btn-sm" data-flip="${i}">🃏 Card-flip game</button>` : ''}<span class="small muted">${a.by === 'offline' ? 'made offline from your book' : a.by === 'cache' ? 'from saved deck' : ''}</span></div>`;
+  return `<div class="card hb-card hb-act"><div class="row"><span style="font-size:26px">${A.ic}</span><div style="flex:1"><b>${A.title} — ${esc(a.label)}</b><div class="small muted">${esc(a.source || '')} · ${a.made ?? a.count} ${A.content === 'pairs' ? 'pairs' : A.content === 'flashcard' ? 'cards' : 'questions'}</div></div></div>${body}</div>`;
+}
+
+function cardsHtml(m, i) {
+  const c = m.cards, card = c.list[c.i];
+  if (!card) return `<div class="card hb-card center"><b>🃏 Deck done!</b><div class="small">Know it: ${c.known} · Again: ${c.again}</div><button class="btn-sm" data-cardreset="${i}">↺ Go again</button></div>`;
+  return `<div class="card hb-card"><div class="small muted">Card ${c.i + 1} / ${c.list.length}</div>
+    <button class="hb-flash ${c.flip ? 'back' : ''}" data-cardflip="${i}">${c.flip ? `<b>${esc(card.back)}</b><div class="small muted" style="margin-top:6px">${esc(card.page || '')}</div>` : `${esc(card.front)}<div class="small muted" style="margin-top:6px">tap to flip</div>`}</button>
+    ${c.flip ? `<div class="row" style="gap:6px"><button class="btn-sm danger" data-cardgrade="${i}|again" style="flex:1">↺ Again</button><button class="btn-sm go" data-cardgrade="${i}|know" style="flex:1">✓ Know it</button></div>` : ''}</div>`;
+}
+
+function matchHtml(m, i) {
+  const g = m.match, left = g.pairs.map((p, k) => k);
+  const all = g.done.length === g.pairs.length;
+  return `<div class="card hb-card"><b>🧩 Tap a left item, then its pair</b> <span class="small muted">${g.done.length}/${g.pairs.length} · wrong ${g.wrong}</span>
+    <div class="hb-match"><div>${left.map((k) => `<button class="hb-mi ${g.done.includes(k) ? 'ok' : g.sel === k ? 'sel' : ''}" data-ml="${i}|${k}" ${g.done.includes(k) ? 'disabled' : ''}>${esc(g.pairs[k].left)}</button>`).join('')}</div>
+    <div>${g.right.map((k) => `<button class="hb-mi ${g.done.includes(k) ? 'ok' : ''}" data-mr="${i}|${k}" ${g.done.includes(k) ? 'disabled' : ''}>${esc(g.pairs[k].right)}</button>`).join('')}</div></div>
+    ${all ? `<div class="small" style="margin-top:6px">🎉 All matched, Doctor! ${g.wrong ? `${g.wrong} wrong tries.` : 'Perfect!'} ${g.pairs.map((p) => `${esc(p.left)} → ${esc(p.right)} <span class="cite">${esc(p.page || '')}</span>`).join(' · ')}</div>` : ''}</div>`;
+}
+
+function planHtml(m, i) {
+  const steps = m.plan.steps, next = steps.findIndex((s) => s.status !== 'done');
+  return `<div class="card hb-card"><b>📋 Plan</b>${steps.map((s, k) => `<div class="small" style="margin:4px 0">${s.status === 'done' ? '✅' : k === next ? '▶️' : '⬜'} ${ACTIONS[s.action]?.ic || '•'} ${ACTIONS[s.action]?.title || s.action}${s.params.topic ? ' — ' + esc(s.params.topic) : ''}${s.params.count ? ` (${s.params.count})` : ''}</div>`).join('')}
+    ${next >= 0 ? `<button class="btn-sm go" data-planstep="${i}|${next}">${next === 0 ? 'Start ▶' : 'Next step ▶'}</button>` : '<div class="small">🎉 Plan complete, Doctor!</div>'}</div>`;
+}
+
+function helpHtml() {
+  return `<div class="hb-tools">${Object.entries(EXAMPLES).map(([a, ex]) => `<button class="chip sm" data-cmd="${esc(ex)}">${ACTIONS[a].ic} ${esc(ex)}</button>`).join('')}</div>`;
+}
+
+function resultHtml(m, i) {
+  const r = m.result;
+  return `<div class="card hb-card"><b>🏁 ${esc(r.title || 'Result')}</b><div class="row" style="margin:6px 0">
+      <div class="stat"><b>${r.score}</b><span class="small">score</span></div><div class="stat"><b>${r.total ? Math.round(100 * r.correct / r.total) : 0}%</b><span class="small">accuracy</span></div>
+      <div class="stat"><b>${r.correct}/${r.total}</b><span class="small">right</span></div>${r.xp ? `<div class="stat"><b>+${r.xp}</b><span class="small">XP</span></div>` : ''}</div>
+    ${r.mistakes.length ? `<div class="small"><b>${r.mistakes.length} mistake${r.mistakes.length > 1 ? 's' : ''} to discuss</b> — tap one:</div>${r.mistakes.map((x, k) => `<button class="hb-opt" data-mistake="${i}|${k}">❌ ${esc(x.q)}</button>`).join('')}` : '<div class="small">No mistakes — excellent, Doctor! 🎉</div>'}
+    <div class="row wrap" style="gap:6px;margin-top:8px"><button class="btn-sm go" data-again="${i}">🔁 Play again</button><button class="btn-sm" data-harder="${i}">💪 Harder</button>
+      <button class="btn-sm" data-cmd="${esc(r.label)} padhao">🧑‍🏫 Teach me this topic</button><button class="btn-sm" data-next="${i}">➡ Next topic</button></div></div>`;
+}
+
+// called from msgHtml
+export function extraHtml(m, i) {
+  let h = '';
+  if (m.act) h += actHtml(m, i);
+  if (m.cards) h += cardsHtml(m, i);
+  if (m.match) h += matchHtml(m, i);
+  if (m.plan) h += planHtml(m, i);
+  if (m.help) h += helpHtml();
+  if (m.result) h += resultHtml(m, i);
+  if (m.choose) h += `<div class="hb-tools">${m.choose.options.map((o, k) => `<button class="chip sm" data-choose="${i}|${k}">${esc(o.label)}</button>`).join('')}</div>`;
+  if (m.links) h += `<div class="hb-tools">${m.links.map(([t, href]) => `<a class="btn-sm go" href="${href}">${esc(t)}</a>`).join('')}</div>`;
+  if (m.cmdChips) h += `<div class="hb-tools">${m.cmdChips.map((c) => `<button class="chip sm" data-cmd="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  return h;
+}
+
+export function wireExtra(root) {
+  const on = (sel, fn) => root.querySelectorAll(sel).forEach((b) => b.onclick = () => fn(b));
+  on('[data-cmd]', (b) => send(b.dataset.cmd));
+  on('[data-set]', (b) => { const [i, k, v] = b.dataset.set.split('|'); const a = chat.msgs[+i].act; a[k] = k === 'count' ? +v : v; drawOne(+i); });
+  on('[data-start]', (b) => { const i = +b.dataset.start, a = chat.msgs[i].act; if (a.status === 'ready') return openActivity(i); startAct(i); });
+  on('[data-cancel]', () => genAbort?.abort());
+  on('[data-change]', (b) => { const a = chat.msgs[+b.dataset.change].act; const box = $('msg'); box.value = actionPhrase(a.action, ''); box.focus(); grow(); });
+  on('[data-playn]', (b) => { const a = chat.msgs[+b.dataset.playn].act; a.okShort = true; a.count = a.made; a.status = 'confirm'; startAct(+b.dataset.playn); });
+  on('[data-more]', async (b) => {
+    const i = +b.dataset.more, a = chat.msgs[i].act;
+    const { search } = await import('./search.js');
+    const extra = (await search(a.label, { k: 16 })).map((r) => r.chunk);
+    a.excerpts = [...a.excerpts, ...extra].filter((c, k, arr) => arr.findIndex((x) => x.bookId === c.bookId && x.n === c.n && x.text === c.text) === k).slice(0, 14);
+    a.status = 'confirm'; a.fresh = true; startAct(i);
+  });
+  on('[data-flip]', (b) => { const a = chat.msgs[+b.dataset.flip].act; launchGame('match_pairs', a.deckId, { chatId: chat.id, label: a.label }); });
+  on('[data-cardflip]', (b) => { const m = chat.msgs[+b.dataset.cardflip]; m.cards.flip = !m.cards.flip; drawOne(+b.dataset.cardflip); });
+  on('[data-cardgrade]', (b) => {
+    const [i, g] = b.dataset.cardgrade.split('|'), m = chat.msgs[+i], c = m.cards, card = c.list[c.i];
+    let st = {}; try { st = JSON.parse(localStorage.getItem('medquest.hbcards') || '{}'); } catch { /* none */ }
+    st[card.id] = review(st[card.id], g === 'know' ? Grade.Good : Grade.Again);
+    try { localStorage.setItem('medquest.hbcards', JSON.stringify(st)); } catch { /* full */ }
+    if (g === 'know') { c.known++; store.bonusXp(2); } else { c.again++; c.list.push(card); }
+    c.i++; c.flip = false; drawOne(+i); chats.save(chat);
+  });
+  on('[data-cardreset]', (b) => { const c = chat.msgs[+b.dataset.cardreset].cards; c.i = 0; c.known = c.again = 0; c.list = c.list.filter((x, k, a) => a.findIndex((y) => y.id === x.id) === k); drawOne(+b.dataset.cardreset); });
+  on('[data-ml]', (b) => { const [i, k] = b.dataset.ml.split('|').map(Number); chat.msgs[i].match.sel = k; drawOne(i); });
+  on('[data-mr]', (b) => {
+    const [i, k] = b.dataset.mr.split('|').map(Number), g = chat.msgs[i].match;
+    if (g.sel == null) return;
+    const ok = g.sel === k;
+    g.sel = null;
+    if (ok) { g.done.push(k); if (g.done.length === g.pairs.length) store.bonusXp(10); drawOne(i); }
+    else { g.wrong++; b.classList.add('shake'); setTimeout(() => drawOne(i), 350); }
+    chats.save(chat);
+  });
+  on('[data-planstep]', (b) => {
+    const [i, k] = b.dataset.planstep.split('|').map(Number), m = chat.msgs[i], st = m.plan.steps[k];
+    st.status = 'done'; chats.save(chat);
+    send(actionPhrase(st.action, st.params.topic || '') + (st.params.count ? `, ${st.params.count} sawal` : ''), { cmd: st });
+  });
+  on('[data-choose]', (b) => {
+    const [i, k] = b.dataset.choose.split('|').map(Number), m = chat.msgs[i], o = m.choose.options[k];
+    send(actionPhrase(m.choose.action, o.any ? m.choose.params.topic || o.topic : o.topic), { cmd: { action: m.choose.action, params: { ...m.choose.params, topic: o.topic, anyMatch: true } } });
+  });
+  on('[data-mistake]', (b) => { const [i, k] = b.dataset.mistake.split('|').map(Number), x = chat.msgs[i].result.mistakes[k]; send(`Explain my mistake: "${x.q}" — I chose "${x.mine || 'nothing'}", correct is "${x.right}".`, { query: `${x.q} ${x.right}`, noCmd: true }); });
+  on('[data-again]', (b) => { const r = chat.msgs[+b.dataset.again].result; launchGame(r.action, r.deckId, { chatId: chat.id, label: r.label }); });
+  on('[data-harder]', (b) => { const r = chat.msgs[+b.dataset.harder].result; send(`${actionPhrase(r.action, r.label)} hard level`, { cmd: { action: r.action, params: { topic: r.label, difficulty: 'hard', anyMatch: true } } }); });
+  on('[data-next]', async (b) => {
+    const r = chat.msgs[+b.dataset.next].result, books = await readyBooks();
+    const heads = books.flatMap((x) => (x.headings || []).filter((h) => h.l <= 2 && h.t.length > 4));
+    const at = heads.findIndex((h) => h.t.toLowerCase().includes(String(r.label).toLowerCase().split(' ')[0]));
+    const nx = heads[(at + 1) % heads.length] || heads[0];
+    if (nx) send(actionPhrase(r.action, nx.t), { cmd: { action: r.action, params: { topic: nx.t, anyMatch: true } } });
+  });
+}
+
+// game result → back into the chat
+export async function resultIntoChat(chatId) {
+  let r = null; try { r = JSON.parse(sessionStorage.getItem('hb.lastResult') || 'null'); sessionStorage.removeItem('hb.lastResult'); } catch { /* none */ }
+  chat = (await chats.get(chatId)) || newChat();
+  if (r) {
+    const hing = true;
+    chat.msgs.push({ role: 'bot', local: true, result: r, text: r.total && r.correct / r.total >= 0.8 ? (hing ? `Shabaash, Doctor! ${r.label} pe badhiya khele. 🎉` : `Well played, Doctor! 🎉`) : (hing ? `Achha prayas, Doctor. Chalo galtiyon se seekhte hain — har galti ek naya pearl hai.` : `Good effort, Doctor. Let's learn from the mistakes.`) });
+    await chats.save(chat);
+  }
+  return chatScreen();
+}
+
+// ================= parser test screen (#/ask/tests) =================
+async function testsScreen() {
+  const { runParserTests } = await import('./actions.js');
+  const r = runParserTests(), ok = r.filter((x) => x.ok).length;
+  render(`<h1>🧪 Command tests</h1><div class="card"><b>${ok}/${r.length}</b> correct (${Math.round(100 * ok / r.length)}%) — target ≥ 95%</div>
+    <table class="lb"><thead><tr><th>Command</th><th>Picked</th></tr></thead><tbody>
+    ${r.map((x) => `<tr class="${x.ok ? '' : 'me'}"><td class="small">${x.ok ? '✅' : '❌'} ${esc(x.text)}</td><td class="small"><b>${esc(x.got?.action || 'answer (no action)')}</b><br><span class="muted">${esc(JSON.stringify(x.got?.params || {}))}</span></td></tr>`).join('')}
+    </tbody></table>`);
 }

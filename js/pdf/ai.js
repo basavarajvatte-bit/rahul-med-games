@@ -60,6 +60,19 @@ export const PROVIDERS = {
   }
 };
 
+// Asks Gemini to pick one tool (function calling). Returns { name, args } or null.
+export async function pickTool(prompt, decls, { signal } = {}) {
+  const cfg = aiConfig.get(), key = aiKey.get();
+  if (!key || cfg.provider !== 'gemini') return null;
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.model)}:generateContent`, {
+    method: 'POST', signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], tools: [{ functionDeclarations: decls }], toolConfig: { functionCallingConfig: { mode: 'AUTO' } }, generationConfig: { temperature: 0 } })
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  return (data.candidates?.[0]?.content?.parts || []).find((p) => p.functionCall)?.functionCall || null;
+}
+
 // Streaming chat reply with plain-language errors: err.kind = 'nokey' | 'key' | 'limit' | 'offline' | 'server' | 'stopped'
 export async function streamAI(prompt, { signal, onText } = {}) {
   const cfg = aiConfig.get(), p = PROVIDERS[cfg.provider], key = aiKey.get();

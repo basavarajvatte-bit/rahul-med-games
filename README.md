@@ -152,3 +152,9 @@ Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.
 - "page 25 pe kya likha hai" shows the exact stored page text (never AI-rewritten).
 - Modes: Ask, Teach me, Viva, Ward Round, Page talk, Quick answer. Also: quiz cards, "Make a game" (8 MCQs → Medi Runner / Answer Shooter), voice in/out, saved chats with search.
 - Without a key, or when offline, it shows matching book lines instead of an AI answer.
+
+## 🗣 Harrison Commands ("say it → Harrison does it")
+- In the Harrison chat, type or speak things like "Dengue pe runner game chalao", "Poisoning ke antidote ka match the pair banao", "Page 25 se 30 tak 15 MCQ do", "Is page ke flashcards", "Heart failure padhao, phir 10 MCQ, phir runner".
+- `js/hb/actions.js` = Action Registry + offline Hinglish/English parser (+ Gemini function calling when the parser is unsure). `js/hb/actrun.js` = topic resolution (topic / pages / table / this page / this chapter / just read / random), generation (saved deck → AI → offline from tables and sentences), validation, decks, launching.
+- Prompts: `prompts/harrison_agent.txt`, `prompts/actions/*.txt`. Type "/" in the chat for the command menu, ❓ for help. Parser test screen: `#/ask/tests`.
+- Games open full screen and show "🩺 Back to Harrison" on the result screen, which posts a result card with mistakes to discuss.

@@ -1,6 +1,10 @@
 // Shared result screen: big score, stats, buttons, then answers with explanations.
 import { render, esc } from './app.js';
 
+function hbReturn() {
+  try { const r = JSON.parse(sessionStorage.getItem('hb.return') || 'null'); return r && Date.now() - r.t < 3 * 3600e3 ? r : null; } catch { return null; }
+}
+
 export function showResult({ title, score, isBest, best, stats, extraHtml = '', log, pickHash, pickLabel = '📚 Change topic', rewards, topHtml = '' }) {
   render(`
     <div class="card center">
@@ -11,7 +15,8 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
     </div>
     ${topHtml}
     ${rewards ? rewardsHtml(rewards) : ''}
-    <button class="btn" id="again">🔁 Play again</button>
+    ${hbReturn() ? '<button class="btn" id="hbBack">🩺 Back to Harrison</button>' : ''}
+    <button class="btn ${hbReturn() ? 'secondary' : ''}" id="again">🔁 Play again</button>
     <a class="btn secondary" href="${pickHash}">${pickLabel}</a>
     <a class="btn ghost" href="#/home">🏠 Home</a>
     ${log.some((x) => !x.ok && x.q?.options) ? '<button class="btn secondary" id="discuss">🩺 Discuss my mistakes with Harrison</button>' : ''}
@@ -27,6 +32,15 @@ export function showResult({ title, score, isBest, best, stats, extraHtml = '', 
         <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)}</div>
       </div>`).join('')}
   `);
+  const back = document.getElementById('hbBack');
+  if (back) back.onclick = () => {
+    const ret = hbReturn();
+    const wrong = log.filter((x) => !x.ok && x.q?.options?.length);
+    const res = { title, score, correct: log.filter((x) => x.ok).length, total: log.length, xp: rewards?.xp || 0, label: ret.label, action: ret.action, deckId: ret.deckId,
+      mistakes: wrong.slice(0, 3).map((x) => ({ q: x.q.question, right: x.q.options[x.q.answer], mine: x.picked == null ? (x.typed || '') : x.q.options[x.picked] })) };
+    try { sessionStorage.setItem('hb.lastResult', JSON.stringify(res)); sessionStorage.removeItem('hb.return'); } catch { /* blocked */ }
+    location.hash = `#/ask/c/${ret.chatId}/result`;
+  };
   const d = document.getElementById('discuss');
   if (d) d.onclick = () => {
     const m = log.filter((x) => !x.ok && x.q?.options).slice(0, 5).map((x) => ({ q: x.q.question, right: x.q.options[x.q.answer], mine: x.picked == null ? (x.typed || '') : x.q.options[x.picked] }));
