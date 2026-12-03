@@ -7,7 +7,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 
 ## Phase status
 - [x] Phase 1 – Setup, PWA, Home screen, JSON content system, **Quiz Blitz**
-- [x] Extra – **Medi Runner** (2-minute runner with questions, retry of missed questions, pause, local high scores)
+- [x] Extra – **Medi Runner** (endless runner: +4 right, −4 wrong, stop any time; retry of missed questions, pause, local high scores)
 - [x] Extra – **Answer Shooter** (shoot the balloon with the right answer; endless, moving targets, golden streak bonus)
 - [x] Phase 2 – XP / levels / streak / badges, Revise queue (spaced repetition), stats & weak topics
 - [x] Extra – **PDF → Questions** (offline or Gemini AI, Review screen, decks, export/import)
