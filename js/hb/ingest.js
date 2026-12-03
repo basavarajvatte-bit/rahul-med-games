@@ -21,8 +21,11 @@ function analyze(page) {
     } catch { worker = false; return Promise.resolve(analyzePage(page)); }
   }
   const id = ++seq;
-  return new Promise((res, rej) => { waiting.set(id, { res, rej }); worker.postMessage({ id, page }); })
-    .catch(() => analyzePage(page));
+  return new Promise((res, rej) => {
+    waiting.set(id, { res, rej });
+    setTimeout(() => { if (waiting.delete(id)) { worker.terminate?.(); worker = false; rej(new Error('worker timeout')); } }, 20000);
+    worker.postMessage({ id, page });
+  }).catch(() => analyzePage(page));
 }
 
 // ---------- adding books ----------
@@ -74,7 +77,7 @@ export async function addBooks(files) {
     const g = guessNumbers(file.name, outline);
     const book = old ? { ...old, fileMissing: false, storedIn: where } : {
       id, file: file.name, size: file.size, pages, storedIn: where, created: new Date().toISOString(), status: 'queued',
-      title: (meta?.info?.Title && meta.info.Title.length > 3 && !/^(untitled|anonymous|microsoft word)/i.test(meta.info.Title) ? meta.info.Title : file.name.replace(/\.pdf$/i, '')).slice(0, 120),
+      title: (meta?.info?.Title && meta.info.Title.length > 3 && !/^(untitled|anonymous|microsoft word)/i.test(meta.info.Title) && /\s/.test(meta.info.Title.trim()) && !/^[0-9a-f-]{16,}$/i.test(meta.info.Title.trim()) ? meta.info.Title : file.name.replace(/\.pdf$/i, '')).slice(0, 120),
       part: g.part, chapter: g.chapter, outline, offset: null, offsetSource: null
     };
     await hdb.put('books', book);
@@ -109,11 +112,20 @@ export const runner = {
   }
 };
 
+let step = '';
 async function indexBook(job) {
+  try { return await indexBookSteps(job); }
+  catch (e) { throw new Error(`${step}: ${e?.message || e}`); }
+}
+
+async function indexBookSteps(job) {
+  step = 'starting';
   const book = await hdb.get('books', job.id);
   if (!book) { await hdb.del('jobs', job.id); return; }
+  step = 'reading the saved PDF';
   const file = await readBookFile(book.id);
-  if (!file) { book.fileMissing = true; book.status = 'paused'; await hdb.put('books', book); await hdb.del('jobs', job.id); return; }
+  if (!file) { book.fileMissing = true; book.status = 'paused'; await hdb.put('books', book); throw new Error('the saved copy of this PDF could not be read. Delete this book part and add the PDF again.'); }
+  step = 'opening the PDF';
   const doc = await openPdf(file);
   book.status = 'indexing'; await hdb.put('books', book);
   Object.assign(runner.state, { bookId: book.id, total: doc.numPages, n: job.next - 1 });
@@ -125,10 +137,12 @@ async function indexBook(job) {
       const t0 = performance.now();
       const have = await hdb.page(book.id, n);
       if (!have?.hash) {                                            // never re-read a page that is already done
+        step = `reading page ${n}`;
         const page = await doc.getPage(n);
         const vp = page.getViewport({ scale: 1 });
         const tc = await page.getTextContent();
         const items = tc.items.filter((i) => 'str' in i).map((i) => ({ str: i.str, transform: i.transform, width: i.width, height: i.height, fontName: i.fontName }));
+        step = `arranging page ${n}`;
         let res = await analyze({ items, vt: vp.transform, width: vp.width, height: vp.height });
         let ocr = false, needsOcr = false;
         if (res.chars < 25) {                                          // scanned page: try OCR (needs internet the first time)
@@ -136,6 +150,7 @@ async function indexBook(job) {
           catch { needsOcr = true; runner.state.ocrWarn = true; }
         }
         page.cleanup();
+        step = `saving page ${n}`;
         await hdb.put('pages', { key: `${book.id}:${n}`, bookId: book.id, n, ...res, clean_text: cleanText(res.blocks, () => false), ocr, needsOcr, hash: hash(res.raw_text) });
       }
       job.next = n + 1;
@@ -145,6 +160,7 @@ async function indexBook(job) {
       runner.emit();
     }
   } finally { await closePdf(doc); await stopOcr().catch(() => {}); }
+  step = 'finishing the book';
   await finalizeBook(book.id);
   await hdb.del('jobs', book.id);
 }

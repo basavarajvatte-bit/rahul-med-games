@@ -10,20 +10,36 @@ async function opfsDir() {
   catch { return null; }
 }
 
-// returns 'opfs' or 'idb'
+function writeInWorker(name, file) {
+  return new Promise((resolve) => {
+    let w;
+    try { w = new Worker(new URL('./opfs-writer.js', import.meta.url)); } catch { return resolve(false); }
+    const t = setTimeout(() => { w.terminate(); resolve(false); }, 10 * 60 * 1000);
+    w.onmessage = (e) => { clearTimeout(t); w.terminate(); resolve(!!e.data.ok); };
+    w.onerror = () => { clearTimeout(t); w.terminate(); resolve(false); };
+    w.postMessage({ name, file });
+  });
+}
+
+// returns 'opfs' or 'idb'. Checks that the saved copy has the full size.
 export async function saveBookFile(bookId, file) {
+  const name = `${bookId}.pdf`;
   const dir = await opfsDir();
   if (dir) {
     try {
-      const fh = await dir.getFileHandle(`${bookId}.pdf`, { create: true });
-      if (fh.createWritable) {
+      const fh = await dir.getFileHandle(name, { create: true });
+      if (fh.createWritable) {                                   // Chrome / Android
         const w = await fh.createWritable();
         await w.write(file); await w.close();
-        return 'opfs';
+        if ((await fh.getFile()).size === file.size) return 'opfs';
       }
-    } catch { /* fall back below */ }
+    } catch { /* try the worker way */ }
+    if (await writeInWorker(name, file)) return 'opfs';          // Safari / iPad
+    try { await dir.removeEntry(name); } catch { /* nothing saved */ }
   }
-  await hdb.put('blobs', { id: bookId, blob: file });
+  // last choice: a copy of the bytes inside IndexedDB (a fresh Blob, not the picked File, which Safari may lose)
+  const blob = new Blob([await file.arrayBuffer()], { type: 'application/pdf' });
+  await hdb.put('blobs', { id: bookId, blob, size: file.size });
   return 'idb';
 }
 
@@ -33,7 +49,9 @@ export async function readBookFile(bookId) {
     try { const fh = await dir.getFileHandle(`${bookId}.pdf`); const f = await fh.getFile(); if (f.size) return f; } catch { /* not in OPFS */ }
   }
   const rec = await hdb.get('blobs', bookId);
-  return rec?.blob || null;
+  if (!rec?.blob) return null;
+  try { await rec.blob.slice(0, 8).arrayBuffer(); return rec.blob; }   // make sure the browser can still read it
+  catch { return null; }
 }
 
 export async function deleteBookFile(bookId) {

@@ -64,12 +64,13 @@ async function libraryScreen(msg = '') {
   };
   const drawJob = (s) => {
     const el = $('job'); if (!el) return;
-    if (!s.running && !jobs.length) { el.innerHTML = s.error ? `<div class="card review no">⚠️ ${esc(s.error)}</div>` : ''; return; }
+    if (!s.running && !jobs.length) { el.innerHTML = s.error ? `<div class="card review no">⚠️ Stopped while ${esc(s.error)}</div>` : ''; return; }
     const book = books.find((b) => b.id === s.bookId);
     const left = s.total && s.msPerPage ? (s.total - s.n) * s.msPerPage : 0;
     el.innerHTML = `<div class="card"><b>📖 Reading ${esc(book?.title || 'book')}</b>
       <div class="bar" style="height:12px;margin:8px 0"><i style="width:${pct(s.n, s.total)}%"></i></div>
       <div class="small">Page <b>${s.n}</b> of ${s.total || '…'}${left ? ` · about ${fmtTime(left)} left` : ''}${s.paused ? ' · <b>paused</b>' : ''}</div>
+      ${s.error ? `<div class="card review no small" style="margin-top:8px">⚠️ Stopped while ${esc(s.error)}</div>` : ''}
       ${s.ocrWarn ? '<div class="small" style="color:var(--warn)">Some pages are scans; reading them needs internet once. They are marked "needs OCR".</div>' : ''}
       <div class="row" style="margin-top:8px">${s.running && !s.paused ? '<button class="btn-sm" id="pause">⏸ Pause</button>' : '<button class="btn-sm go" id="resume">▶ Resume</button>'}</div>
       ${isIpad() ? '<p class="small muted">Tip: keep this screen open and close other tabs.</p>' : ''}</div>`;
