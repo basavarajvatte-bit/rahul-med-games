@@ -117,9 +117,9 @@ const pageNum = (lab, ex) => { const m = String(lab || '').match(/(\d+)/); retur
 const labelFor = (num, ex) => { const c = ex.find((x) => (x.printed || x.n) === num) || ex[0]; return c ? pageLabel(c) : ''; };
 
 // Makes `count` items of a content type from the excerpts. onProgress(text). Returns { items, by: 'cache'|'ai'|'offline', deckId }
-export async function generate({ action, excerpts, count, difficulty = 'mixed', label, signal, onProgress = () => {} }) {
+export async function generate({ action, excerpts, count, difficulty = 'mixed', label, signal, noCache = false, onProgress = () => {} }) {
   const type = typeOf(action);
-  const cached = await findDeck({ action, label });
+  const cached = noCache ? null : await findDeck({ action, label });
   if (cached) {
     const items = await deckItems(cached.id);
     const n = type === 'pairs' ? items.reduce((a, q) => a + (q.pairs?.length || 0), 0) : items.length;
@@ -276,15 +276,30 @@ export async function saveDeck({ action, label, source, items, difficulty }) {
     }
   } else if (type === 'flashcard') qs = items.map((c) => ({ type: 'flashcard', question: c.front, back: c.back, options: [], answer: -1, explanation: c.quote, page: c.page }));
   else qs = items.map((q) => ({ ...q, page: q.pageLabel || q.page }));
+  // the same items go into the Harrison Question Bank (games read only from there)
+  try {
+    const { addItems, saveSet } = await import('./qbank.js');
+    const ex = items._excerpts || [];
+    const where = (lab) => ex.find((c) => pageLabel(c) === lab) || ex[0] || {};
+    const rows = type === 'pairs'
+      ? qs.filter((q) => q.hbPairs?.length >= 4).map((q) => { const c = where(q.hbPairs[0].page); return { format: 'pairs', pairs: q.hbPairs.map((p) => ({ left: p.left, right: p.right })), source_sentence: q.hbPairs.map((p) => p.quote).join(' / '), bookId: c.bookId, n: c.n, heading: c.heading }; })
+      : type === 'flashcard' ? []
+      : qs.map((q) => { const c = where(q.pageLabel || q.page); const o = q.options || []; return q.type === 'truefalse' ? { format: 'truefalse', statement: q.question, truth: q.answer === 0, answer: q.answer === 0 ? 'True' : 'False', source_sentence: q.source_quote, explanation: q.explanation, bookId: c.bookId, n: c.n, heading: c.heading }
+        : { format: q.type === 'fillgap' ? 'fillgap' : 'options3', question: q.question, options3: o, options4: q.options4 || null, answer: o[q.answer], source_sentence: q.source_quote, explanation: q.explanation, bookId: c.bookId, n: c.n, heading: c.heading }; });
+    const added = rows.filter((r) => r.bookId).length ? await addItems(rows.filter((r) => r.bookId)) : [];
+    deck.hb.setKey = saveSet(added.map((r) => r.id));
+  } catch { /* bank unavailable */ }
   await idb.put('decks', deck);
   await idb.put('questions', qs.map((q) => ({ ...q, id: uid('hq-'), deckId: deck.id, status: 'approved', subject: 'medicine', topic: label.slice(0, 40), tags: ['harrison'], verified: false })));
   return deck;
 }
 
 // open a full-screen game; the result screen offers "Back to Harrison"
-export function launchGame(action, deckId, ret) {
+export async function launchGame(action, deckId, ret) {
   try { sessionStorage.setItem('hb.return', JSON.stringify({ ...ret, action, deckId, t: Date.now() })); } catch { /* blocked */ }
-  location.hash = `#/play/${ACTIONS[action].game}/deck:${deckId}/all`;
+  let setKey = null;
+  try { setKey = (await idb.all('decks')).find((d) => d.id === deckId)?.hb?.setKey; } catch { /* none */ }
+  location.hash = setKey ? `#/play/${ACTIONS[action].game}/hb:ids:${setKey}/all` : `#/play/${ACTIONS[action].game}/deck:${deckId}/all`;
 }
 
 export const whyMissing = (r, hing = true) => ({

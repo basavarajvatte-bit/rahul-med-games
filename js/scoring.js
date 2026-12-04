@@ -12,6 +12,7 @@ export function saveSession({ game, score, log, board = true, bestStreak = 0, ch
   const acc = total ? Math.round((correct / total) * 100) : 0;
   const prevBest = store.get().best[game];
   const rewards = store.recordRound({ game, score, items: log, bestStreak });
+  import('./hb/qbank.js').then((m) => { for (const l of log) if (l.q?.hb) m.recordAnswer(l.q.id, l.ok); }).catch(() => {});   // per-question stats for the Harrison bank
   const rank = !board || total === 0 ? 0 : store.addScore(game, { score, acc, date: new Date().toLocaleDateString('en-IN') });
   if (board) submitScore({ game, score, acc, total, challenge });   // online leaderboard (if joined; queued when offline)
   const missed = new Map();                 // each missed question once (its last wrong attempt)

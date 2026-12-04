@@ -570,7 +570,7 @@ async function startAct(i) {
     a.made = n;
     if (n < A.min) { a.status = 'short'; drawOne(i); return chats.save(chat); }
     if (n < a.count && !a.okShort) { a.status = 'few'; a.items = items; drawOne(i); return chats.save(chat); }
-    if (!deckId) { const d = await saveDeck({ action: a.action, label: a.label, source: a.source, items, difficulty: a.difficulty }); deckId = d.id; a.deckName = d.name; }
+    if (!deckId) { items._excerpts = a.excerpts; const d = await saveDeck({ action: a.action, label: a.label, source: a.source, items, difficulty: a.difficulty }); deckId = d.id; a.deckName = d.name; }
     a.deckId = deckId; a.status = 'ready';
     await openActivity(i, items);
   } catch (e) {

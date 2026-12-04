@@ -1,6 +1,7 @@
 // Loads the JSON content system: data/index.json lists subjects -> topics -> file.
 // Admin changes made on this device (js/admin/data.js) are merged in: edits, verified flags, flags, added questions.
 import { admin, applyChanges } from './admin/data.js';
+import { store } from './store.js';
 
 let baseIndex = null;
 const topicCache = new Map();
@@ -41,13 +42,17 @@ export async function getTopic(subjectId, topicId, { includeFlagged = false } = 
     base = topicCache.get(topic.file);
   }
   const added = admin.get().added.filter((q) => q.subjectId === subjectId && q.topicId === topicId);
-  const list = [...base, ...added].map(applyChanges);
+  const list = [...base, ...added].map(applyChanges).map((q) => ({ ...q, source: 'sample' }));
   return includeFlagged ? list : list.filter((q) => !q.flagged);      // flagged-wrong questions never reach games
 }
 
 // subjectId may be 'all', 'deck:all' (all PDF decks) or 'deck:<id>'; topicId may be 'all'.
 // 'all' = built-in questions + approved questions from the student's PDF decks.
+// Harrison-only rule: unless Settings → "Show non-Harrison questions" is ON, every game gets ONLY Harrison Question Bank items.
 export async function getQuestions({ subject = 'all', topic = 'all', type = 'mcq' } = {}) {
+  const qb = await import('./hb/qbank.js');
+  if (subject.startsWith('hb:')) return qb.selectItems(subject, type);
+  if (!store.setting('showSample')) return subject.startsWith('deck:') ? [] : qb.selectItems('hb:all', type);
   if (subject.startsWith('deck:')) return deckQuestions(subject.slice(5), type);
   const extra = subject === 'all' && topic === 'all' ? await deckQuestions('all', type) : [];
   return [...await getBuiltIn({ subject, topic, type }), ...extra];

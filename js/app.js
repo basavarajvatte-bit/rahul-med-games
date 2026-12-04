@@ -18,6 +18,7 @@ import { bossScreen, bossOfWeek, weekKey } from './games/boss.js';
 import { dailyScreen, todayIST } from './games/daily.js';
 import { adminScreen } from './admin/screens.js';
 import { hbScreen } from './hb/screens.js';
+import { hbPicker, hbEmptyState } from './hb/picker.js';
 import { askScreen, listen, speechOk } from './hb/chatui.js';
 import { onlineScreen, profileScreen, challengeScreen, flush } from './online.js';
 
@@ -59,6 +60,7 @@ async function route() {
   const tab = { home: 'home', hb: 'hb', ask: 'ask', games: 'games', pick: 'games', boss: 'games', daily: 'games', stats: 'stats', revise: 'stats', online: 'stats' }[page];
   document.querySelectorAll('#bottomnav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
   document.body.classList.toggle('playing', page === 'play');
+  if (page !== 'home') { document.getElementById('tour')?.remove(); document.querySelectorAll('#bottomnav a.pulse').forEach((a) => a.classList.remove('pulse')); }
   try {
     if (page === 'games') return gamesScreen();
     if (page === 'pick') return pickScreen(...args);
@@ -166,6 +168,7 @@ function gamesScreen() {
 async function pickScreen(gameId, subjectId) {
   const game = GAMES.find((g) => g.id === gameId && g.ready);
   if (!game) return go('#/games');
+  if (!store.setting('showSample')) return hbPicker(game);
   const idx = await getIndex();
   if (!subjectId) {
     const ready = idx.subjects.filter((s) => s.topics.some((t) => hasType(t, game)));
@@ -200,6 +203,14 @@ const hasType = (t, game) => !t.types ? true : (game.qtype || 'mcq') === 'mcq' ?
 async function playScreen(gameId, subjectId = 'all', topicId = 'all', extra = '') {
   const game = GAMES.find((g) => g.id === gameId && g.ready);
   if (!game) return go('#/games');
+  if (subjectId.startsWith('hb:') || !store.setting('showSample')) {
+    const sel = subjectId.startsWith('hb:') ? subjectId : 'hb:all';
+    const empty = await hbEmptyState(game, sel);
+    if (empty) return;
+    const label = `${game.name} · Harrison${topicId !== 'all' ? ' – ' + topicId : ''}`;
+    store.setLastGame({ game: gameId, subject: sel, topic: topicId, label });
+    return game.start({ subject: sel, topic: topicId, label: (await import('./hb/picker.js')).selLabel(game, sel, topicId), extra });
+  }
   const idx = await getIndex();
   const subject = idx.subjects.find((s) => s.id === subjectId);
   const topic = subject?.topics.find((t) => t.id === topicId);
@@ -218,6 +229,8 @@ function settingsScreen() {
     ${sw('theme', '🌙 Dark mode', s.theme === 'dark')}
     ${sw('sound', '🔊 Sound effects', s.sound)}
     ${sw('vibration', '📳 Vibration (Android)', s.vibration)}
+    ${sw('showSample', '📚 Show non-Harrison questions (sample + other PDFs)', s.showSample)}
+    <p class="muted small">OFF = every game uses only questions made from your Harrison book.</p>
     <p class="muted small">Your progress is saved only on this device.</p>
     <h2>🤖 AI key (Harrison chat + PDF questions)</h2>
     <div class="card form">

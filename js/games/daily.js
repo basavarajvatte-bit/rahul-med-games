@@ -42,9 +42,15 @@ export async function dailyScreen() {
   const date = todayIST(), rec = (store.get().daily || {})[date];
   if (rec) return doneView(date, rec);
   const set = await dailySet(date);
+  if (set.length < 5) {
+    render(`<div class="card center"><div style="font-size:48px">📅</div><h1>Daily Challenge</h1>
+      <p>Daily Challenge ab sirf aapki Harrison book ke sawalon se banta hai. Abhi kam se kam 5 sawal chahiye.</p>
+      <a class="btn" href="#/pick/quizblitz">⚙ Prepare a chapter</a></div>`);
+    return;
+  }
   render(`<div class="card center"><div style="font-size:48px">📅</div><h1>Daily Challenge</h1>
       <p class="muted">${prettyDate(date)}</p>
-      <p><b>${set.length} mixed questions</b> — the same for every MedQuest player today.<br>One try per day. Share your score on WhatsApp!</p>
+      <p><b>${set.length} mixed questions</b> from your Harrison chapters.<br>One try per day. Share your score on WhatsApp!</p>
       <button class="btn" id="go">▶ Start today's challenge</button></div>
     ${recentHtml()}`);
   document.getElementById('go').onclick = () => run(date, set);

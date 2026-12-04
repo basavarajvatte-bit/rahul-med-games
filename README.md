@@ -158,3 +158,9 @@ Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.
 - `js/hb/actions.js` = Action Registry + offline Hinglish/English parser (+ Gemini function calling when the parser is unsure). `js/hb/actrun.js` = topic resolution (topic / pages / table / this page / this chapter / just read / random), generation (saved deck → AI → offline from tables and sentences), validation, decks, launching.
 - Prompts: `prompts/harrison_agent.txt`, `prompts/actions/*.txt`. Type "/" in the chat for the command menu, ❓ for help. Parser test screen: `#/ask/tests`.
 - Games open full screen and show "🩺 Back to Harrison" on the result screen, which posts a result card with mistakes to discuss.
+
+## 📗 Harrison Question Bank (Phase Q1)
+- Rule: every game gets questions ONLY from the Harrison Question Bank (IndexedDB store `qbank` on the device; never committed). The 154 built-in sample questions are tagged `source: "sample"` and hidden unless Settings → "Show non-Harrison questions" is ON (default OFF).
+- Every bank item carries chapter no/title, heading path, printed page (attached by code from the page metadata) and the exact source sentence.
+- Before each game: Harrison picker (chapters from the Book Map with "N questions ready / Not prepared", topic search, page range, "Jo maine padha", "Meri galtiyan", "Mixed"). No questions → "Prepare now" / "Upload".
+- "⚙ Prepare" makes a chapter's questions in batches of 3 pages (AI or offline), with code quality checks (no "according to the text", no all/none of the above, no near-duplicates) and a rejection log. Phase Q2 adds facts → questions → AI judge.
