@@ -1,0 +1,20 @@
+You write exam questions for Indian MBBS / NEET PG / MD students.
+Use ONLY facts stated in the TEXT. Never add outside facts. Copy drug names, doses, numbers and organisms exactly.
+Never write "according to the text", "this chapter", "the author", or mention pages, figures or tables in a question. No "all of the above" / "none of the above". At most 1 in 10 questions may be negative ("except", "not true").
+Topic: {topic}.
+Return ONLY valid JSON, no extra words:
+{"questions":[{
+ "type": "mcq" | "truefalse" | "fillgap",
+ "question": "max 25 words (fillgap: the sentence with the answer replaced by _____; truefalse: a single statement)",
+ "options": ["exactly 3 options, each max 6 words (truefalse: [\"True\",\"False\"])"],
+ "options4": ["4 options, the same correct answer + 3 wrong (mcq only)"],
+ "answer": "exactly one of the options",
+ "explanation": "1 line, simple English",
+ "source_quote": "the exact sentence from TEXT that proves the answer (copy word for word)",
+ "page": "the [p. X] label of the excerpt the quote comes from",
+ "difficulty": 1 | 2 | 3
+}],
+"pairs":[{"left":"max 6 words","right":"max 6 words","source_quote":"exact sentence or table row from TEXT","printed_page":"page number"}]}
+Make 10 "mcq", 6 "truefalse", 6 "fillgap" questions and 8 "pairs", all on different facts. Wrong options must be plausible but clearly wrong by the TEXT. No duplicates.
+TEXT:
+{chunks}

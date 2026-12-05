@@ -164,3 +164,6 @@ Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.
 - Every bank item carries chapter no/title, heading path, printed page (attached by code from the page metadata) and the exact source sentence.
 - Before each game: Harrison picker (chapters from the Book Map with "N questions ready / Not prepared", topic search, page range, "Jo maine padha", "Meri galtiyan", "Mixed"). No questions → "Prepare now" / "Upload".
 - "⚙ Prepare" makes a chapter's questions in batches of 3 pages (AI or offline), with code quality checks (no "according to the text", no all/none of the above, no near-duplicates) and a rejection log. Phase Q2 adds facts → questions → AI judge.
+
+## Auto-prepare (no Prepare buttons)
+After a PDF is read, `js/hb/autoprep.js` makes questions for every chapter by itself, one chapter and one 3-page batch at a time (one AI call per batch, or the offline generator when there is no key / the free limit is hit). It pauses while a game is running, waits out Gemini limits (20 min → 1 h → 3 h → 6 h), resumes after a restart from the saved batch, and upgrades offline-only chapters when a key is added. It only works while the app is open. Games start at once: Harrison questions first, built-in samples top up while the bank is still small.

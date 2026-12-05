@@ -19,6 +19,7 @@ import { dailyScreen, todayIST } from './games/daily.js';
 import { adminScreen } from './admin/screens.js';
 import { hbScreen } from './hb/screens.js';
 import { hbPicker, hbEmptyState } from './hb/picker.js';
+import { autoprep } from './hb/autoprep.js';
 import { askScreen, listen, speechOk } from './hb/chatui.js';
 import { onlineScreen, profileScreen, challengeScreen, flush } from './online.js';
 
@@ -51,6 +52,7 @@ export function onLeave(fn) { cleanup = fn; }
 applyTheme();
 window.addEventListener('hashchange', route);
 route();
+autoprep.startAutoPrep();
 
 async function route() {
   if (cleanup) { cleanup(); cleanup = null; }
@@ -110,7 +112,10 @@ function homeScreen() {
         <div class="stat"><b>${acc}%</b><span class="small">accuracy</span></div>
       </div>
     </div>
-    ${last ? `<a class="btn" href="#/play/${last.game}/${last.subject}/${last.topic}">▶ Continue: ${esc(last.label)}</a>` : `<a class="btn" href="#/pick/quizblitz">▶ Start Quiz Blitz</a>`}
+    <div class="card hb-prepbar" id="homePill"><div class="small" id="hpLine"></div><div class="row" style="margin-top:6px"><span class="small muted" id="hpReady" style="flex:1"></span><button class="btn-sm" id="hpToggle"></button></div></div>
+    <a class="btn" href="#/play/medirunner/hb:all/all" style="font-size:20px;padding:16px">▶ Quick Play</a>
+    ${last ? `<a class="btn secondary" href="#/play/${last.game}/${last.subject}/${last.topic}">↩ Continue: ${esc(last.label)}</a>` : ''}
+    ${(() => { const ipad = /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1, app = matchMedia('(display-mode: standalone)').matches || navigator.standalone; return ipad && !app && !localStorage.getItem('medquest.ipadGuide') ? `<div class="card" id="ipadGuide"><b>📱 iPad: ek baar ye karo</b><p class="small">Safari 7 din tak app na khulne par website ka data (tumhari book) hata sakta hai. Bachne ke liye: Safari me neeche/upar <b>Share</b> button dabao → <b>Add to Home Screen</b> → <b>Add</b>. Phir app Home Screen wale icon se kholo.</p><button class="btn-sm" id="ipadOk">Samajh gaya ✓</button></div>` : ''; })()}
     <a class="btn secondary" href="#/games">🎮 All games</a>
     <a class="btn secondary" href="#/revise">🔁 Revise${q.due ? `<span class="chip-due">${q.due} due</span>` : q.total ? ` <span class="small muted">(${q.total} in list)</span>` : ''}</a>
     <a class="btn secondary" href="#/stats">📊 My progress & badges</a>
@@ -126,6 +131,16 @@ function homeScreen() {
           <div class="muted small">${esc(b.name)}${bw?.defeated ? ' · defeated 🏆' : ''}</div></div><span class="badge ${bw?.defeated ? '' : 'warn'}">${bw?.defeated ? '✓' : 'Fight'}</span></div></a>`; })()}
     <p class="center muted small">MedQuest · made by Dr. Rahul · questions are being doctor-verified</p>
   `);
+  const pill = () => {
+    const l = document.getElementById('hpLine'); if (!l) return;
+    const i = autoprep.info();
+    l.textContent = autoprep.line();
+    document.getElementById('hpReady').textContent = `${i.ready} Harrison sawal ready`;
+    const b = document.getElementById('hpToggle'); b.hidden = !i.enabled; b.textContent = i.paused ? '▶ Chalu karo' : '⏸ Roko';
+  };
+  pill(); cleanup = autoprep.on(pill);
+  document.getElementById('hpToggle').onclick = () => { autoprep.info().paused ? autoprep.resume() : autoprep.pause(); setTimeout(pill, 50); };
+  const ig = document.getElementById('ipadOk'); if (ig) ig.onclick = () => { try { localStorage.setItem('medquest.ipadGuide', '1'); } catch { /* blocked */ } document.getElementById('ipadGuide').remove(); };
   const ask = () => { const v = document.getElementById('homeQ').value.trim(); go(v ? `#/ask/q/${encodeURIComponent(v)}` : '#/ask'); };
   document.getElementById('homeAsk').onsubmit = (e) => { e.preventDefault(); ask(); };
   document.getElementById('homeMic').onclick = () => listen((t) => { document.getElementById('homeQ').value = t; }, ask);
@@ -163,6 +178,14 @@ function gamesScreen() {
     ? `<a class="tile" href="${g.href || `#/pick/${g.id}`}"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="muted small">${g.desc}</span></a>`
     : `<div class="tile locked" aria-disabled="true"><span class="ic">${g.ic}</span><b>${g.name}</b><span class="badge">Coming · Phase ${g.phase}</span></div>`
   ).join('')}</div>`);
+  import('./hb/qbank.js').then(async (qb) => {                      // live "N ready" on each card
+    const tiles = [...document.querySelectorAll('.tile:not(.locked)')];
+    for (const t of tiles) {
+      const g = GAMES.find((x) => t.getAttribute('href') === `#/pick/${x.id}`); if (!g) continue;
+      const n = (await qb.selectItems('hb:all', g.qtype || 'mcq')).length;
+      if (n && document.contains(t)) t.insertAdjacentHTML('beforeend', `<span class="badge">${n} ready</span>`);
+    }
+  }).catch(() => {});
 }
 
 async function pickScreen(gameId, subjectId) {
@@ -229,6 +252,7 @@ function settingsScreen() {
     ${sw('theme', '🌙 Dark mode', s.theme === 'dark')}
     ${sw('sound', '🔊 Sound effects', s.sound)}
     ${sw('vibration', '📳 Vibration (Android)', s.vibration)}
+    ${sw('autoPrep', '⚙ Sawal apne aap banao (Harrison book se)', s.autoPrep !== false)}
     ${sw('showSample', '📚 Show non-Harrison questions (sample + other PDFs)', s.showSample)}
     <p class="muted small">OFF = every game uses only questions made from your Harrison book.</p>
     <p class="muted small">Your progress is saved only on this device.</p>
@@ -252,6 +276,7 @@ function settingsScreen() {
     const k = el.dataset.k;
     store.setSetting(k, k === 'theme' ? (el.checked ? 'dark' : 'light') : el.checked);
     applyTheme();
+    if (k === 'autoPrep') autoprep.toggleSetting(el.checked);
   });
 }
 

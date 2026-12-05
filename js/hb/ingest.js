@@ -193,7 +193,7 @@ export async function finalizeBook(bookId) {
   const headings = [], captions = [];
   let twoCol = 0, ocrPages = 0, needsOcr = 0;
   await hdb.eachPage(bookId, async (p) => {
-    p.printed = book.offset !== null && book.offset !== undefined ? p.n + book.offset : null;
+    p.printed = book.offset !== null && book.offset !== undefined && p.n + book.offset >= 1 ? p.n + book.offset : null;   // front matter has no printed number
     if (p.printedOverride) p.printed = p.printedOverride;
     p.printedSeen = p.printed !== null && (p.numbers || []).includes(p.printed);
     const running = (b) => repeated.has(edgeKey(b.lines.join(' '))) || /^\s*(page\s*)?\d{1,5}\s*$/i.test(b.lines.join(' ')) || (p.bodySize && b.size < p.bodySize * 0.95);
@@ -243,6 +243,7 @@ export async function setPageOverride(bookId, n, printed) {
   if (!p) return;
   p.printedOverride = printed ? +printed : null;
   p.printed = p.printedOverride || p.printed;
+  if (p.printed != null && p.printed < 1) p.printed = null;
   await hdb.put('pages', p);
 }
 

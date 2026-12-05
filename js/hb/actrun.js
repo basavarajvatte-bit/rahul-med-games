@@ -109,6 +109,17 @@ export async function deckItems(deckId) { try { return (await idb.byDeck(deckId)
 export async function listHbDecks() { try { return (await idb.all('decks')).filter((d) => d.hb).sort((a, b) => b.created.localeCompare(a.created)); } catch { return []; } }
 
 // ---------- generation ----------
+// ---- free-AI-limit cool-down: after a 429 stop calling the AI for 20 min, then 1 h, 3 h, 6 h if it repeats ----
+const COOL_KEY = 'medquest.hbAiCool', STEPS = [20, 60, 180, 360];
+const coolGet = () => { try { return JSON.parse(localStorage.getItem(COOL_KEY) || '{}'); } catch { return {}; } };
+export const aiCoolingUntil = () => { const c = coolGet(); return c.until > Date.now() ? c.until : 0; };
+export const aiCooling = () => aiCoolingUntil() > 0;
+export function noteAiLimit() {
+  const c = coolGet(), lvl = Math.min((c.lvl ?? -1) + 1, STEPS.length - 1);
+  try { localStorage.setItem(COOL_KEY, JSON.stringify({ lvl, until: Date.now() + STEPS[lvl] * 60000 })); } catch { /* blocked */ }
+}
+export function noteAiOk() { try { localStorage.removeItem(COOL_KEY); } catch { /* blocked */ } }
+
 const tpls = {};
 async function tpl(name) { return (tpls[name] ||= await (await fetch(`prompts/actions/${name}.txt`)).text()); }
 const chunksText = (ex) => ex.map((c) => `[${pageLabel(c)}]${c.heading ? ' ' + c.heading : ''}\n${c.text}`).join('\n\n---\n\n');
@@ -117,8 +128,9 @@ const pageNum = (lab, ex) => { const m = String(lab || '').match(/(\d+)/); retur
 const labelFor = (num, ex) => { const c = ex.find((x) => (x.printed || x.n) === num) || ex[0]; return c ? pageLabel(c) : ''; };
 
 // Makes `count` items of a content type from the excerpts. onProgress(text). Returns { items, by: 'cache'|'ai'|'offline', deckId }
-export async function generate({ action, excerpts, count, difficulty = 'mixed', label, signal, noCache = false, onProgress = () => {} }) {
+export async function generate({ action, excerpts, count, difficulty = 'mixed', label, signal, noCache = false, quick = false, onProgress = () => {} }) {
   const type = typeOf(action);
+  let aiError = null;
   const cached = noCache ? null : await findDeck({ action, label });
   if (cached) {
     const items = await deckItems(cached.id);
@@ -128,7 +140,7 @@ export async function generate({ action, excerpts, count, difficulty = 'mixed', 
   const src = excerpts.map((c) => c.text).join('\n').toLowerCase();
   let items = [];
   let by = 'offline';
-  if (aiKey.get()) {
+  if (aiKey.get() && !aiCooling()) {
     by = 'ai';
     onProgress(`${excerpts.length} pages/parts mile → ${count} ${type === 'pairs' ? 'pairs' : type === 'flashcard' ? 'cards' : 'questions'} bana raha hoon…`);
     const want = Math.ceil(count * 1.3);
@@ -137,8 +149,8 @@ export async function generate({ action, excerpts, count, difficulty = 'mixed', 
     if (type === 'pairs') prompt = (await tpl('pairs')).replace('{count}', want).replace('{pair_type}', vars.pair_type).replace('{topic}', label).replace('{chunks}', vars.chunks);
     else if (type === 'flashcard') prompt = (await tpl('flashcard')).replace('{count}', want).replace('{topic}', label).replace('{chunks}', vars.chunks);
     else prompt = (await tpl('mcq')).replaceAll('{qtype}', vars.qtype).replace('{count}', want).replace('{topic}', label).replace('{difficulty}', difficulty).replace('{chunks}', vars.chunks);
-    try { items = validateAll(type, parseJsonReply(await askAI(prompt, { signal })), excerpts, src); }
-    catch (e) { if (signal?.aborted) throw e; by = 'offline'; onProgress(e.status === 429 ? 'AI limit khatam — book se offline bana raha hoon…' : 'AI nahi mila — book se offline bana raha hoon…'); }
+    try { items = validateAll(type, parseJsonReply(await askAI(prompt, { signal, quick })), excerpts, src); noteAiOk(); }
+    catch (e) { if (signal?.aborted) throw e; by = 'offline'; aiError = e.status || 'network'; if (e.status === 429) noteAiLimit(); onProgress(e.status === 429 ? 'AI limit khatam — book se offline bana raha hoon…' : 'AI nahi mila — book se offline bana raha hoon…'); }
   }
   if (by === 'offline' || items.length < Math.min(count, ACTIONS[action].min)) {
     const off = offlineItems(type, excerpts, count, src);
@@ -147,7 +159,29 @@ export async function generate({ action, excerpts, count, difficulty = 'mixed', 
   }
   items = items.slice(0, count);
   onProgress(`${items.length} ready ✓`);
-  return { items, by };
+  return { items, by, aiError };
+}
+
+// ONE AI call per page-batch that returns every format together (mcq, truefalse, fillgap, pairs).
+// Returns { items: {mcq, truefalse, fillgap, pairs}, by, aiError }. offline:true skips the AI.
+export async function generateAll({ excerpts, label, signal, quick = true, offline = false }) {
+  const src = excerpts.map((c) => c.text).join('\n').toLowerCase();
+  const out = { mcq: [], truefalse: [], fillgap: [], pairs: [] };
+  let by = 'offline', aiError = null;
+  if (aiKey.get() && !offline && !aiCooling()) {
+    by = 'ai';
+    try {
+      const prompt = (await (await fetch('prompts/harrison_qbank/write_all.txt')).text()).replace('{topic}', () => label).replace('{chunks}', () => chunksText(excerpts));
+      const data = parseJsonReply(await askAI(prompt, { signal, quick }));
+      noteAiOk();
+      for (const t of ['mcq', 'truefalse', 'fillgap']) out[t] = validateAll(t, { questions: (data.questions || []).filter((q) => (q.type || 'mcq') === t) }, excerpts, src);
+      out.pairs = validateAll('pairs', { pairs: data.pairs || [] }, excerpts, src);
+    } catch (e) { if (signal?.aborted) throw e; by = 'offline'; aiError = e.status || 'network'; if (e.status === 429) noteAiLimit(); }
+  }
+  if (by === 'offline') {
+    for (const [t, n] of [['mcq', 10], ['truefalse', 6], ['fillgap', 6], ['pairs', 8]]) out[t] = offlineItems(t, excerpts, n, src);
+  }
+  return { items: out, by, aiError };
 }
 
 function validateAll(type, data, ex, src) {

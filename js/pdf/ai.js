@@ -106,16 +106,18 @@ export async function buildPrompt(chunk, { subject, n }) {
     .replaceAll('{page}', String(chunk.page)).replaceAll('{n}', String(n)).replaceAll('{chunk}', chunk.text);
 }
 
-// Calls the provider with up to 2 retries (longer wait after a 429).
-export async function askAI(prompt, { signal, onWait } = {}) {
+// Calls the provider with up to 3 tries (longer wait after a 429). quick = one try only, no sleeping (the caller handles waiting).
+export async function askAI(prompt, { signal, onWait, quick = false } = {}) {
   const cfg = aiConfig.get(), p = PROVIDERS[cfg.provider], key = aiKey.get();
   if (!key) throw new Error('No AI key saved. Add it in Settings.');
+  const tries = quick ? 1 : 3;
   let lastErr;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < tries; attempt++) {
     try { return await p.generate({ key, model: cfg.model, prompt, signal }); }
     catch (e) {
       if (signal?.aborted || e.status === 400 || e.status === 403) throw e;
       lastErr = e;
+      if (attempt === tries - 1) break;                       // never sleep after the last try
       const wait = e.status === 429 ? 30000 * (attempt + 1) : 4000 * (attempt + 1);
       onWait?.(wait, e);
       await sleep(wait, signal);

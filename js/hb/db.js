@@ -5,8 +5,9 @@
 //   jobs   { id: bookId, next, startedAt, msPerPage }
 //   blobs  { id: bookId, blob }   ← only used when OPFS is not available
 //   chats  { id, title, mode, updated, msgs[] }   ← Harrison chat history
+//   meta   { k, v }   ← backup mirror of small state (prepare progress)
 //   qbank  { id, source, bookId, chapter_no, … }   ← Harrison Question Bank (Phase Q1)
-const DB = 'medquest-hb', VERSION = 3;
+const DB = 'medquest-hb', VERSION = 4;
 let dbp = null;
 
 function open() {
@@ -20,6 +21,7 @@ function open() {
       if (!have('jobs')) db.createObjectStore('jobs', { keyPath: 'id' });
       if (!have('blobs')) db.createObjectStore('blobs', { keyPath: 'id' });
       if (!have('chats')) db.createObjectStore('chats', { keyPath: 'id' });
+      if (!have('meta')) db.createObjectStore('meta', { keyPath: 'k' });
       if (!have('qbank')) { const q = db.createObjectStore('qbank', { keyPath: 'id' }); q.createIndex('chKey', 'chKey'); q.createIndex('bookId', 'bookId'); }
     };
     req.onsuccess = () => { const db = req.result; db.onversionchange = () => { db.close(); dbp = null; }; resolve(db); };

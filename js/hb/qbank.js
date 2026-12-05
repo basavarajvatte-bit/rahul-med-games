@@ -3,6 +3,11 @@
 import { hdb, hash } from './db.js';
 import { store } from '../store.js';
 
+// ---------- in-memory copy of the bank (loaded once, updated in place) ----------
+let cache = null;
+export async function bankAll() { return (cache ||= await hdb.all('qbank')); }
+export const bankReset = () => { cache = null; };
+
 // ---------- Book Map: chapters of the uploaded book parts ----------
 export async function bookMap() {
   const books = (await hdb.all('books')).filter((b) => b.status === 'ready');
@@ -12,8 +17,8 @@ export async function bookMap() {
     if (!chs.length) chs.push({ num: b.chapter || null, title: b.title, n: 1 });
     chs.forEach((c, k) => {
       const from = k === 0 ? Math.min(c.n, 1) || 1 : c.n, to = (chs[k + 1]?.n || b.pages + 1) - 1;
-      const pr = (n) => (b.offset != null ? n + b.offset : null);
-      out.push({ key: `${b.id}:${c.num ?? 'x' + k}`, bookId: b.id, part: b.part || null, num: c.num, title: cleanTitle(c.title, c.num), from, to, printedFrom: pr(from), printedTo: pr(to), bookTitle: b.title });
+      const pr = (n) => (b.offset != null && n + b.offset >= 1 ? n + b.offset : null);
+      out.push({ key: `${b.id}:${c.num ?? 'x' + k}`, bookId: b.id, part: b.part || null, num: c.num, title: cleanTitle(c.title, c.num), from, to, printedFrom: pr(from) != null && pr(to) != null ? pr(from) : null, printedTo: pr(from) != null && pr(to) != null ? pr(to) : null, bookTitle: b.title });
     });
   }
   return out;
@@ -59,7 +64,7 @@ export const rejectLog = () => { try { return JSON.parse(localStorage.getItem(LO
 // items: [{ format, question, options3, options4, answer, statement, pairs, explanation, source_sentence, bookId, n (pdf page), heading, fact_type, difficulty, generated_by }]
 export async function addItems(items, { model = '' } = {}) {
   const map = await bookMap();
-  const existing = await hdb.all('qbank');
+  const existing = await bankAll();
   const added = [];
   for (const it of items) {
     const ch = await chapterOf(it.bookId, it.n, map);
@@ -80,7 +85,7 @@ export async function addItems(items, { model = '' } = {}) {
     };
     added.push(row);
   }
-  if (added.length) await hdb.put('qbank', added);
+  if (added.length) { await hdb.put('qbank', added); (await bankAll()).push(...added); }
   return added;
 }
 const shortHeading = (h) => String(h).replace(/\s+\d+$/, '').split(/\s+/).slice(0, 6).join(' ');
@@ -90,7 +95,7 @@ export const showSample = () => !!store.setting('showSample');
 const live = (q) => q.status === 'accepted' || q.status === 'approved';
 
 export async function counts() {
-  const all = (await hdb.all('qbank')).filter(live);
+  const all = (await bankAll()).filter(live);
   const by = new Map();
   for (const q of all) { const c = by.get(q.chKey) || { total: 0, formats: {} }; c.total++; c.formats[q.format] = (c.formats[q.format] || 0) + 1; by.set(q.chKey, c); }
   return { total: all.length, by };
@@ -104,7 +109,7 @@ export const formatsFor = (type) => FORMATS[type] || [];
 export async function selectItems(sel, type = 'mcq') {
   const fm = formatsFor(type);
   if (!fm.length) return [];
-  let all = (await hdb.all('qbank')).filter((q) => live(q) && fm.includes(q.format));
+  let all = (await bankAll()).filter((q) => live(q) && fm.includes(q.format));
   const [, kind, ...rest] = sel.split(':');
   const arg = rest.join(':');
   if (kind === 'ch') all = all.filter((q) => q.chKey === arg);
@@ -128,6 +133,9 @@ export async function selectItems(sel, type = 'mcq') {
     const exact = all.filter((q) => pages.has(q.bookId + ':' + q.pdf_page));
     all = exact.length >= 8 ? exact : all.filter((q) => chs.has(q.chKey));
   }
+  if (all.length > 80 && kind !== 'ids') {                       // rotate: never-seen first, then least recently seen
+    all = all.map((q) => [q, q.stats?.last || 0, Math.random()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).slice(0, 80).map((x) => x[0]);
+  }
   return all.map((q) => toGame(q, type));
 }
 
@@ -147,10 +155,21 @@ export function toGame(q, type) {
 // remember a set of ids (used by chat commands to launch exactly what was just made)
 export function saveSet(ids) { const k = Date.now().toString(36); try { localStorage.setItem('medquest.hbSet.' + k, JSON.stringify(ids)); } catch { /* full */ } return k; }
 
-export async function report(id) { const q = await hdb.get('qbank', id); if (q) { q.status = 'reported'; await hdb.put('qbank', q); } }
+export async function report(id) { const q = (await bankAll()).find((x) => x.id === id); if (q) { q.status = 'reported'; await hdb.put('qbank', q); } }
 export async function recordAnswer(id, ok) {
   if (!String(id).startsWith('hb-')) return;
-  const q = await hdb.get('qbank', id); if (!q) return;
-  q.stats ||= { shown: 0, correct: 0, wrong: 0 }; q.stats.shown++; ok ? q.stats.correct++ : q.stats.wrong++;
+  const q = (await bankAll()).find((x) => x.id === id); if (!q) return;
+  q.stats ||= { shown: 0, correct: 0, wrong: 0 }; q.stats.last = Date.now(); q.stats.shown++; ok ? q.stats.correct++ : q.stats.wrong++;
   await hdb.put('qbank', q);
+}
+
+// AI questions replace the weaker offline ones of a chapter (kept for history, hidden from play)
+export async function retireOffline(chKey) {
+  const all = await bankAll();
+  const ai = all.filter((q) => q.chKey === chKey && live(q) && q.generated_by !== 'offline').length;
+  if (ai < 10) return 0;
+  const old = all.filter((q) => q.chKey === chKey && live(q) && q.generated_by === 'offline');
+  old.forEach((q) => { q.status = 'retired'; });
+  if (old.length) await hdb.put('qbank', old);
+  return old.length;
 }

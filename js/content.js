@@ -51,11 +51,20 @@ export async function getTopic(subjectId, topicId, { includeFlagged = false } = 
 // Harrison-only rule: unless Settings → "Show non-Harrison questions" is ON, every game gets ONLY Harrison Question Bank items.
 export async function getQuestions({ subject = 'all', topic = 'all', type = 'mcq' } = {}) {
   const qb = await import('./hb/qbank.js');
-  if (subject.startsWith('hb:')) return qb.selectItems(subject, type);
-  if (!store.setting('showSample')) return subject.startsWith('deck:') ? [] : qb.selectItems('hb:all', type);
+  if (subject.startsWith('hb:')) return withSamples(await qb.selectItems(subject, type), type);
+  if (!store.setting('showSample')) return subject.startsWith('deck:') ? [] : withSamples(await qb.selectItems('hb:all', type), type);
   if (subject.startsWith('deck:')) return deckQuestions(subject.slice(5), type);
   const extra = subject === 'all' && topic === 'all' ? await deckQuestions('all', type) : [];
   return [...await getBuiltIn({ subject, topic, type }), ...extra];
+}
+
+// Instant play: while the Harrison bank is still small (or this game has no Harrison format yet), top up with built-in samples
+// so a game always starts at once. Harrison questions always come first.
+const TOPUP = 15;
+export async function sampleCount(type = 'mcq') { try { return (await getBuiltIn({ type })).length; } catch { return 0; } }
+async function withSamples(hb, type) {
+  if (hb.length >= TOPUP) return hb;
+  try { return [...hb, ...shuffle(await getBuiltIn({ type })).slice(0, TOPUP - hb.length)]; } catch { return hb; }
 }
 
 // Built-in (+ admin-added) questions only. Admin screens use includeFlagged.

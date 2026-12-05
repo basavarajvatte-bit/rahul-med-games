@@ -6,6 +6,10 @@ import { addBooks, runner, setOffset, setPageOverride, findPage, MAX_MB } from '
 import { readBookFile } from './files.js';
 import { noteReading } from './actrun.js';
 import { openPdf } from '../pdf/extract.js';
+import { statusBarHtml, wireStatusToggle } from './picker.js';
+import { autoprep } from './autoprep.js';
+import { bankReset } from './qbank.js';
+import { idb } from '../idb.js';
 
 const $ = (id) => document.getElementById(id);
 const isIpad = () => /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
@@ -37,19 +41,23 @@ async function libraryScreen(msg = '') {
     <input type="file" id="pdfs" accept="application/pdf,.pdf" multiple hidden>
     <p class="small muted center">You can pick several chapter or part PDFs at once · up to ${MAX_MB} MB each</p>
     <div id="job"></div>
+    <p class="small muted center">Padhai poori hote hi sawal apne aap banenge — kuch dabana nahi hai.</p>
+    ${books.length ? statusBarHtml() : ''}
     <h2>📚 My book parts</h2>
     ${books.length ? books.map((b) => bookCard(b, jobs.find((j) => j.id === b.id))).join('') : '<div class="card center muted">No book added yet. Tap <b>Add Book Part</b> and choose a Harrison PDF from your phone.</div>'}
     <h2>🗄 Backup</h2>
-    <div class="card"><p class="small">Saves the page texts, headings and your page-number fixes to a file <b>on this device</b> (personal study only; the PDFs themselves are not inside).</p>
+    <div class="card"><p class="small">Saves page texts, all your questions, progress and decks to a file <b>on this device</b> (personal study only; the PDFs themselves are not inside).</p>
       <div class="row wrap"><button class="btn-sm" id="backup" ${books.length ? '' : 'disabled'}>⬇ Make backup file</button>
       <label class="btn-sm" for="restore">⬆ Restore from file</label><input type="file" id="restore" accept=".json,application/json" hidden></div>
       <p id="bmsg" class="small"></p></div>`);
 
+  wireStatusToggle();
   if ($('persist')) $('persist').onclick = async () => { await askPersistent(); libraryScreen(); };
   $('pdfs').onchange = async (e) => {
     const files = [...e.target.files]; if (!files.length) return;
     $('job').innerHTML = `<div class="card">⏳ Saving ${files.length} file${files.length > 1 ? 's' : ''} on this device…</div>`;
     const r = await addBooks(files);
+    askPersistent().catch(() => {}); autoprep.kick();
     libraryScreen(r.skipped.length ? `<div class="card review no">${r.skipped.map((s) => `<div>⚠️ <b>${esc(s.name)}</b>: ${esc(s.reason)}</div>`).join('')}</div>` : '');
   };
   document.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
@@ -236,7 +244,9 @@ async function mappingScreen(id, from) {
 // ================= Backup / restore (to a file on this device) =================
 async function makeBackup() {
   const books = await hdb.all('books');
-  const parts = [`{"format":"hb-backup","version":1,"note":"Personal study only - do not share","made":"${new Date().toISOString()}","books":${JSON.stringify(books)},"pages":[`];
+  const ls = {}; for (const k of Object.keys(localStorage)) if (k.startsWith('medquest.hbPrep.') || k === 'medquest.v1' || k === 'medquest.hbRead' || k === 'medquest.hbRejects' || k.startsWith('medquest.hbSet.')) ls[k] = localStorage.getItem(k);
+  let decks = [], dq = []; try { decks = await idb.all('decks'); dq = await idb.all('questions'); } catch { /* none */ }
+  const parts = [`{"format":"hb-backup","version":2,"note":"Personal study only - do not share","made":"${new Date().toISOString()}","books":${JSON.stringify(books)},"qbank":${JSON.stringify(await hdb.all('qbank'))},"local":${JSON.stringify(ls)},"decks":${JSON.stringify(decks)},"deckQuestions":${JSON.stringify(dq)},"pages":[`];
   let first = true;
   for (const b of books) await hdb.eachPage(b.id, (p) => { parts.push((first ? '' : ',') + JSON.stringify(p)); first = false; });
   parts.push(']}');
@@ -255,5 +265,9 @@ async function restoreBackup(file) {
     await hdb.put('books', { ...b, fileMissing: !have || have.fileMissing !== false ? true : false });
   }
   for (let i = 0; i < (data.pages || []).length; i += 200) await hdb.put('pages', data.pages.slice(i, i + 200));
+  for (let i = 0; i < (data.qbank || []).length; i += 200) await hdb.put('qbank', data.qbank.slice(i, i + 200));
+  for (const [k, v] of Object.entries(data.local || {})) { try { localStorage.setItem(k, v); } catch { /* full */ } }
+  try { for (const d of data.decks || []) await idb.put('decks', d); for (const q of data.deckQuestions || []) await idb.put('questions', q); } catch { /* none */ }
+  bankReset(); autoprep.kick();
   return (data.books || []).length;
 }
