@@ -1,4 +1,5 @@
 // Drug Match: memory card-flip. Find the pairs (drug ↔ mechanism / side effect / antidote).
+import { refHtml } from '../bank/ref.js';
 import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
@@ -86,7 +87,7 @@ function play(set, n, left, right) {
       title: quit ? 'Game ended' : '🎉 All pairs found!', score, isBest: s.isBest, best: s.prevBest ?? 0, rewards: s.rewards,
       stats: [[`${g.found.size}/${n}`, 'pairs'], [g.mistakes, 'wrong flips'], [`${(secs / 60) | 0}:${String(secs % 60).padStart(2, '0')}`, 'time']],
       extraHtml: `<h2>📋 The pairs</h2><div class="card">${chosen.map(({ p, i }) => `<div class="mrow ${g.bad.has(i) ? 'no' : ''}"><b>${esc(p[0])}</b><span>↔</span><span>${esc(p[1])}</span></div>`).join('')}
-        <div class="ref">📖 ${esc(set.reference?.book)} — ${esc(set.reference?.chapter)} ${set.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div></div>`,
+        ${refHtml(set)}</div>`,
       log: [], pickHash: '#/pick/drugmatch'
     });
   }

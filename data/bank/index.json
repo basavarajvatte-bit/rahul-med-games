@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "note": "Curated Internal Medicine question bank. parts -> chapters -> topics. Chapter files are data/bank/<file>; 'v' changes whenever a chapter file changes (cache key).",
+  "parts": []
+}

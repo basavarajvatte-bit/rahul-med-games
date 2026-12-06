@@ -10,8 +10,8 @@ const BASE = { 1: 10, 2: 15, 3: 20 };
 const LETTERS = 'ABCDE';
 
 export async function startQuizBlitz({ subject, topic, label }) {
-  // PDF-deck questions may carry a 4-option set made for Quiz Blitz
-  const pool = shuffle((await getQuestions({ subject, topic, type: 'mcq' })).map((q) => q.options4 ? { ...q, options: q.options4, answer: q.answer4 } : q));
+  // 4-option questions (bank format options4)
+  const pool = shuffle((await getQuestions({ subject, topic, type: 'mcq4' })).map((q) => q.options4 ? { ...q, options: q.options4, answer: q.answer4 } : q));
   if (!pool.length) {
     render(`<div class="card"><b>No questions here yet.</b><p class="muted">Try another topic.</p><a class="btn" href="#/pick/quizblitz">Choose topic</a></div>`);
     return;

@@ -1,0 +1,231 @@
+{
+  "updated": "2026-12-06",
+  "note": "Resume point for new sessions: topics are done in this order. status: not_started | in_progress | done. verified_by: 'claude-crosscheck' once an independent agent re-checked the sources.",
+  "plan": [
+    {
+      "topic": "dengue",
+      "title": "Dengue",
+      "part": "Infectious Diseases",
+      "chapter": "Viral Infections",
+      "phase": "pilot",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "organophosphate-poisoning",
+      "title": "Organophosphate poisoning",
+      "part": "Poisoning & Overdose",
+      "chapter": "Pesticide and Chemical Poisoning",
+      "phase": "pilot",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "diabetic-ketoacidosis",
+      "title": "Diabetic ketoacidosis",
+      "part": "Endocrinology & Metabolism",
+      "chapter": "Diabetes Emergencies",
+      "phase": "pilot",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "hyponatraemia",
+      "title": "Hyponatraemia",
+      "part": "Fluid, Electrolyte & Acid-Base",
+      "chapter": "Sodium Disorders",
+      "phase": "pilot",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "approach-cardiovascular-disease",
+      "title": "Approach to the patient with cardiovascular disease",
+      "part": "Cardiovascular Disease",
+      "chapter": "Approach to Cardiovascular Disease",
+      "phase": "pilot",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "heart-failure",
+      "title": "Heart failure",
+      "part": "Cardiovascular Disease",
+      "chapter": "Heart Failure",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "acs-mi",
+      "title": "Acute coronary syndrome / MI",
+      "part": "Cardiovascular Disease",
+      "chapter": "Coronary Artery Disease",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "hypertension",
+      "title": "Hypertension",
+      "part": "Cardiovascular Disease",
+      "chapter": "Hypertension",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "sepsis",
+      "title": "Sepsis and septic shock",
+      "part": "Critical Care",
+      "chapter": "Sepsis",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "pneumonia",
+      "title": "Pneumonia",
+      "part": "Respiratory Disease",
+      "chapter": "Respiratory Infections",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "copd-asthma",
+      "title": "COPD and asthma",
+      "part": "Respiratory Disease",
+      "chapter": "Obstructive Lung Disease",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "ckd-aki",
+      "title": "CKD and AKI",
+      "part": "Renal Disease",
+      "chapter": "Kidney Failure",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "hyperkalaemia",
+      "title": "Hyperkalaemia",
+      "part": "Fluid, Electrolyte & Acid-Base",
+      "chapter": "Potassium Disorders",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "thyroid-disorders",
+      "title": "Thyroid disorders",
+      "part": "Endocrinology & Metabolism",
+      "chapter": "Thyroid",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "diabetes-drugs",
+      "title": "Diabetes drugs",
+      "part": "Endocrinology & Metabolism",
+      "chapter": "Diabetes Mellitus",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "anaemia",
+      "title": "Anaemia",
+      "part": "Haematology",
+      "chapter": "Red Cell Disorders",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "stroke",
+      "title": "Stroke",
+      "part": "Neurology",
+      "chapter": "Cerebrovascular Disease",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "meningitis",
+      "title": "Meningitis",
+      "part": "Infectious Diseases",
+      "chapter": "CNS Infections",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "malaria",
+      "title": "Malaria",
+      "part": "Infectious Diseases",
+      "chapter": "Parasitic Infections",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "typhoid",
+      "title": "Typhoid fever",
+      "part": "Infectious Diseases",
+      "chapter": "Bacterial Infections",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "tuberculosis",
+      "title": "Tuberculosis",
+      "part": "Infectious Diseases",
+      "chapter": "Mycobacterial Infections",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "cirrhosis-gi-bleed",
+      "title": "Cirrhosis and GI bleed",
+      "part": "Gastroenterology & Hepatology",
+      "chapter": "Liver Disease",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "snake-bite-poisonings",
+      "title": "Snake bite and common poisonings",
+      "part": "Poisoning & Overdose",
+      "chapter": "Envenomation and Poisoning",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "ecg-basics",
+      "title": "ECG basics",
+      "part": "Cardiovascular Disease",
+      "chapter": "Electrocardiography",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    },
+    {
+      "topic": "abg-interpretation",
+      "title": "ABG interpretation",
+      "part": "Fluid, Electrolyte & Acid-Base",
+      "chapter": "Acid-Base Disorders",
+      "phase": "c2",
+      "status": "not_started",
+      "verified_by": null
+    }
+  ]
+}

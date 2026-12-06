@@ -1,5 +1,6 @@
 // Code Blue: emergency simulation. A countdown runs for each decision; choose the next correct step in order.
 // Wrong or slow choices lower the patient's condition. The correct step is always shown so the sequence is learned.
+import { refHtml } from '../bank/ref.js';
 import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
@@ -97,7 +98,7 @@ function play(c, codes) {
       extraHtml: `<h2>📋 The correct sequence</h2><div class="card">${c.steps.map((st, n) => `
           <div class="note ${g.log[n]?.ok ? '' : 'missed'}"><div class="small muted">Step ${n + 1} · ${g.log[n]?.ok ? '✅ you got it' : g.log[n]?.late ? '⏰ too slow' : '❌ missed'}</div>
           <b>${esc(st.options[st.answer])}</b><div class="small">${esc(st.why)}</div></div>`).join('')}
-          <div class="ref">📖 ${esc(c.reference?.book)} — ${esc(c.reference?.chapter)} ${c.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div></div>
+          ${refHtml(c)}</div>
         ${codes.length > 1 ? `<button class="btn" id="nextCode">➡ Next emergency</button>` : ''}`,
       log: [], pickHash: '#/pick/codeblue', pickLabel: '📋 Choose an emergency'
     });

@@ -1,1 +1,0 @@
-Summarize {topic} from the excerpts as {style}. Every point ends with its [p. X] page. Copy numbers exactly.

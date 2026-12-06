@@ -27,13 +27,15 @@ export const admin = {
   updateAdded(id, fields) { const q = state.added.find((x) => x.id === id); if (q) Object.assign(q, fields); save(); },
   clear() { state = EMPTY(); save(); },
   exportData() {
-    return { format: 'medquest-admin', version: 1, exported: new Date().toISOString(), changes: state.changes, added: state.added };
+    let reports = {};
+    try { reports = JSON.parse(localStorage.getItem('medquest.bankReports') || '{}'); } catch { /* none */ }
+    return { format: 'medquest-admin', version: 1, exported: new Date().toISOString(), changes: state.changes, added: state.added, reports };
   },
   importData(data) {
     if (data?.format !== 'medquest-admin') throw new Error('This is not a MedQuest admin file.');
     let n = 0;
     for (const [id, ch] of Object.entries(data.changes || {})) { state.changes[id] = { ...(state.changes[id] || {}), ...ch }; n++; }
-    const have = new Set(state.added.map((q) => q.id));
+    const have = new Set(state.added.map((q) => q.id));       // (reports are read by tools/apply_admin_export.py, not imported)
     for (const q of data.added || []) if (q?.id && !have.has(q.id)) { state.added.push(q); n++; }
     save();
     return n;

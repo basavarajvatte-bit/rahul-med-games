@@ -1,15 +1,17 @@
 // Boss Battle: a weekly subject boss with an HP bar. Right answers hit the boss; wrong or slow answers cost a life.
 import { render, esc, onLeave } from '../app.js';
-import { getQuestions, getIndex, shuffle } from '../content.js';
+import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
 import { fx } from '../fx.js';
 import { showResult } from '../result.js';
 import { saveSession } from '../scoring.js';
 
 const HP = 200, LIVES = 3, SECONDS = 20, DMG = { 1: 15, 2: 20, 3: 25 };
+// Bosses draw on the shipped question bank: the Phantom favours drug questions, the Dragon everything else.
+const PHARMA = new Set(['drug_of_choice', 'dose', 'contraindication', 'antidote', 'mechanism']);
 const BOSSES = [
-  { subject: 'pharmacology', name: 'The Pharma Phantom', emoji: '👻', taunt: 'Your doses are all wrong, doctor!' },
-  { subject: 'medicine', name: 'The Fever Dragon', emoji: '🐉', taunt: 'My fever never breaks!' }
+  { subject: 'pharmacology', label: 'Drugs & antidotes', name: 'The Pharma Phantom', emoji: '👻', taunt: 'Your doses are all wrong, doctor!', match: (q) => PHARMA.has(q.fact_type) || q.subject === 'Pharmacology' },
+  { subject: 'medicine', label: 'Clinical medicine', name: 'The Fever Dragon', emoji: '🐉', taunt: 'My fever never breaks!', match: (q) => !PHARMA.has(q.fact_type) && q.subject !== 'Pharmacology' }
 ];
 const PLAYABLE = new Set(['mcq', 'truefalse', 'fillgap', 'lab']);
 
@@ -26,25 +28,25 @@ export function bossOfWeek() {
 }
 
 export async function bossScreen() {
-  const idx = await getIndex(), wk = weekKey(), boss = bossOfWeek();
+  const wk = weekKey(), boss = bossOfWeek();
   const rec = (store.get().bossWeeks || {})[wk];
-  const subj = (id) => idx.subjects.find((s) => s.id === id);
   render(`<h1>🐉 Boss Battle</h1>
     <div class="card boss-card">
       <div class="muted small">Boss of the week · ${wk}</div>
       <div class="boss-big">${boss.emoji}</div><h2 style="margin:0">${esc(boss.name)}</h2>
-      <div class="muted">${esc(subj(boss.subject)?.name || boss.subject)} · ${HP} HP · you have ${LIVES} lives</div>
+      <div class="muted">${esc(boss.label)} · ${HP} HP · you have ${LIVES} lives</div>
       ${rec?.defeated ? `<div class="levelup">🏆 Defeated this week! Best score ${rec.best}</div>` : rec ? `<div class="small muted" style="margin-top:8px">Best try this week: ${rec.best} (boss not beaten yet)</div>` : ''}
       <button class="btn" id="fight" style="margin-top:12px">⚔️ Fight</button></div>
     <p class="muted small">Right answer = hit (bigger hits for harder questions; 3 in a row = critical ×1.5). Wrong or slower than ${SECONDS} s = the boss hits you and you lose a life.</p>
     <h2>Practice other bosses</h2>
-    <div class="list">${BOSSES.filter((b) => b !== boss).map((b) => `<button class="item" data-b="${b.subject}"><span class="ic">${b.emoji}</span><b>${esc(b.name)}</b><span class="spacer"></span><span class="badge">${esc(subj(b.subject)?.name || '')}</span></button>`).join('')}</div>`);
+    <div class="list">${BOSSES.filter((b) => b !== boss).map((b) => `<button class="item" data-b="${b.subject}"><span class="ic">${b.emoji}</span><b>${esc(b.name)}</b><span class="spacer"></span><span class="badge">${esc(b.label)}</span></button>`).join('')}</div>`);
   document.getElementById('fight').onclick = () => fight(boss, true);
   document.querySelectorAll('[data-b]').forEach((b) => b.onclick = () => fight(BOSSES.find((x) => x.subject === b.dataset.b), false));
 }
 
 async function fight(boss, weekly) {
-  let pool = shuffle((await getQuestions({ subject: boss.subject, topic: 'all', type: 'any' })).filter((q) => PLAYABLE.has(q.type) && q.options?.length >= 2));
+  const every = (await getQuestions({ subject: 'all', topic: 'all', type: 'any' })).filter((q) => PLAYABLE.has(q.type) && q.options?.length >= 2);
+  let pool = shuffle(every.filter(boss.match).length >= 8 ? every.filter(boss.match) : every);       // too few of this boss's kind: use everything
   if (!pool.length) { render(`<div class="card"><b>No questions for this boss yet.</b></div>`); return; }
   const g = { hp: HP, lives: LIVES, dealt: 0, streak: 0, bestStreak: 0, log: [], i: 0, timer: null, over: false };
   onLeave(() => { clearInterval(g.timer); g.over = true; });

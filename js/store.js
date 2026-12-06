@@ -3,7 +3,7 @@ import { review, Grade, isMastered } from './srs.js';
 
 const KEY = 'medquest.v1';
 const DEFAULTS = {
-  settings: { theme: 'dark', sound: true, vibration: true, showSample: false, autoPrep: true },
+  settings: { theme: 'dark', sound: true, vibration: true, showSample: false, onlyVerified: false },
   lastGame: null,          // { game, subject, topic, label }
   history: [],             // last 50 rounds: { game, date, score, correct, total }
   life: null,              // lifetime totals { rounds, correct, total }

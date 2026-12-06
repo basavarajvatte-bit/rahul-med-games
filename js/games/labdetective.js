@@ -1,5 +1,6 @@
 // Lab Detective: read lab values / ABG / ECG description and pick the interpretation.
 // Normal ranges and high/low flags are shown only after answering.
+import { refHtml } from '../bank/ref.js';
 import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { fx } from '../fx.js';
@@ -63,7 +64,7 @@ function run(list) {
     document.getElementById('after').innerHTML = `
       <div class="card review ${ok ? 'ok' : 'no'}" style="margin-top:14px"><b>${ok ? `✅ Correct! +${pts}` : '❌ Not quite'}</b>
         <div style="margin-top:6px">${esc(q.explanation)}</div>
-        <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)} ${q.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div></div>
+        ${refHtml(q)}</div>
       <button class="btn" id="next">${s.i + 1 < list.length ? 'Next report →' : 'Finish'}</button>`;
     document.getElementById('next').onclick = () => { s.i++; show(); };
     document.getElementById('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });

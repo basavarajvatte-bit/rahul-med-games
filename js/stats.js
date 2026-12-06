@@ -7,21 +7,23 @@ export async function statsScreen() {
   const s = store.get(), lv = levelInfo(s.xp), life = store.totals(), q = store.queueInfo();
   const acc = life.total ? Math.round((life.correct / life.total) * 100) : 0;
   const [idx, all] = await Promise.all([getIndex(), getQuestions({ type: 'any' }).then((l) => l.filter((q) => q.type !== 'match'))]);
+  const icons = Object.fromEntries(idx.subjects.map((x) => [x.name, x.icon]));
 
-  // subject progress = share of that subject's questions answered right at least once
-  const subjects = idx.subjects.filter((x) => x.topics.length).map((sub) => {
-    const qs = all.filter((x) => x.subject === sub.name);
+  // subject progress = share of that part's / subject's questions answered right at least once
+  const subjects = [...new Set(all.map((x) => x.subject))].map((name) => {
+    const qs = all.filter((x) => x.subject === name);
     const learned = qs.filter((x) => s.qstats[x.id]?.r > 0).length;
     let r = 0, w = 0;
     for (const x of qs) { r += s.qstats[x.id]?.r || 0; w += s.qstats[x.id]?.w || 0; }
-    return { ...sub, total: qs.length, learned, acc: r + w ? Math.round((r / (r + w)) * 100) : null };
+    return { name, icon: icons[name] || '🩺', total: qs.length, learned, acc: r + w ? Math.round((r / (r + w)) * 100) : null };
   });
 
   // weak topics = lowest accuracy, at least 3 answers
   const weak = Object.entries(s.topics).map(([key, v]) => {
     const [subject, topic] = key.split('|');
     const sub = idx.subjects.find((x) => x.name === subject), t = sub?.topics.find((x) => x.name === topic);
-    return { subject, topic, link: sub && t ? `#/play/quizblitz/${sub.id}/${t.id}` : null, n: v.r + v.w, acc: Math.round((v.r / (v.r + v.w)) * 100), wrong: v.w };
+    const link = sub ? (t ? `#/play/quizblitz/${sub.id}/${t.id}` : null) : `#/play/quizblitz/bank:q:${encodeURIComponent(topic)}/all`;
+    return { subject, topic, link, n: v.r + v.w, acc: Math.round((v.r / (v.r + v.w)) * 100), wrong: v.w };
   }).filter((x) => x.n >= 3 && x.acc < 80).sort((a, b) => a.acc - b.acc || b.wrong - a.wrong).slice(0, 6);
 
   const bests = GAMES.filter((g) => g.ready && s.best[g.id] !== undefined);

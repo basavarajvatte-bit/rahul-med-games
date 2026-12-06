@@ -1,4 +1,5 @@
 // Fill the Gap: one-liners and mnemonics with a missing word. Type it, or pick from 3 choices.
+import { refHtml } from '../bank/ref.js';
 import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
@@ -108,7 +109,7 @@ function run(list, mode) {
         <b>${ok ? `✅ Correct! +${pts}` : '❌ Not quite'}</b>${close ? ` <span class="small muted">(spelling: ${esc(q.options[q.answer])})</span>` : ''}
         ${!ok && mode === 'type' ? `<div class="small">You typed: <s>${esc(val)}</s></div>` : ''}
         <div style="margin-top:6px">${esc(q.explanation)}</div>
-        <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)}</div></div>
+        ${refHtml(q)}</div>
       <button class="btn" id="next">${s.i + 1 < list.length ? 'Next →' : 'Finish'}</button>`;
     document.getElementById('next').onclick = () => { s.i++; show(); };
     document.getElementById('next').focus({ preventScroll: true });

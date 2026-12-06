@@ -1,6 +1,6 @@
 _test/
 
-# Book files never go to GitHub (copyright / privacy)
+# Book files must never go to GitHub (copyright / privacy)
 *.pdf
 *.PDF
 hb-backup*.json

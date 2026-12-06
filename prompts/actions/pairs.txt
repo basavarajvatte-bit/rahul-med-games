@@ -1,4 +1,0 @@
-From ONLY this TEXT, extract {count} {pair_type} pairs about {topic}. Each side ≤6 words. Copy drug names, doses and organisms exactly. Each pair needs source_quote (the exact sentence or table row from TEXT) and printed_page (the [p. X] label of its excerpt). No duplicates; each left item has exactly one correct right item, and every right item is different.
-Return ONLY JSON: {"pairs":[{"left":"...","right":"...","source_quote":"...","printed_page":"p. 123"}]}
-TEXT:
-{chunks}

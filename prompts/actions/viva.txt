@@ -1,1 +1,0 @@
-Take my viva on {topic}: ask {count} questions, ONE at a time, like a kind but strict examiner. After each of my answers give "Score: N/10", the model answer with [p. X] pages, then the next question. At the end give "Final score".

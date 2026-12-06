@@ -1,6 +1,7 @@
 // Daily Challenge: the same 10 mixed questions for everyone on a given day (India date), once per day,
 // with a text score card to share on WhatsApp.
 import { render, esc, onLeave } from '../app.js';
+import { refHtml } from '../bank/ref.js';
 import { getQuestions } from '../content.js';
 import { store } from '../store.js';
 import { fx } from '../fx.js';
@@ -23,9 +24,9 @@ function rng(seedText) {
 const seededShuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 export async function dailySet(date = todayIST()) {
-  // built-in questions only (PDF decks differ from phone to phone)
-  const all = (await getQuestions({ subject: 'all', topic: 'all', type: 'any' }))
-    .filter((q) => !q.deckId && !String(q.id).startsWith('adm-') && PLAYABLE.has(q.type) && q.options?.length >= 2).sort((a, b) => a.id.localeCompare(b.id));
+  // shipped bank questions only, ignoring this phone's local filters, so every phone gets the same 10 on a given date
+  const all = (await getQuestions({ subject: 'bank:all', topic: 'all', type: 'any', stable: true }))
+    .filter((q) => PLAYABLE.has(q.type) && q.options?.length >= 2).sort((a, b) => a.id.localeCompare(b.id));
   const r = rng('medquest-daily-' + date);
   return seededShuffle(all, r).slice(0, N).map((q) => ({ q, order: seededShuffle(q.options.map((_, k) => k), r) }));
 }
@@ -44,13 +45,13 @@ export async function dailyScreen() {
   const set = await dailySet(date);
   if (set.length < 5) {
     render(`<div class="card center"><div style="font-size:48px">📅</div><h1>Daily Challenge</h1>
-      <p>Daily Challenge ab sirf aapki Harrison book ke sawalon se banta hai. Abhi kam se kam 5 sawal chahiye.</p>
-      <a class="btn" href="#/pick/quizblitz">⚙ Prepare a chapter</a></div>`);
+      <p>Daily Challenge sawal-bank se banta hai. Abhi bank me kam se kam 5 sawal chahiye — pilot topics aa rahe hain.</p>
+      <a class="btn" href="#/games">🎮 All games</a></div>`);
     return;
   }
   render(`<div class="card center"><div style="font-size:48px">📅</div><h1>Daily Challenge</h1>
       <p class="muted">${prettyDate(date)}</p>
-      <p><b>${set.length} mixed questions</b> from your Harrison chapters.<br>One try per day. Share your score on WhatsApp!</p>
+      <p><b>${set.length} mixed Internal Medicine questions</b>.<br>One try per day. Share your score on WhatsApp!</p>
       <button class="btn" id="go">▶ Start today's challenge</button></div>
     ${recentHtml()}`);
   document.getElementById('go').onclick = () => run(date, set);
@@ -89,7 +90,7 @@ function run(date, set) {
     if (ok) { s.score += PTS[q.difficulty] || 10; s.streak++; s.bestStreak = Math.max(s.bestStreak, s.streak); fx.right(); } else { s.streak = 0; fx.wrong(); }
     s.log.push({ q, picked: k, ok });
     document.getElementById('after').innerHTML = `<div class="card review ${ok ? 'ok' : 'no'}" style="margin-top:12px"><b>${ok ? '✅ Correct' : '❌ Wrong'}</b>
-        <div class="small" style="margin-top:4px">${esc(q.explanation || '')}</div></div>
+        <div class="small" style="margin-top:4px">${esc(q.explanation || '')}</div>${refHtml(q)}</div>
       <button class="btn" id="next">${s.i + 1 < set.length ? 'Next →' : 'See my score'}</button>`;
     document.getElementById('next').onclick = () => { s.i++; show(); };
     document.getElementById('next').scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -121,7 +122,7 @@ function doneView(date, rec, rewards, log = []) {
       <button class="btn secondary" id="copy">📋 Copy text</button></div>
     <p class="center muted">Next challenge in ${Math.floor(msLeft / 3600e3)} h ${Math.floor((msLeft % 3600e3) / 60000)} min</p>
     ${log.filter((l) => !l.ok).map((l) => `<div class="card review no"><div style="font-weight:600">${esc(l.q.question)}</div>
-      <div class="ans">✔ <b>${esc(l.q.options[l.q.answer])}</b></div><div class="small">${esc(l.q.explanation || '')}</div></div>`).join('')}
+      <div class="ans">✔ <b>${esc(l.q.options[l.q.answer])}</b></div><div class="small">${esc(l.q.explanation || '')}</div>${refHtml(l.q)}</div>`).join('')}
     ${recentHtml()}
     <a class="btn ghost" href="#/home">🏠 Home</a>`);
   document.getElementById('copy').onclick = async () => {

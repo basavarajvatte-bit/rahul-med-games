@@ -1,1 +1,0 @@
-Make one easy mnemonic for {topic} from the excerpts (English or Hinglish). Show the mnemonic, then each letter → fact with [p. X]. Keep it fun and short.

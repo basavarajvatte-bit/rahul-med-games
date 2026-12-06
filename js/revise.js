@@ -1,4 +1,5 @@
 // Revise queue: questions you got wrong come back on a spaced-repetition schedule.
+import { refHtml } from './bank/ref.js';
 import { render, esc } from './app.js';
 import { getQuestions, shuffle } from './content.js';
 import { store, levelInfo } from './store.js';
@@ -72,7 +73,7 @@ async function session(ids) {
       <div class="card review ${ok ? 'ok' : 'no'}" style="margin-top:14px">
         <b>${ok ? '✅ Correct' : '❌ Not this time'}</b>
         <div style="margin-top:6px">${esc(q.explanation)}</div>
-        <div class="ref">📖 ${esc(q.reference?.book)} — ${esc(q.reference?.chapter)}</div>
+        ${refHtml(q)}
         <div class="muted small" style="margin-top:6px">⏭ Comes back ${when(r.card.due)}</div>
       </div>
       <button class="btn" id="next">${i + 1 < list.length ? 'Next →' : 'Finish'}</button>`;

@@ -10,7 +10,7 @@ Plain HTML + CSS + JavaScript, installable PWA, works offline, hosted on GitHub 
 - [x] Extra – **Medi Runner** (endless runner: +4 right, −4 wrong, stop any time; retry of missed questions, pause, local high scores)
 - [x] Extra – **Answer Shooter** (shoot the balloon with the right answer; endless, moving targets, golden streak bonus)
 - [x] Phase 2 – XP / levels / streak / badges, Revise queue (spaced repetition), stats & weak topics
-- [x] Extra – **PDF → Questions** (offline or Gemini AI, Review screen, decks, export/import)
+- [x] **Curated Question Bank** – no PDF upload; questions are written once from free sources, ship inside the app and play instantly offline (see below)
 - [x] Phase 3 – Drug Match, True/False Swipe, Fill the Gap
 - [x] Phase 4 – Diagnose the Patient (5 cases)
 - [x] Phase 5 – Lab Detective (18 reports), Code Blue (4 emergencies)
@@ -43,12 +43,13 @@ js/scoring.js         shared scoring + session saving
 js/srs.js             spaced-repetition scheduler (FSRS-4.5 formulas)
 js/revise.js          Revise queue screen
 js/stats.js           My progress: level, badges, subjects, weak topics
-js/idb.js             IndexedDB storage for PDF decks
-js/admin/*.js         Admin: local changes, bulk-text parser, screens
+js/admin/*.js         Admin: local changes, bulk-text parser, screens (bank.js = verify bank questions by topic)
+js/bank/*.js          Question-bank loader (index + lazy chapter files + IndexedDB cache), game adapter, topic search synonyms, picker/empty/coverage screens
+js/ask.js             Ask Harrison placeholder (reconnects to the bank in a later phase)
+data/bank/            the question bank: index.json, progress.json, <part>/<chapter>.json
+tools/validate_bank.py  validates the whole bank (run before every commit)
 js/online.js          Online leaderboard, friends, challenges (Supabase RPC calls)
-tools/apply_admin_export.py  merges an Admin export into data/*.json
-js/pdf/*.js           PDF reading, cleaning, offline + AI question makers, validation, screens
-vendor/pdfjs/         pdf.js (Apache-2.0)
+tools/apply_admin_export.py  merges an Admin export (approvals, edits, flags, reports) into data/*.json and data/bank/*.json
 prompts/              AI prompt text
 js/result.js          shared result screen
 data/index.json       list of subjects → topics → file
@@ -124,46 +125,12 @@ in the same order (every race is driven by a seed).
 Database: Supabase project *study-companion*, tables `mq_*`. The tables cannot be read directly; the app calls only the
 `mq_*` database functions (join, submit, board, friends, challenges), which check the player code and score limits.
 
-## Make questions from a PDF (in the app)
-Home → **📄 Make questions from a PDF** → Upload → choose pages → Offline or AI → **Review** (✔ Approve / ✏ Edit / 🗑 Delete).
-Only approved questions are played. Each PDF becomes a **deck** (My PDF decks: rename, export/import `.json`, delete).
-In any game's picker, **Play from** lets you choose All questions, My PDF decks, or one deck.
-- Offline mode: simple pattern-based questions (marked *auto-simple*).
-- AI mode: Settings → *AI question maker* → paste your free Google Gemini key. The prompt is in `prompts/pdf_questions.txt`.
-- The PDF itself is never stored; only questions + page numbers are kept (in IndexedDB on the device).
-
-## Licence notes
-See CREDITS.md for every library and asset.
-
-Original code. Medi Runner's game feel is inspired by the BSD-licensed Chromium offline runner; no code, sprites or Google branding are used (the doctor, pill bottle, syringe and virus are drawn from simple shapes). Ideas only (no code) taken from OpenLabyrinth / other GPL or non-commercial projects.
-Spaced repetition (Phase 2) will use the MIT-licensed `ts-fsrs` library.
-
-## 📕 Harrison Brain (Phase B1 — Book Library)
-- Home → **Harrison Brain** → **Add Book Part (PDF)**. Pick one or many chapter/part PDFs of your own book.
-- The app reads every page once on your device (two-column order, headers/footers, headings, tables, figure captions) and keeps the exact text. Pause/Resume works, and it continues after the app is closed. Done pages are never read again.
-- Printed page numbers are found automatically (offset = printed − PDF page). Fix them in **Check page mapping**.
-- Backup saves page texts and fixes to a file on your device (PDFs not included). Personal study only.
-- Privacy: book files, page text and backups are never uploaded and are blocked from git by `.gitignore`. Tests use `tools/hb_dummy_pdf.py`, a dummy book written for tests.
-
-## 🩺 Talk to Harrison (AI chat)
-- Tap the big **Harrison** button in the bottom bar (or type in "Ask Harrison anything" on Home).
-- "Harrison (AI)" is an AI teacher inspired by Dr. Tinsley R. Harrison's bedside style. It is not the real person and answers only from your uploaded book pages, with page chips like [p. 1621].
-- Book search runs on the device (keyword BM25 + re-rank). Only small excerpts go to your own Gemini key, after a one-time notice. Numbers not found in the book are hidden and the sentence is marked ⚠. A badge shows how many sentences were verified.
-- "page 25 pe kya likha hai" shows the exact stored page text (never AI-rewritten).
-- Modes: Ask, Teach me, Viva, Ward Round, Page talk, Quick answer. Also: quiz cards, "Make a game" (8 MCQs → Medi Runner / Answer Shooter), voice in/out, saved chats with search.
-- Without a key, or when offline, it shows matching book lines instead of an AI answer.
-
-## 🗣 Harrison Commands ("say it → Harrison does it")
-- In the Harrison chat, type or speak things like "Dengue pe runner game chalao", "Poisoning ke antidote ka match the pair banao", "Page 25 se 30 tak 15 MCQ do", "Is page ke flashcards", "Heart failure padhao, phir 10 MCQ, phir runner".
-- `js/hb/actions.js` = Action Registry + offline Hinglish/English parser (+ Gemini function calling when the parser is unsure). `js/hb/actrun.js` = topic resolution (topic / pages / table / this page / this chapter / just read / random), generation (saved deck → AI → offline from tables and sentences), validation, decks, launching.
-- Prompts: `prompts/harrison_agent.txt`, `prompts/actions/*.txt`. Type "/" in the chat for the command menu, ❓ for help. Parser test screen: `#/ask/tests`.
-- Games open full screen and show "🩺 Back to Harrison" on the result screen, which posts a result card with mistakes to discuss.
-
-## 📗 Harrison Question Bank (Phase Q1)
-- Rule: every game gets questions ONLY from the Harrison Question Bank (IndexedDB store `qbank` on the device; never committed). The 154 built-in sample questions are tagged `source: "sample"` and hidden unless Settings → "Show non-Harrison questions" is ON (default OFF).
-- Every bank item carries chapter no/title, heading path, printed page (attached by code from the page metadata) and the exact source sentence.
-- Before each game: Harrison picker (chapters from the Book Map with "N questions ready / Not prepared", topic search, page range, "Jo maine padha", "Meri galtiyan", "Mixed"). No questions → "Prepare now" / "Upload".
-- "⚙ Prepare" makes a chapter's questions in batches of 3 pages (AI or offline), with code quality checks (no "according to the text", no all/none of the above, no near-duplicates) and a rejection log. Phase Q2 adds facts → questions → AI judge.
-
-## Auto-prepare (no Prepare buttons)
-After a PDF is read, `js/hb/autoprep.js` makes questions for every chapter by itself, one chapter and one 3-page batch at a time (one AI call per batch, or the offline generator when there is no key / the free limit is hit). It pauses while a game is running, waits out Gemini limits (20 min → 1 h → 3 h → 6 h), resumes after a restart from the saved batch, and upgrades offline-only chapters when a key is added. It only works while the app is open. Games start at once: Harrison questions first, built-in samples top up while the bank is still small.
+## Question bank
+- **Bank-only rule:** games read only from `data/bank`. The old sample questions in `data/<subject>/` stay hidden unless Settings → *Show old sample questions* is ON (Label It always uses our own drawn diagrams).
+- `data/bank/index.json` lists parts → chapters → topics with per-format counts and a cache version `v`; each chapter is one small file `data/bank/<part>/<chapter>.json` (`{ "items": [...] }`), loaded on first use and cached in IndexedDB, so the second start is instant and works offline. **Bump `v` of a chapter and `VERSION` in `sw.js` whenever bank files change.**
+- Formats → games: `options3` Medi Runner + Answer Shooter · `options4` Quiz Blitz, Boss, Daily · `truefalse` Swipe · `fillgap` Fill the Gap · `pairs` (≥ 4) Match · `order` Code Blue · `lab` Lab Detective · `case` Diagnose the Patient. 4-option items are trimmed to 3 for the runner/shooter when 3-option items are scarce.
+- Item fields: `id, part, chapter, topic, topic_heading, format, question|statement|pairs|steps|case|vignette, options3|options4, answer, explanation, pearl, key_fact, sources[{name,url,licence,accessed}], quote?, difficulty 1–3, fact_type, confidence high|check, verified, tags`.
+- Questions are written in our own words from freely reusable sources (see `SOURCES.md`); every question shows its real source. Topic names are plain Internal Medicine topics — nothing is quoted from or attributed to any textbook.
+- **Always run `python3 tools/validate_bank.py` before committing bank changes.** `data/bank/progress.json` is the resume list for new sessions.
+- Doctor workflow: Settings → *Admin — bank ke sawal verify karo* → pick topic → Verify / Edit / Wrong, or approve the whole topic → Admin home → Export → `python3 tools/apply_admin_export.py <file>`.
+- Players: 🚩 *Report wrong* hides a question on that device at once and is included in the Admin export; Settings → *Offline ke liye sab download karo* fetches every chapter file.

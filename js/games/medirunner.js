@@ -28,7 +28,7 @@ export async function startMediRunner({ subject, topic, label, extra }) {
     ch = await getChallenge(extra.slice(3));
     if (!ch) { render(`<div class="card"><b>⚠️ Challenge not found (are you online?).</b></div><a class="btn" href="#/home">🏠 Home</a>`); return; }
   }
-  let all = (await getQuestions({ subject, topic, type: 'mcq' })).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  let all = (await getQuestions({ subject, topic, type: 'mcq3', stable: !!ch })).sort((a, b) => String(a.id).localeCompare(String(b.id)));
   if (ch) all = all.filter(builtInOnly);
   const shareable = !ch && !subject.startsWith('deck:') && all.length > 0 && all.every(builtInOnly);
   if (!all.length) {

@@ -1,10 +1,11 @@
-"""Applies a MedQuest Admin export (medquest-admin-*.json) to the question files in /data.
+"""Applies a MedQuest Admin export (medquest-admin-*.json) to the question files in /data and /data/bank.
 
 Usage:  python3 tools/apply_admin_export.py path/to/medquest-admin-2026-12-03.json
 
 - verified true/false is written into each question
 - "flagged" notes are kept in the question (the app hides flagged questions from games)
 - edits replace the edited fields
+- items of the question bank (data/bank/*.json) get the same: verified, flagged, edits; "reports" (players' 🚩 Report wrong) become flagged notes
 - added questions go into data/<subject>/<topic>.json (new topic files are created and listed in data/index.json)
 data/*.json is the source of truth for questions; this script only changes what the export says.
 """
@@ -42,6 +43,39 @@ def main(path):
             else: q.pop('flagged', None)
         changed += 1
 
+    # ---- question bank (data/bank) ----
+    bank_dir = os.path.join(DATA, 'bank')
+    bidx_path = os.path.join(bank_dir, 'index.json')
+    bank_changed = 0
+    if os.path.exists(bidx_path):
+        bidx = load(bidx_path); bfiles = {}
+        for p in bidx.get('parts', []):
+            for c in p.get('chapters', []): bfiles[c['file']] = (c, load(os.path.join(bank_dir, c['file'])))
+        bby = {q['id']: q for _, d in bfiles.values() for q in d['items']}
+        touched = set()
+        for qid, ch in exp.get('changes', {}).items():
+            q = bby.get(qid)
+            if not q: continue
+            for k, v in (ch.get('edit') or {}).items():
+                if k not in ('id', 'subjectId', 'topicId', 'adminEdited'): q[k] = v
+            if 'verified' in ch: q['verified'] = bool(ch['verified'])
+            if 'flagged' in ch:
+                if ch['flagged']: q['flagged'] = ch['flagged']; q['verified'] = False
+                else: q.pop('flagged', None)
+            touched.add(qid)
+        for qid, r in (exp.get('reports') or {}).items():
+            q = bby.get(qid)
+            if q and not q.get('flagged'):
+                q['flagged'] = 'Reported wrong by a player' + (f": {r.get('note')}" if r.get('note') else ''); q['verified'] = False; touched.add(qid)
+        for rel, (c, d) in bfiles.items():
+            if not any(q['id'] in touched for q in d['items']): continue
+            c['v'] = str(int(c.get('v', '1')) + 1) if str(c.get('v', '1')).isdigit() else c.get('v', '1') + '+'   # new cache version
+            for t in c['topics']: t['verified_count'] = sum(1 for q in d['items'] if q['topic'] == t['id'] and q.get('verified'))
+            dump(os.path.join(bank_dir, rel), d)
+        bank_changed = len(touched)
+        dump(bidx_path, bidx)
+        missing = [m for m in missing if m not in bby]
+
     added = 0
     subjects = {s['id']: s for s in index['subjects']}
     for q in exp.get('added', []):
@@ -68,7 +102,8 @@ def main(path):
         os.makedirs(os.path.dirname(os.path.join(DATA, rel)), exist_ok=True)
         dump(os.path.join(DATA, rel), d)
     dump(os.path.join(DATA, 'index.json'), index)
-    print(f'changed {changed}, added {added}, not found {len(missing)}', missing[:10])
+    print(f'changed {changed}, bank items changed {bank_changed}, added {added}, not found {len(missing)}', missing[:10])
+    if bank_changed: print('Now run: python3 tools/validate_bank.py   and bump VERSION in sw.js')
 
 if __name__ == '__main__':
     main(sys.argv[1])

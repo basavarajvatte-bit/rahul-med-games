@@ -1,4 +1,5 @@
 // Label It: tap the correct part on a schematic diagram. Study mode shows every label.
+import { refHtml } from '../bank/ref.js';
 import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { fx } from '../fx.js';
@@ -98,7 +99,7 @@ function play(set, sets) {
       extraHtml: `${s.log.some((l) => !l.ok) ? `<h2>To revise</h2>${s.log.filter((l) => !l.ok).map((l) => `<div class="card review no">
           <div style="font-weight:600">${esc(l.pr.q)}</div><div class="ans">✔ <b>${esc(byId[l.pr.part].name)}</b> <span class="muted small">(you tapped: ${esc(byId[l.tapped].name)})</span></div>
           <div class="small">${esc(l.pr.why)}</div></div>`).join('')}` : ''}
-        <div class="ref">📖 ${esc(set.reference?.book)} — ${esc(set.reference?.chapter)} ${set.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div>
+        ${refHtml(set)}
         <button class="btn secondary" id="studyAgain" style="margin-top:10px">📖 Study this diagram</button>`,
       log: [], pickHash: '#/pick/labelit', pickLabel: '🗂 Other diagrams'
     });

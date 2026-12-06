@@ -1,4 +1,0 @@
-Make {count} flashcards about {topic} from ONLY this TEXT, for a medicine resident's revision. Front: a short question or cue (max 15 words). Back: the answer (max 30 words), copying numbers and drug names exactly. Each card needs source_quote (exact sentence from TEXT) and page (the [p. X] label of its excerpt).
-Return ONLY JSON: {"cards":[{"front":"...","back":"...","source_quote":"...","page":"p. 123"}]}
-TEXT:
-{chunks}

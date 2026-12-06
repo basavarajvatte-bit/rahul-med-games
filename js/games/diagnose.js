@@ -1,5 +1,6 @@
 // Diagnose the Patient: pick history, exam and tests (each costs time and points), then diagnose and treat.
 // Fewer, smarter steps = higher score. Waiting too long makes the patient worse (branching outcome).
+import { refHtml } from '../bank/ref.js';
 import { render, esc, onLeave } from '../app.js';
 import { getQuestions, shuffle } from '../content.js';
 import { store } from '../store.js';
@@ -130,7 +131,7 @@ function playCase(c, cases) {
             <div class="small">${taken.has(s.id) ? '✅' : '❌ missed:'} <b>${esc(s.label)}</b> — ${esc(s.result)}</div>${taken.has(s.id) ? '' : `<div class="small muted">${esc(s.miss)}</div>`}</div>`).join('')}
           ${extra.length ? `<p class="small muted" style="margin-top:8px">Steps that didn't change the decision: ${extra.map((s) => esc(s.label)).join(', ')}.</p>` : ''}</div>
         <div class="card"><b>📌 Teaching point</b><p>${esc(c.teaching)}</p>
-          <div class="ref">📖 ${esc(c.reference?.book)} — ${esc(c.reference?.chapter)} ${c.verified ? '' : '<span class="badge warn">not yet doctor-verified</span>'}</div></div>
+          ${refHtml(c)}</div>
         ${cases.length > 1 ? `<button class="btn" id="nextCase">➡ Next patient</button>` : ''}`,
       log: [], pickHash: '#/pick/diagnose', pickLabel: '📋 Choose a case'
     });
